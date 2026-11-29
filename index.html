@@ -447,6 +447,9 @@
         .airport-sidebar-stat span { display:block; color:#94a3b8; font-size:10px; margin-bottom:4px; }
         .airport-sidebar-stat strong { font-size:13px; }
         .airport-sidebar-location { color:#94a3b8; font-size:11px; margin-top:15px; line-height:1.6; }
+        .airport-hub-action { margin-top:14px; }
+        .airport-hub-action button { width:100%; padding:10px 12px; border:1px solid #eab308; border-radius:9px; color:#111827; background:#eab308; font-weight:800; cursor:pointer; }
+        .airport-hub-action button:disabled { cursor:default; opacity:.7; }
         .airport-sidebar-photo-note { padding:8px 18px 14px; color:#94a3b8; font-size:9px; }
         @media (max-width:768px) { body:not(.pc-mode) #airport-sidebar { top:auto; left:10px; right:10px; bottom:10px; width:auto; max-height:72%; transform:translateY(calc(100% + 20px)); } body:not(.pc-mode) #airport-sidebar.open { transform:translateY(0); } }
         body.mobile-mode #airport-sidebar { top:auto; left:10px; right:10px; bottom:10px; width:auto; max-height:72%; transform:translateY(calc(100% + 20px)); }
@@ -4505,6 +4508,10 @@ document.addEventListener('visibilitychange', () => {
             closeBuyHubModal();
             renderMapGraphics();
             saveProgress(); updateUI();
+            if (window._selectedAirportDetailsName === airportName) {
+                const selectedAirport = findAirportData(airportName);
+                if (selectedAirport) showAirportSidebar(selectedAirport, window._selectedAirportDetailsRegion || "");
+            }
             triggerMilestonePopupNotification(`Hub Established!`, `${airportName.split(' (')[0]} is now an active hub.`);
         }
  
@@ -6976,6 +6983,9 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
             return ap.type === 'heliport' && ['hospital','health','medical','clinic','infirmary','emergency'].some(t => ap.name.toLowerCase().includes(t));
         }
 
+        function openSelectedAirportHubPurchase() {
+            if (window._selectedAirportDetailsName) openBuyHubModal(window._selectedAirportDetailsName);
+        }
         function closeAirportSidebar() {
             const sidebar = document.getElementById('airport-sidebar');
             if (!sidebar) return;
@@ -7052,6 +7062,7 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
             const content = document.getElementById('airport-sidebar-content');
             if (!sidebar || !content) return;
             window._selectedAirportDetailsName = ap.name;
+            window._selectedAirportDetailsRegion = regionName;
             const code = ap.name.includes('(') ? (ap.name.match(/\(([^)]+)\)/)?.[1] || '') : '';
             const isHospital = isHospitalAirport(ap);
             const isHeliport = isHeliportType(ap) && !isHospital;
@@ -7070,7 +7081,8 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
                     <div class="airport-sidebar-stat"><span>Coastal</span><strong>${ap.isCoastal ? 'Yes 🌊' : 'No'}</strong></div>
                     <div class="airport-sidebar-stat"><span>Hub status</span><strong>${ap.isHub ? 'Your hub ⭐' : 'Not a hub'}</strong></div>
                     <div class="airport-sidebar-stat"><span>Facility type</span><strong>${isHospital ? 'Medical' : isHeliport ? 'Heliport' : 'Airport'}</strong></div>
-                </div><div class="airport-sidebar-location">📍 ${coords}</div>`;
+                </div><div class="airport-sidebar-location">📍 ${coords}</div>
+                <div class="airport-hub-action">${ap.isHub ? '<button type="button" disabled>⭐ Already your hub</button>' : '<button type="button" onclick="openSelectedAirportHubPurchase()">🏢 Establish as Hub</button>'}</div>`;
             const airportPhoto=document.getElementById('airport-sidebar-photo');
             const airportPhotoNote=document.querySelector('.airport-sidebar-photo-note');
             airportPhoto.alt=`Photo of ${ap.name}`;
