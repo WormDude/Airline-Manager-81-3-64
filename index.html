@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" type="image/png" href="https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/an225.png?raw=true">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Cpath d='M31 4h2l5 22 21 12v5l-21-6v15l8 6v3l-14-4-14 4v-3l8-6V37L5 43v-5l21-12z' fill='white'/%3E%3C/svg%3E">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Airline Manager 81 3⁄64</title>
@@ -580,7 +580,7 @@
             0%   { transform: translateY(-60px) rotate(0deg); opacity: 0; }
             10%  { opacity: 1; }
             90%  { opacity: 1; }
-            100% { transform: translateY(600px) rotate(25deg); opacity: 0; }
+            100% { transform: translateY(calc(var(--crate-fall-distance, 600px) + 60px)) rotate(25deg); opacity: 0; }
         }
         .crate-parachute {
             position: absolute;
@@ -1756,107 +1756,107 @@ z-index:99999;
         }
  
         const SPEED_SCALE_FACTOR = 0.12; // arcade pacing (not tied to real-world distance/speed) — reverted per request.
-        const CESSNA_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/cessna.png?raw=true';
-        const CONCORDE_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/conc.png?raw=true';
-      const CRJ727THING_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/727%20crj.png?raw=true';
-        const BOEING727_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/727.png?raw=true';
-        const HELICOPTER_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/heli.png?raw=true';
-        const COFFIN_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/md11.png?raw=true';
-        const QUEEN_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/a380.png?raw=true';
-        const KING_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/b747.png?raw=true';
-        const SPEEDSTER_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/sr71.png?raw=true';
-        const LUNC_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/lunclass.png?raw=true';
-        const UKRAINEGIANT_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/an225.png?raw=true';
-        const HERCULE_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/hercules.png?raw=true';
-        const STRATO_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/stratolaunch.png?raw=true';
-        const WRIGHT_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/wright.png?raw=true';
-        const VICKERS_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/vickers.png?raw=true';
-        const ORLYONOK_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/A90.png?raw=true';
-        const DREAMLIFTER_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/dreamlifter.png?raw=true';
-        const CLIPPER_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/clipper.png?raw=true';
-        const OLDDOUG_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/DC3.png?raw=true';
-        const ANTWOTWO_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/an22.png?raw=true';
-        const FIFTH_ENGINE_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/5enginedeliv.png?raw=true';
-        const OTTER_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/otter.png?raw=true';
-        const TURTLE_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/vva14.png?raw=true';
-        const GIGANT_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/me323.png?raw=true';
-        const SAAB_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/saab340.png?raw=true';
-        const Q400_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/q400%20or%20saab.png?raw=true';
-        const AVROCAR_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/avrocar.png?raw=true';
-        const FLYINGV_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/flyingv.png?raw=true';
-        const SHORT360_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/short360.png?raw=true';
-        const CIRCLE_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/HAB.png?raw=true';
-        const BLIMP_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/blimp2.png?raw=true';
-        const AIRLANDER_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/airlander2.png?raw=true';
-      const BOEING737_100_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/737-100.png?raw=true';
-      const BOEING737_300_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/737-300.png?raw=true';
-      const BOEING737_600_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/737-600.png?raw=true';
-      const BOEING767_300_ICON_B64 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/767-300.png?raw=true';
-      const BOEING777 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/777.png?raw=true';
-      const BOEING787 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/787.png?raw=true';
-      const A_200 = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/A-200.png?raw=true';
-      const A220_100_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/A220-100.png?raw=true';
-      const A220_300_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/A220-300.png?raw=true';
-      const A300_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/A300.png?raw=true';
-      const A310_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/A310.png?raw=true';
-      const A318_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/A318.png?raw=true';
-      const A320_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/A320.png?raw=true';
-      const A330_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/A330.png?raw=true';
-      const A350_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/A350.png?raw=true';
-      const A400M_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/A400M.png?raw=true';
-      const AN26_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/AN26.png?raw=true';
-      const AN72_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/AN72.png?raw=true';
-      const ANT20_ICON ='https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/ANT-20.png?raw=true';
-      const ATR42_600_ICON ='https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/ATF%2042-600.png?raw=true';
-      const ATR72_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/ATR%2072.png?raw=true';
-      const AN12_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/An12.png?raw=true';
-      const BOEING707_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/B707.png?raw=true';
-      const BAC_1_11_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/BAC%201-11.png?raw=true';
-      const BELL206_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/Bell%20206.png?raw=true';
-      const BELL429_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/Bell%20429.png?raw=true';
-      const C27J_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/C-27J.png?raw=true';
-      const C17_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/C17.png?raw=true';
-      const CA60_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/Ca.60.png?raw=true';
-      const ROTODYNE_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/Fairey.png?raw=true';
-      const H145_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/H145.png?raw=true';
-      const K7_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/K-7.png?raw=true';
-      const TRIMOTOR_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/Trimotor.png?raw=true';
-      const V12_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/V-12.png?raw=true';
-      const VOYAGER_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/Voyager.png?raw=true';
-      const XB70_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/XB-70.png?raw=true';
-      const BE30_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/be-30.png?raw=true';
-      const BOEING307_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/boeing%20307.png?raw=true';
-      const BOEING377_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/boeing%20377.png?raw=true';
-      const BRABAZON_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/brabazon.png?raw=true';
-      const C5_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/c5.png?raw=true';
-      const CATALINA_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/catalina.png?raw=true';
-      const CONSTELLATION_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/constellation.png?raw=true';
-      const DOX_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/do%20x.png?raw=true';
-      const FOKKER100_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/fokker%20100.png?raw=true';
-      const FOKKER70_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/fokker%20100.png?raw=true';
-      const IL76_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/il76.png?raw=true';
-      const IL96_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/il96.png?raw=true';
-      const ISLANDER_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/il96.png?raw=true';
-      const KA22_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/ka-22.png?raw=true';
-      const KA62_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/ka-62.png?raw=true';
-      const STALLION_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/king%20stallion.png?raw=true';
-      const L100_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/l-100.png?raw=true';
-      const MARS_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/mars.png?raw=true';
-      const MI26_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/mi-26.png?raw=true';
-      const MI8_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/mi-8.png?raw=true';
-      const PC12_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/pc-12.png?raw=true';
-      const PRINCESS_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/princess.png?raw=true';
-      const R22_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/r22.png?raw=true';
-      const SKYSHIP_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/skyship%20500.png?raw=true';
-      const TRILANDER_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/trislander.png?raw=true';
-      const TU154_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/tu-154.png?raw=true';
-      const XC99_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/xc-99.png?raw=true'
-      const A340_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/a340.png?raw=true';
-      const B757_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/757%20prob.png?raw=true';
-      const BELUGA_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/beluga.png?raw=true';
-      const CRANE_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/skycrane.png?raw=true';
-      const CHINOOK_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/chinook.png?raw=true';
-      const KMAX_ICON = 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/KMAX.png?raw=true';
+        const CESSNA_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/cessna.png';
+        const CONCORDE_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/conc.png';
+      const CRJ727THING_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/727%20crj.png';
+        const BOEING727_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/727.png';
+        const HELICOPTER_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/heli.png';
+        const COFFIN_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/md11.png';
+        const QUEEN_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/a380.png';
+        const KING_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/b747.png';
+        const SPEEDSTER_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/sr71.png';
+        const LUNC_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/lunclass.png';
+        const UKRAINEGIANT_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/an225.png';
+        const HERCULE_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/hercules.png';
+        const STRATO_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/stratolaunch.png';
+        const WRIGHT_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/wright.png';
+        const VICKERS_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/vickers.png';
+        const ORLYONOK_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/A90.png';
+        const DREAMLIFTER_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/dreamlifter.png';
+        const CLIPPER_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/clipper.png';
+        const OLDDOUG_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/DC3.png';
+        const ANTWOTWO_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/an22.png';
+        const FIFTH_ENGINE_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/5enginedeliv.png';
+        const OTTER_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/otter.png';
+        const TURTLE_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/vva14.png';
+        const GIGANT_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/me323.png';
+        const SAAB_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/saab340.png';
+        const Q400_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/q400%20or%20saab.png';
+        const AVROCAR_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/avrocar.png';
+        const FLYINGV_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/flyingv.png';
+        const SHORT360_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/short360.png';
+        const CIRCLE_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/HAB.png';
+        const BLIMP_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/blimp2.png';
+        const AIRLANDER_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/airlander2.png';
+      const BOEING737_100_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/737-100.png';
+      const BOEING737_300_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/737-300.png';
+      const BOEING737_600_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/737-600.png';
+      const BOEING767_300_ICON_B64 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/767-300.png';
+      const BOEING777 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/777.png';
+      const BOEING787 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/787.png';
+      const A_200 = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/A-200.png';
+      const A220_100_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/A220-100.png';
+      const A220_300_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/A220-300.png';
+      const A300_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/A300.png';
+      const A310_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/A310.png';
+      const A318_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/A318.png';
+      const A320_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/A320.png';
+      const A330_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/A330.png';
+      const A350_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/A350.png';
+      const A400M_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/A400M.png';
+      const AN26_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/AN26.png';
+      const AN72_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/AN72.png';
+      const ANT20_ICON ='https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/ANT-20.png';
+      const ATR42_600_ICON ='https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/ATF%2042-600.png';
+      const ATR72_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/ATR%2072.png';
+      const AN12_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/An12.png';
+      const BOEING707_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/B707.png';
+      const BAC_1_11_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/BAC%201-11.png';
+      const BELL206_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/Bell%20206.png';
+      const BELL429_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/Bell%20429.png';
+      const C27J_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/C-27J.png';
+      const C17_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/C17.png';
+      const CA60_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/Ca.60.png';
+      const ROTODYNE_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/Fairey.png';
+      const H145_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/H145.png';
+      const K7_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/K-7.png';
+      const TRIMOTOR_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/Trimotor.png';
+      const V12_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/V-12.png';
+      const VOYAGER_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/Voyager.png';
+      const XB70_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/XB-70.png';
+      const BE30_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/be-30.png';
+      const BOEING307_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/boeing%20307.png';
+      const BOEING377_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/boeing%20377.png';
+      const BRABAZON_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/brabazon.png';
+      const C5_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/c5.png';
+      const CATALINA_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/catalina.png';
+      const CONSTELLATION_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/constellation.png';
+      const DOX_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/do%20x.png';
+      const FOKKER100_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/fokker%20100.png';
+      const FOKKER70_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/fokker%20100.png';
+      const IL76_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/il76.png';
+      const IL96_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/il96.png';
+      const ISLANDER_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/il96.png';
+      const KA22_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/ka-22.png';
+      const KA62_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/ka-62.png';
+      const STALLION_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/king%20stallion.png';
+      const L100_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/l-100.png';
+      const MARS_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/mars.png';
+      const MI26_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/mi-26.png';
+      const MI8_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/mi-8.png';
+      const PC12_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/pc-12.png';
+      const PRINCESS_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/princess.png';
+      const R22_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/r22.png';
+      const SKYSHIP_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/skyship%20500.png';
+      const TRILANDER_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/trislander.png';
+      const TU154_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/tu-154.png';
+      const XC99_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/xc-99.png'
+      const A340_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/a340.png';
+      const B757_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/757%20prob.png';
+      const BELUGA_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/beluga.png';
+      const CRANE_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/skycrane.png';
+      const CHINOOK_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/chinook.png';
+      const KMAX_ICON = 'https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/KMAX.png';
         const AIRCRAFT_ICON_LOOKUP = {
             "Cessna 208 Caravan": CESSNA_ICON_B64,
             "Cessna 172 Skyhawk": CESSNA_ICON_B64,
@@ -5121,14 +5121,15 @@ container.innerHTML += `
             const mapEl = document.getElementById('map');
             if (!mapEl) return;
  
-            const mapW = mapEl.offsetWidth;
-            const mapH = mapEl.offsetHeight;
-            const x = Math.random() * (mapW - 80) + 40;
+            const mapW = mapEl.clientWidth || window.innerWidth;
+            const mapH = mapEl.clientHeight || window.innerHeight;
+            const x = 20 + Math.random() * Math.max(1, mapW - 60);
  
             const crate = document.createElement('div');
             crate.className = 'sky-crate';
             crate.style.left = x + 'px';
             crate.style.top = '0px';
+            crate.style.setProperty('--crate-fall-distance', Math.max(mapH, window.innerHeight) + 'px');
             const duration = 14 + Math.random() * 10;
             crate.style.animationDuration = duration + 's';
  
@@ -7234,6 +7235,22 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
             sidebar.setAttribute('aria-hidden', 'false');
         }
         // Developer tool for drafting region outlines and reusing neighboring border vertices.
+        function buildAircraftIconFallback(isHeli, isAirship) {
+            const fill=isHeli?'#c084fc':isAirship?'#06b6d4':'#facc15';
+            const shape=isHeli
+                ? '<path d="M29 19h6l5 10v13l-5 9v5h-6v-5l-5-9V29zM32 19V9m-2 0h4M8 14h48M14 11v6m36-6v6M32 56v4m-12 0h24" fill="none" stroke="'+fill+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="32" cy="35" rx="9" ry="13" fill="'+fill+'" stroke="#111827" stroke-width="2"/>'
+                : isAirship
+                    ? '<ellipse cx="32" cy="28" rx="25" ry="13" fill="'+fill+'" stroke="#111827" stroke-width="2"/><path d="M25 41h14l3 7H22zM29 48v5m6-5v5" fill="'+fill+'" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>'
+                    : '<path d="M31 4h2l5 22 21 12v5l-21-6v15l8 6v3l-14-4-14 4v-3l8-6V37L5 43v-5l21-12z" fill="'+fill+'" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>';
+            const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${shape}</svg>`;
+            return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+        }
+        function attachAircraftIconFallback(htmlContent,isHeli,isAirship) {
+            if(!htmlContent || !/<img\b/i.test(htmlContent))return htmlContent;
+            const fallback=buildAircraftIconFallback(isHeli,isAirship);
+            return htmlContent.replace(/<img\b/gi,`<img onerror="this.onerror=null;this.src='${fallback}'"`);
+        }
+
         function renderMapGraphics() {
             Object.values(regionLayers).forEach(l => map.removeLayer(l));
             regionLayers = {};
@@ -8625,6 +8642,7 @@ const hub =
                             htmlContent = isHeli ? glyph : `<div style="transform:rotate(${angle}deg);color:${color};font-size:${iSize}px;text-shadow:0 0 3px #000;cursor:pointer;opacity:${isGrounded?0.45:1};">${glyph}</div>`;
                         }
  
+                        htmlContent = attachAircraftIconFallback(htmlContent,isHeli,isAirship);
                         const hitPad = Math.max(24, Math.round(14 * iconScale)); // generous transparent padding — makes aircraft much easier to click
                         const totalSize = iSize + hitPad * 2;
                         const wrappedHtml = `<div style="width:${totalSize}px;height:${totalSize}px;display:flex;align-items:center;justify-content:center;cursor:pointer;">${htmlContent}</div>`;
