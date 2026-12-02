@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Cpath d='M31 4h2l5 22 21 12v5l-21-6v15l8 6v3l-14-4-14 4v-3l8-6V37L5 43v-5l21-12z' fill='white'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/WormDude/Airline-Manager-81-3-64/main/an225.png?v=an225-icon">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Airline Manager 81 3⁄64</title>
@@ -576,6 +576,8 @@
             transform-origin: center;
         }
         .sky-crate:hover { filter: drop-shadow(0 0 12px #eab308) brightness(1.2); transform: scale(1.1); }
+        body.crate-tab-hidden .sky-crate,
+        body.crate-tab-hidden .crate-parachute { animation-play-state: paused !important; }
         @keyframes crateFall {
             0%   { transform: translateY(-60px) rotate(0deg); opacity: 0; }
             10%  { opacity: 1; }
@@ -5139,6 +5141,7 @@ container.innerHTML += `
             `;
             crate.title = "Click to open this supply drop!";
             crate.addEventListener('click', () => openCrate(crate));
+            crate.addEventListener('animationend', () => removeSupplyCrate(crate), { once: true });
  
             mapEl.appendChild(crate);
             activeCrates.push(crate);
@@ -5148,16 +5151,27 @@ container.innerHTML += `
             const indicator = mapEl.querySelector('.crate-indicator');
             if (indicator) indicator.style.opacity = '1';
  
-            setTimeout(() => {
-                if (crate.parentNode) crate.parentNode.removeChild(crate);
-                activeCrates = activeCrates.filter(c => c !== crate);
-                if (activeCrates.length === 0 && indicator) indicator.style.opacity = '0';
-            }, duration * 1000);
+        }
+
+        function removeSupplyCrate(crate) {
+            if (crate.parentNode) crate.parentNode.removeChild(crate);
+            activeCrates = activeCrates.filter(c => c !== crate);
+            const indicator = document.getElementById('map')?.querySelector('.crate-indicator');
+            if (activeCrates.length === 0 && indicator) indicator.style.opacity = '0';
+        }
+
+        function checkCrateSpawnTimer() {
+            if (!window._nextCrateSpawnAt) return;
+            const now = Date.now();
+            if (now < window._nextCrateSpawnAt) return;
+            spawnCrate();
+            const base = (180 + Math.random() * 240) * 1000;
+            const mult = getEffectiveCrateSpawnMultiplier();
+            window._nextCrateSpawnAt = now + Math.round(base / mult);
         }
  
         function openCrate(crateEl) {
-            if (crateEl.parentNode) crateEl.parentNode.removeChild(crateEl);
-            activeCrates = activeCrates.filter(c => c !== crateEl);
+            removeSupplyCrate(crateEl);
             openReelModal();
         }
  
@@ -6678,6 +6692,14 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
             indicator.style.transition = 'opacity 0.5s';
             indicator.innerHTML = '📦 A Supply crate is falling!';
             mapEl.appendChild(indicator);
+            const updateCrateTabVisibility = () => {
+                document.body.classList.toggle('crate-tab-hidden', document.hidden || !document.hasFocus());
+                if (!document.hidden && document.hasFocus()) checkCrateSpawnTimer();
+            };
+            updateCrateTabVisibility();
+            document.addEventListener('visibilitychange', updateCrateTabVisibility);
+            window.addEventListener('blur', updateCrateTabVisibility);
+            window.addEventListener('focus', updateCrateTabVisibility);
  
             if (gameState.tutorialActive && !achievements.graduation.unlocked) renderCurrentTutorialStep();
             checkDailyLoginBonus();
@@ -6691,17 +6713,7 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
  
              // Crate spawning — timestamp-based, checked every second
             window._nextCrateSpawnAt = Date.now() + 120000; // first crate 2 min after load
-
-            setInterval(() => {
-                const now = Date.now();
-                if (now >= window._nextCrateSpawnAt) {
-                    spawnCrate();
-                    const base = (180 + Math.random() * 240) * 1000; // 3–7 min base
-                    // Apply active (stacked) boost multiplier when calculating next interval
-                    const mult = getEffectiveCrateSpawnMultiplier();
-                    window._nextCrateSpawnAt = now + Math.round(base / mult);
-                }
-            }, 1000);
+            setInterval(checkCrateSpawnTimer, 1000);
         }
  
         // ---- Blank map (Clean style): land + borders + flat ocean, drawn from Natural Earth country shapes (public domain, via world-atlas 50m)
