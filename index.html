@@ -5022,14 +5022,17 @@ container.innerHTML += `
         function weightedRandomPrize() {
             const luck = getEffectiveCrateLuckMultiplier();
             const boostedRarities = ["rare", "epic", "legendary", "mythic", "exotic"];
-            const totalWeight = reelPrizes.reduce((s, p) => s + ((boostedRarities.includes(p.rarity) ? p.weight * luck : p.weight)), 0);
+            const rarityOrder = { common: 1, uncommon: 2, rare: 3, epic: 4, legendary: 5, mythic: 6, exotic: 7 };
+            const minimumRarity = luck >= 10 ? 3 : luck >= 5 ? 2 : 1;
+            const eligiblePrizes = reelPrizes.filter(p => (rarityOrder[p.rarity] || 1) >= minimumRarity);
+            const totalWeight = eligiblePrizes.reduce((s, p) => s + ((boostedRarities.includes(p.rarity) ? p.weight * luck : p.weight)), 0);
             let r = Math.random() * totalWeight;
-            for (const prize of reelPrizes) {
+            for (const prize of eligiblePrizes) {
                 const weight = (boostedRarities.includes(prize.rarity) ? prize.weight * luck : prize.weight);
                 r -= weight;
                 if (r <= 0) return prize;
             }
-            return reelPrizes[0];
+            return eligiblePrizes[0] || reelPrizes[0];
         }
  
         function unlockRandomRegion() {
