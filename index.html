@@ -398,14 +398,6 @@
         .market-item.locked { opacity: 0.6; filter: grayscale(80%); cursor: not-allowed; }
         .market-item.cargo-item { border-color: var(--cargo-color); }
         .market-item.cargo-item:hover { border-color: #fb923c; }
-        .new-badge {
-            position: absolute; top: -6px; right: -6px; z-index: 5;
-            background: linear-gradient(135deg, #2563eb, #60a5fa);
-            color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 0.5px;
-            padding: 3px 7px; border-radius: 999px; box-shadow: 0 2px 6px rgba(37,99,235,0.5);
-            animation: newBadgePulse 1.6s ease-in-out infinite; pointer-events: none;
-        }
-        @keyframes newBadgePulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.12); } }
         .market-item-img { width: 100%; height: 60px; background-size: cover; background-position: center; border-radius: 4px; margin-bottom: 5px; }
         .tutorial-highlight { border: 2px solid var(--achievement-color) !important; background: rgba(234,179,8,0.05) !important; box-shadow: 0 0 10px rgba(234,179,8,0.4); }
         #interactive-tutorial-bubble { position: fixed; bottom: 30px; left: 30px; width: 380px; background: var(--panel-color); border: 2px solid var(--achievement-color); border-radius: 10px; padding: 20px; z-index: 1050; box-shadow: 0 15px 30px rgba(0,0,0,0.5); display: none; flex-direction: column; gap: 12px; }
@@ -501,6 +493,12 @@
         .hangar-toolbar label { font-size:12px; color:#94a3b8; font-weight:700; text-transform:uppercase; letter-spacing:0; }
         .hangar-sort-select { flex:1; min-width:170px; padding:8px; background:var(--input-bg); border:1px solid var(--input-border); color:var(--text-color); border-radius:6px; font-size:12px; }
         .rarity-tag { display:inline-flex; align-items:center; justify-content:center; margin-left:6px; padding:2px 7px; border-radius:999px; font-size:9px; font-weight:900; letter-spacing:0; text-transform:uppercase; line-height:1.4; position:relative; overflow:hidden; }
+        .new-tag { position:absolute; top:5px; right:5px; z-index:10; display:inline-flex; align-items:center; justify-content:center; gap:3px; padding:3px 7px; border:1px solid #93c5fd; border-radius:999px; overflow:hidden; background:linear-gradient(135deg,#60a5fa,#2563eb); color:#fff; font-size:9px; font-weight:900; letter-spacing:.04em; line-height:1.3; box-shadow:0 2px 8px rgba(37,99,235,.55); animation:newTagPulse 1.7s ease-in-out infinite; pointer-events:none; white-space:nowrap; }
+        .new-tag::before { content:'★'; position:relative; z-index:1; font-size:9px; }
+        .new-tag::after { content:''; position:absolute; z-index:0; inset:-50% -65%; background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.78) 50%,transparent 62%); transform:translateX(-140%); animation:rarityShine 2.1s linear infinite; }
+        .new-tag-text { position:relative; z-index:1; }
+        .new-tag.new-tag-inline { position:relative; top:auto; right:auto; vertical-align:middle; margin-left:6px; }
+        @keyframes newTagPulse { 0%,100% { transform:scale(1); box-shadow:0 2px 8px rgba(37,99,235,.5); } 50% { transform:scale(1.07); box-shadow:0 2px 13px rgba(59,130,246,.85); } }
         .rarity-tag::after { content:''; position:absolute; inset:-80% -35%; background:linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.75) 50%, transparent 65%); transform:translateX(-140%); animation:rarityShine 2.1s linear infinite; }
         .rarity-tag.rarity-legendary { color:#451a03; border:1px solid #facc15; background:linear-gradient(135deg,#fde68a,#f59e0b,#fef3c7); box-shadow:0 0 8px rgba(250,204,21,0.7); animation:legendaryTagAnim 1.6s ease-in-out infinite; }
 .rarity-tag.rarity-mythic { color:#faf5ff; border:1px solid #ef4444; background:linear-gradient(135deg,#7e22ce,#db2777,#ef4444); box-shadow:0 0 8px rgba(239,68,68,0.7); animation:mythicTagAnim 1.45s ease-in-out infinite; }
@@ -1004,6 +1002,20 @@ z-index:99999;
                 <label class="switch">
                     <input type="checkbox" id="route-line-checkbox" onchange="toggleRouteLines(this.checked)">
                      <span class="slider"></span>
+                </label>
+            </div>
+            <div class="settings-row">
+                <span>Show airport codes on routes</span>
+                <label class="switch" title="Use airport codes instead of airport names on route labels">
+                    <input type="checkbox" id="route-airport-codes-checkbox" onchange="toggleRouteAirportCodes(this.checked)">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="settings-row">
+                <span>Show cities served on routes</span>
+                <label class="switch" title="Show each airport's served city instead of its name on route labels">
+                    <input type="checkbox" id="route-airport-cities-checkbox" onchange="toggleRouteAirportCities(this.checked)">
+                    <span class="slider"></span>
                 </label>
             </div>
             <div class="settings-row">
@@ -2381,7 +2393,7 @@ z-index:99999;
  
         // ===== REGIONS DATA =====
         const regions = {
-            "New York (US)": { unlocked: false, baseCost: 75, continent: "North America", nation: "USA", flag: "https://i.ibb.co/JWpTFFkp/usa-new-york.png", isSplit: true,
+            "New York (US)": { unlocked: false, baseCost: 75, continent: "North America", nation: "USA", flag: "https://upload.wikimedia.org/wikipedia/commons/1/1a/Flag_of_New_York.svg", isSplit: true,
                 polygon: [[45.01, -73.34],[45.01, -74.66],[45.02, -74.83],[44.84, -75.31],[44.47, -75.81],[44.35, -75.95],[44.28, -76.16],[44.24, -76.16],[44.20, -76.25],[44.20, -76.31],[44.13, -76.35],[44.09, -76.44],[43.63, -76.80],[43.63, -78.69],[43.45, -79.20],[43.26, -79.07],[43.25, -79.06],[43.14, -79.04],[43.12, -79.07],[43.11, -79.06],[43.11, -79.06],[43.08, -79.08],[43.08, -79.07],[43.07, -79.01],[43.06, -79],[43.02, -79.02],[43.00, -79.02],[42.99, -79.01],[42.97, -78.98],[42.96, -78.96],[42.96, -78.93],[42.95, -78.92],[42.92, -78.91],[42.90, -78.91],[42.83, -78.94],[42.52, -79.76],[42.00, -79.76],[42.00, -75.36],[41.94, -75.28],[41.86, -75.25],[41.81, -75.07],[41.51, -75.00],[41.36, -74.70],[41.00, -73.89],[40.76, -74.02],[40.70, -74.03],[40.65, -74.06],[40.64, -74.13],[40.65, -74.19],[40.56, -74.22],[40.55, -74.25],[40.52, -74.25],[40.51, -74.26],[40.48, -74.23],[40.61, -73.14],[41.07, -71.75],[41.24, -72.21],[40.95, -73.61],[41.10, -73.73],[41.21, -73.48],[41.30, -73.55],[42.05, -73.49],[42.05, -73.50],[42.09, -73.51],[42.75, -73.26],[42.75, -73.28],[42.80, -73.29],[42.83, -73.28],[43.53, -73.24],[43.63, -73.31],[43.62, -73.37],[43.57, -73.40],[43.59, -73.43],[43.77, -73.35],[43.88, -73.37],[44.03, -73.41],[44.04, -73.44],[44.19, -73.39],[44.25, -73.32],[44.32, -73.32],[44.37, -73.33],[44.44, -73.29],[44.53, -73.32],[44.59, -73.38],[44.70, -73.37],[44.84, -73.38],[44.97, -73.34],[44.994, -73.35]],
                 airports: [
                     { name: "JFK International (JFK)", lat: 40.6413, lng: -73.7781, isHub: false, baseDemand: 98, type: "airport", isCoastal: true, runwayLength: 14511 },
@@ -2830,7 +2842,7 @@ z-index:99999;
                     { name: "Miquelon Airport (MQC)", lat: 47.0955, lng: -56.3801, isCoastal: true, isHub: false, baseDemand: 22, type: "airport", runwayLength: 3281 }
                 ]
             },
-                        "Ontario (CA)": { unlocked: false, baseCost: 65, continent: "North America", nation: "Canada", flag: "https://i.ibb.co/8tQStw4/can-ontario.png", isSplit: true,
+                        "Ontario (CA)": { unlocked: false, baseCost: 65, continent: "North America", nation: "Canada", flag: "https://upload.wikimedia.org/wikipedia/commons/8/88/Flag_of_Ontario.svg", isSplit: true,
                 polygon:
                                                                 [[51.46, -79.52],[47.56, -79.52],[47.45, -79.59],[47.42, -79.58],[47.25, -79.43],[47.09, -79.44],[47.01, -79.35],[46.96, -79.34],[46.83, -79.22],[46.82, -79.17],[46.71, -79.10],[46.63, -79.02],[46.54, -78.99],[46.46, -78.89],[46.38, -78.72],[46.34, -78.73],[46.29, -78.39],[46.25, -78.31],[46.27, -78.26],[46.27, -78.14],[46.25, -78.00],[46.18, -77.69],[46.20, -77.68],[46.01, -77.28],[45.98, -77.29],[45.94, -77.27],[45.92, -77.24],[45.86, -77.19],[45.83, -77.07],[45.81, -77.05],[45.79, -76.94],[45.89, -76.93],[45.87, -76.78],[45.73, -76.77],[45.71, -76.69],[45.56, -76.66],[45.46, -76.35],[45.47, -76.24],[45.51, -76.23],[45.51, -76.09],[45.46, -75.95],[45.40, -75.90],[45.37, -75.83],[45.41, -75.75],[45.42, -75.70],[45.45, -75.69],[45.54, -75.32],[45.58, -75.16],[45.61, -75.00],[45.65, -74.94],[45.64, -74.64],[45.56, -74.38],[45.31, -74.47],[45.21, -74.34],[45.18, -74.36],[45.14, -74.44],[45.09, -74.48],[45.08, -74.49],[45.07, -74.49],[45.04, -74.56],[45.05, -74.59],            [45.01, -74.66],[45.02, -74.83],[44.84, -75.31],[44.47, -75.81],[44.35, -75.95],[44.28, -76.16],[44.24, -76.16],[44.20, -76.25],[44.20, -76.31],[44.13, -76.35],[44.09, -76.44],[43.63, -76.80],[43.63, -78.69],[43.45, -79.20],[43.26, -79.07],[43.25, -79.06],[43.14, -79.04],[43.12, -79.07],[43.11, -79.06],[43.11, -79.06],[43.08, -79.08],[43.08, -79.07],[43.07, -79.01],[43.06, -79],[43.02, -79.02],[43.00, -79.02],[42.99, -79.01],[42.97, -78.98],[42.96, -78.96],[42.96, -78.93],[42.95, -78.92],[42.92, -78.91],[42.90, -78.91],[42.83, -78.94],                        [42.39, -80.08],[42.21, -81.25],[41.68, -82.40],[41.68, -82.68],[41.86, -83.07],[42.04, -83.15],[42.13, -83.12],[42.17, -83.13],[42.24, -83.13],[42.29, -83.10],[42.31, -83.08],[42.32, -83.06],[42.33, -83.02],[42.33, -82.99],[42.34, -82.96],[42.35, -82.95],[42.37, -82.83],[42.53, -82.67],[42.54, -82.66],[42.55, -82.64],[42.56, -82.63],[42.56, -82.62],[42.55, -82.61],[42.55, -82.58],[42.56, -82.58],[42.61, -82.52],[42.61, -82.52],[42.64, -82.51],[42.66, -82.51],[42.72, -82.48],[42.73, -82.48],[42.76, -82.47],[42.79, -82.47],[42.80, -82.48],[42.83, -82.48],[42.86, -82.47],[42.89, -82.47],[42.94, -82.45],[42.95, -82.43],[42.98, -82.41],[42.99, -82.42],[43.00, -82.42],[43.59, -82.12],[45.34, -82.52],[45.82, -83.60],[46.00, -83.44],[46.12, -83.66],[46.12, -83.83],[46.06, -83.90],[46.06, -83.96],[46.12, -84.01],[46.15, -84.01],[46.31, -84.12],[46.42, -84.15],[46.50, -84.11],[46.53, -84.13],[46.53, -84.18],[46.53, -84.23],[46.49, -84.27],[46.49, -84.29],[46.51, -84.34],[46.51, -84.37],[46.50, -84.40],[46.49, -84.45],[46.45, -84.48],[46.46, -84.56],[46.63, -84.76],[46.89, -84.86],[48.31, -88.37],[48.24, -88.68],[47.97, -89.34],[48.01, -89.49],[48.00, -89.57],[48.00, -89.58],[48.02, -89.61],[48.01, -89.70],[48.02, -89.73],[48.02, -89.82],[47.99, -89.87],[48.00, -89.92],[48.02, -89.93],[48.03, -90.00],[48.06, -90.00],[48.08, -90.02],[48.11, -90.12],[48.10, -90.39],[48.11, -90.40],[48.10, -90.56],[48.12, -90.56],[48.09, -90.75],[48.14, -90.80],[48.15, -90.78],[48.16, -90.78],[48.16, -90.80],[48.24, -90.84],[48.22, -90.98],[48.19, -91.03],[48.15, -91.14],[48.08, -91.25],[48.05, -91.43],[48.07, -91.45],[48.07, -91.49],[48.04, -91.57],[48.05, -91.58],[48.09, -91.57],[48.10, -91.55],[48.11, -91.56],[48.11, -91.58],[48.10, -91.64],[48.12, -91.72],[48.20, -91.71],[48.21, -91.86],[48.27, -92.01],[48.32, -92.00],[48.36, -92.06],[48.36, -92.26],[48.34, -92.29],[48.29, -92.30],[48.25, -92.27],[48.22, -92.37],[48.45, -92.51],[48.44, -92.69],[48.49, -92.70],[48.51, -92.63],[48.54, -92.64],[48.54, -92.73],[48.595073312175636, -92.89451735528236],[48.59646207395981, -92.91013807567295],[48.60688893014087, -92.92944990762602],[48.60831123093907, -92.9499873137789],[48.63020768955329, -92.94978790486223],[48.63154782651104, -92.95477681172115],[48.62375459359772, -92.98451857448156],[48.62330141160495, -93.17904668845293],[48.64274988644034, -93.20819983644306],[48.642568159566196, -93.25385476307288],[48.626028284992834, -93.34846497919185],[48.611360150179244, -93.35536830826209],[48.61405032786284, -93.36211116416996],[48.60613310948411, -93.370946630532],[48.60405751678837, -93.39826682257257],[48.609899707982635, -93.40524219075313],[48.593447599692105, -93.4391889825652],[48.592155648848504, -93.46480660632595],[48.58777252939249, -93.46689921678012],[48.565321758235946, -93.45714383577157],[48.547777689983654, -93.46470048463385],[48.5413351998442, -93.50146508937216],[48.53449327548399, -93.52086267533191],[48.52897104823437, -93.5520438415476],[48.52535136511823, -93.58279982466775],[48.52187679253278, -93.60968625238625],[48.52621997102108, -93.62214581645092],[48.53143129359675, -93.62542464909953],[48.52795713813487, -93.63657268010475],[48.519270706669325, -93.64575341152083],[48.51579571694934, -93.79526818029687],[48.530997037198915, -93.8195315418965],[48.544457253790625, -93.81166234353987],[48.574404243122174, -93.80510467824267],[48.628610889022006, -93.8398603043178],[48.65992893019448, -94.25420311745621],[48.68288072826272, -94.25026851827789],[48.70928400822605, -94.41355438417806],[48.69240481921981, -94.4456869441343],[48.70491553851296, -94.5410726111303],[48.77713535917471, -94.69189891296578],[48.831668743167135, -94.70265217995886],[48.839652616683004, -94.68527215858973],[48.883905661476426, -94.68395964404957],[49.09808336992022, -94.74945793885661],[49.11871044477287, -94.7730900766006],[49.19672098743928, -94.79559687445197],[49.211426180728544, -94.7944715345594],[49.29149263447815, -94.82485571165881],[49.36754621857726, -94.95562445111759],[49.355819604167394, -95.01526746542379],[49.352887513618285, -95.05915572123402],[49.38366574754938, -95.15368427220993],[52.840106517196496, -95.15341450719193],[53.75017141766302, -93.62957143447007],[56.85069830521149, -88.97954237505876],[56.545683709864484, -87.8863025651559],[56.056876251768806, -87.355498475296],[55.63599436875614, -85.46758702167068],[55.28228866775571, -84.70695023310859],[55.209961421334796, -82.13273148318426],[53.258159525712074, -81.97838599891702],[52.99547456267974, -82.16991324783554],[51.752804389584924, -80.48994569537498],             [51.46007362270733, -79.51861178563989]],
                 airports: [
@@ -3901,19 +3913,19 @@ z-index:99999;
         const aircraftCatalog = {
             "Cessna 172 Skyhawk":       { name: "Cessna 172 Skyhawk",    category: "Cessna", price: 25000,    pax: 3,  rangeNM: 696,  topSpeedKnots: 122, minRank: 1,  iconSize: 20, img: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Cessna_172S_Skyhawk_SP%2C_Private_JP6817606.jpg", type: "plane", rarity: "common" },
             "Cessna 208 Caravan":       { name: "Cessna 208 Caravan",    category: "Other",  price: 95000,    pax: 11,  rangeNM: 1070,  topSpeedKnots: 186, minRank: 3,  iconSize: 24, img: "https://upload.wikimedia.org/wikipedia/commons/b/b3/Iraqi_Air_Force_Cessna_208_Caravan_training_mission.jpg", type: "plane", rarity: "common" },
-            "Beriev Be-30":       { name: "Beriev Be-30",    category: "Other",  price: 65000,    pax: 15,  rangeNM: 700,  topSpeedKnots: 260, minRank: 2,  iconSize: 24, img: "https://www.aviastar.org/pictures/russia/be-32.jpg", type: "plane", rarity: "common", isNew:true },
-            "Britten-Norman Trislander": { name: "Britten-Norman Trislander", category: "Other",  price: 55000,    pax: 16,  rangeNM: 870,   topSpeedKnots: 160, minRank: 2,  iconSize: 24, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/G-FTSE_Trislander_Aurigny_Air_Services_%287003405361%29.jpg/1280px-G-FTSE_Trislander_Aurigny_Air_Services_%287003405361%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", isNew: true, rarity: "common" },
-            "Britten-Norman BN-2 Islander": { name: "Britten-Norman BN-2 Islander", category: "Other",  price: 35000,    pax: 9,  rangeNM: 755,   topSpeedKnots: 148, minRank: 1,  iconSize: 24, img: "https://upload.wikimedia.org/wikipedia/commons/2/20/Britten-Norman_BN-2A-26_Islander%2C_Winair_-_Windward_Islands_Airways_JP5823246.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", type: "plane", isNew: true, rarity: "common" },
+            "Beriev Be-30":       { name: "Beriev Be-30",    category: "Other",  price: 65000,    pax: 15,  rangeNM: 700,  topSpeedKnots: 260, minRank: 2,  iconSize: 24, img: "https://www.aviastar.org/pictures/russia/be-32.jpg", type: "plane", rarity: "common", isNew:false },
+            "Britten-Norman Trislander": { name: "Britten-Norman Trislander", category: "Other",  price: 55000,    pax: 16,  rangeNM: 870,   topSpeedKnots: 160, minRank: 2,  iconSize: 24, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/G-FTSE_Trislander_Aurigny_Air_Services_%287003405361%29.jpg/1280px-G-FTSE_Trislander_Aurigny_Air_Services_%287003405361%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", isNew: false, rarity: "common" },
+            "Britten-Norman BN-2 Islander": { name: "Britten-Norman BN-2 Islander", category: "Other",  price: 35000,    pax: 9,  rangeNM: 755,   topSpeedKnots: 148, minRank: 1,  iconSize: 24, img: "https://upload.wikimedia.org/wikipedia/commons/2/20/Britten-Norman_BN-2A-26_Islander%2C_Winair_-_Windward_Islands_Airways_JP5823246.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", type: "plane", isNew: false, rarity: "common" },
             "de Havilland Canada DHC-6 Twin Otter": { name: "de Havilland Canada DHC-6 Twin Otter", category: "Other", price: 120000, pax: 20, rangeNM: 771, topSpeedKnots: 160, minRank: 3, iconSize: 24, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/WinAir_De_Havilland_Canada_DHC-6-300_Twin_Otter_Breidenstein.jpg/1280px-WinAir_De_Havilland_Canada_DHC-6-300_Twin_Otter_Breidenstein.jpg", type: "plane", rarity: "common" },
             "Saab 340":                 { name: "Saab 340",              category: "Other",  price: 220000,   pax: 34,  rangeNM: 730,  topSpeedKnots: 283, minRank: 3,  iconSize: 24, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Saab_340_G-LGNC_IMG_3425_%2811712072893%29.jpg/1920px-Saab_340_G-LGNC_IMG_3425_%2811712072893%29.jpg", type: "plane", rarity: "common" },
             "ATR 72-600":               { name: "ATR 72-600",            category: "ATR",    price: 480000,   pax: 72,  rangeNM: 758,  topSpeedKnots: 275, minRank: 4,  iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Wings_Air_ATR_72-600_with_special_livery_as_the_50th_delivered_aircraft.jpg/1280px-Wings_Air_ATR_72-600_with_special_livery_as_the_50th_delivered_aircraft.jpg", type: "plane", rarity: "uncommon" },
-            "ATR 42-600":               { name: "ATR 42-600",            category: "ATR",    price: 350000,   pax: 48,  rangeNM: 726,  topSpeedKnots: 289, minRank: 4,  iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/ATR_42-500_Hop%21_%28HOP%29_F-GPYK_-_MSN_537_%2810276128103%29.jpg/1280px-ATR_42-500_Hop%21_%28HOP%29_F-GPYK_-_MSN_537_%2810276128103%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "uncommon", isNew:true },
+            "ATR 42-600":               { name: "ATR 42-600",            category: "ATR",    price: 350000,   pax: 48,  rangeNM: 726,  topSpeedKnots: 289, minRank: 4,  iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/ATR_42-500_Hop%21_%28HOP%29_F-GPYK_-_MSN_537_%2810276128103%29.jpg/1280px-ATR_42-500_Hop%21_%28HOP%29_F-GPYK_-_MSN_537_%2810276128103%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "uncommon", isNew:false },
             "Bombardier Q400":          { name: "Bombardier Q400",       category: "Other",  price: 850000,   pax: 82,  rangeNM: 1100, topSpeedKnots: 360, minRank: 5,  iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Hamburg_Airport_Wider%C3%B8e_Bombardier_DHC-8-402Q_LN-WDR_%28DSC08713%29.jpg/1920px-Hamburg_Airport_Wider%C3%B8e_Bombardier_DHC-8-402Q_LN-WDR_%28DSC08713%29.jpg", type: "plane", rarity: "uncommon" },
             "Airbus A220-300":          { name: "Airbus A220-300",       category: "Airbus", price: 1800000,  pax: 130, rangeNM: 3400, topSpeedKnots: 488, minRank: 8,  iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Delta_Airbus_A220-300_N333DU_departing_Boston_June_2025.jpg/1920px-Delta_Airbus_A220-300_N333DU_departing_Boston_June_2025.jpg", type: "plane", rarity: "uncommon" },
-             "Airbus A220-100":          { name: "Airbus A220-100",       category: "Airbus", price: 1610000,  pax: 110, rangeNM: 3600, topSpeedKnots: 488, minRank: 8,  iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/ITA-220.jpg/1920px-ITA-220.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "uncommon", isNew:true },
+             "Airbus A220-100":          { name: "Airbus A220-100",       category: "Airbus", price: 1610000,  pax: 110, rangeNM: 3600, topSpeedKnots: 488, minRank: 8,  iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/ITA-220.jpg/1920px-ITA-220.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "uncommon", isNew:false },
             "Boeing 737-800":           { name: "Boeing 737-800",        category: "Boeing", price: 2800000,  pax: 160, rangeNM: 2927, topSpeedKnots: 452, minRank: 12,  iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/D-ATUF_B737-8K5W_TUIfly-Hapag_retro_PMI_26SEP10_%286341092368%29.jpg/1280px-D-ATUF_B737-8K5W_TUIfly-Hapag_retro_PMI_26SEP10_%286341092368%29.jpg", type: "plane", rarity: "rare" },
             "Airbus A320":              { name: "Airbus A320",           category: "Airbus", price: 2600000,  pax: 150, rangeNM: 3350, topSpeedKnots: 448, minRank: 11,  iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/c/c1/Airbus_A320-214%2C_Airbus_Industrie_JP7617615.jpg", type: "plane", rarity: "rare" },
-            "Airbus A320neo":              { name: "Airbus A320neo",           category: "Airbus", price: 2750000,  pax: 165, rangeNM: 3500, topSpeedKnots: 473, minRank: 12,  iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/IndiGo_Airbus_A320neo_F-WWDG_%28to_VT-ITI%29_%2828915135713%29.jpg/1280px-IndiGo_Airbus_A320neo_F-WWDG_%28to_VT-ITI%29_%2828915135713%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "rare", isNew:true },
+            "Airbus A320neo":              { name: "Airbus A320neo",           category: "Airbus", price: 2750000,  pax: 165, rangeNM: 3500, topSpeedKnots: 473, minRank: 12,  iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/IndiGo_Airbus_A320neo_F-WWDG_%28to_VT-ITI%29_%2828915135713%29.jpg/1280px-IndiGo_Airbus_A320neo_F-WWDG_%28to_VT-ITI%29_%2828915135713%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "rare", isNew:false },
             "Embraer E175":             { name: "Embraer E175",          category: "Other",  price: 2200000,  pax: 76,  rangeNM: 2200, topSpeedKnots: 470, minRank: 9,  iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/N199SY_SkyWest_Embraer_175_for_Alaska_Airlines.jpg/1920px-N199SY_SkyWest_Embraer_175_for_Alaska_Airlines.jpg", type: "plane", rarity: "uncommon" },
             "Boeing 787-9 Dreamliner":  { name: "Boeing 787-9 Dreamliner", category: "Boeing", price: 8500000, pax: 242, rangeNM: 7305, topSpeedKnots: 516, minRank: 16, iconSize: 32, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Boeing_787_N1015B_ANA_Airlines_%2827611880663%29_%28cropped%29.jpg/1920px-Boeing_787_N1015B_ANA_Airlines_%2827611880663%29_%28cropped%29.jpg", type: "plane", rarity: "epic" },
             "Airbus A350-900":          { name: "Airbus A350-900",       category: "Airbus", price: 13000000, pax: 315, rangeNM: 8500, topSpeedKnots: 513, minRank: 20,  iconSize: 32, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/F-WWCF_A350_LBG_SIAE_2015_%2818953559366%29.jpg/1920px-F-WWCF_A350_LBG_SIAE_2015_%2818953559366%29.jpg", type: "plane", rarity: "epic" },
@@ -3926,11 +3938,16 @@ z-index:99999;
             "Boeing 717":               { name: "Boeing 717",               category: "Boeing", price: 1600000,  pax: 134, rangeNM: 1430, topSpeedKnots: 447, minRank: 7,  iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/0/0d/Delta_Air_Lines_Boeing_717-2BD_N966AT.jpg", type: "plane", rarity: "uncommon" },
             "Airbus A318":              { name: "Airbus A318",              category: "Airbus", price: 1900000,  pax: 107, rangeNM: 3100, topSpeedKnots: 449, minRank: 9,  iconSize: 26, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiLcXqOCUeZP1tH7hPS47xaSb2Q7_FcOshG4Ur55XzgQ&s=10", type: "plane", rarity: "uncommon" },
             "Airbus A319":              { name: "Airbus A319",              category: "Airbus", price: 2200000,  pax: 124, rangeNM: 3700, topSpeedKnots: 448, minRank: 10, iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/4/4d/United_Airbus_A319_%2813942617705%29.jpg", type: "plane", rarity: "uncommon" },
-            "Airbus A319neo":              { name: "Airbus A319neo",              category: "Airbus", price: 2400000,  pax: 140, rangeNM: 3750, topSpeedKnots: 473, minRank: 11, iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/e/eb/Airbus_A319-151N%2C_Airbus_Industrie_JP9105933.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", type: "plane", rarity: "rare", isNew:true },
+            "Airbus A319neo":              { name: "Airbus A319neo",              category: "Airbus", price: 2400000,  pax: 140, rangeNM: 3750, topSpeedKnots: 473, minRank: 11, iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/e/eb/Airbus_A319-151N%2C_Airbus_Industrie_JP9105933.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", type: "plane", rarity: "rare", isNew:false },
             "Boeing 737-700":            { name: "Boeing 737-700",           category: "Boeing", price: 2300000,  pax: 140, rangeNM: 3440, topSpeedKnots: 448, minRank: 10, iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/United_Boeing_737-700_N54711_MD1.jpg/3840px-United_Boeing_737-700_N54711_MD1.jpg", type: "plane", rarity: "uncommon" },
+            "Boeing 777-300ER":            { name: "Boeing 777-300ER",           category: "Boeing", price: 14500000,  pax: 396, rangeNM: 7370, topSpeedKnots: 593, minRank: 14, iconSize: 30, img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Air_India_One_Chennai.png/1920px-Air_India_One_Chennai.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "epic", isNew:true },
+            "Boeing 777-300":            { name: "Boeing 777-300",           category: "Boeing", price: 13700000,  pax: 396, rangeNM: 6030, topSpeedKnots: 512, minRank: 14, iconSize: 30, img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/B-HNF%40HKG_%2820190716164500%29.jpg/1280px-B-HNF%40HKG_%2820190716164500%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "epic", isNew:true },
+            "Boeing 777-200":            { name: "Boeing 777-200",           category: "Boeing", price: 12600000,  pax: 313, rangeNM: 5240, topSpeedKnots: 512, minRank: 13, iconSize: 28, img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/N774UA_B777-222_United_Al_LHR_01JUN02_%288187152724%29.jpg/1920px-N774UA_B777-222_United_Al_LHR_01JUN02_%288187152724%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "epic", isNew:true },
+          "Boeing 777-200ER":            { name: "Boeing 777-200ER",           category: "Boeing", price: 13100000,  pax: 313, rangeNM: 7065, topSpeedKnots: 512, minRank: 13, iconSize: 28, img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/G-VIIN_Boeing_772_British_Airways_%2813894471233%29.jpg/1280px-G-VIIN_Boeing_772_British_Airways_%2813894471233%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "epic", isNew:true },
+          "Boeing 777-200LR":            { name: "Boeing 777-200LR",           category: "Boeing", price: 13200000,  pax: 317, rangeNM: 8555, topSpeedKnots: 512, minRank: 13, iconSize: 28, img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/AP-BGY_KJFK_%2837725309116%29.jpg/1920px-AP-BGY_KJFK_%2837725309116%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "epic", isNew:true },
             "Boeing 737 MAX 8":         { name: "Boeing 737 MAX 8",         category: "Boeing", price: 3200000,  pax: 178, rangeNM: 3550, topSpeedKnots: 453, minRank: 12, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/3/32/Alaska_737_Max_9.jpg", type: "plane", rarity: "rare" },
-            "Airbus A330-300":              { name: "Airbus A330-300",              category: "Airbus", price: 10000000, pax: 335, rangeNM: 6340, topSpeedKnots: 475, minRank: 17, iconSize: 32, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Turkish_Airlines%2C_Airbus_A330-300_TC-JNL_NRT_%2823708073592%29.jpg/330px-Turkish_Airlines%2C_Airbus_A330-300_TC-JNL_NRT_%2823708073592%29.jpg", type: "plane", rarity: "epic", isNew:true },
-            "Airbus A330-200":              { name: "Airbus A330-200",              category: "Airbus", price: 9700000, pax: 246, rangeNM: 7260, topSpeedKnots: 475, minRank: 17, iconSize: 32, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/F-WWCB_A330-203_Airbus_Industrie_TLS_27SEP13_%289972134676%29.jpg/1280px-F-WWCB_A330-203_Airbus_Industrie_TLS_27SEP13_%289972134676%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "epic", isNew:true },
+            "Airbus A330-300":              { name: "Airbus A330-300",              category: "Airbus", price: 10000000, pax: 335, rangeNM: 6340, topSpeedKnots: 475, minRank: 17, iconSize: 32, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Turkish_Airlines%2C_Airbus_A330-300_TC-JNL_NRT_%2823708073592%29.jpg/330px-Turkish_Airlines%2C_Airbus_A330-300_TC-JNL_NRT_%2823708073592%29.jpg", type: "plane", rarity: "epic", isNew:false },
+            "Airbus A330-200":              { name: "Airbus A330-200",              category: "Airbus", price: 9700000, pax: 246, rangeNM: 7260, topSpeedKnots: 475, minRank: 17, iconSize: 32, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/F-WWCB_A330-203_Airbus_Industrie_TLS_27SEP13_%289972134676%29.jpg/1280px-F-WWCB_A330-203_Airbus_Industrie_TLS_27SEP13_%289972134676%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "epic", isNew:false },
             "Airbus A340":              { name: "Airbus A340",              category: "Airbus", price: 11500000, pax: 295, rangeNM: 7450, topSpeedKnots: 494, minRank: 18, iconSize: 32, img: "https://upload.wikimedia.org/wikipedia/commons/e/ec/Frankfurt_Airport_Lufthansa_Airbus_A340-313_D-AIGY_%28DSC02566%29.jpg", type: "plane", rarity: "epic" },
             "Boeing 747-400":           { name: "Boeing 747-400",           category: "Boeing", price: 17000000, pax: 416, rangeNM: 7260, topSpeedKnots: 490, minRank: 22, iconSize: 36, img: "https://upload.wikimedia.org/wikipedia/commons/4/48/Frankfurt_Airport_Lufthansa_Boeing_747-430_D-ABVY_%28DSC09727%29.jpg", type: "plane", rarity: "epic" },
             "Airbus A380":              { name: "Airbus A380",           category: "Airbus", price: 32000000, pax: 525, rangeNM: 7991, topSpeedKnots: 515, minRank: 30, iconSize: 38, img: "https://upload.wikimedia.org/wikipedia/commons/e/ef/Singapore_Airlines_A380-841_%289V-SKB%29_landing_at_Singapore_Changi_Airport_%283%29.jpg", type: "plane", rarity: "legendary" },
@@ -3950,29 +3967,29 @@ z-index:99999;
             "Fokker 70":                { name: "Fokker 70",                category: "Other",  price: 1300000,  pax: 79,  rangeNM: 1500, topSpeedKnots: 461, minRank: 8,  iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/PH-JCT_Fokker_70_KLM_cityhopper.JPG/1280px-PH-JCT_Fokker_70_KLM_cityhopper.JPG", type: "plane", rarity: "uncommon" },
             "Bombardier CRJ700":        { name: "Bombardier CRJ700",        category: "Other",  price: 1400000,  pax: 78,  rangeNM: 1520, topSpeedKnots: 473, minRank: 8,  iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/c/c1/F-GRZA_%287446799514%29.jpg", type: "plane", rarity: "uncommon" },
             "Fokker 100":               { name: "Fokker 100",               category: "Other",  price: 1500000,  pax: 109, rangeNM: 1500, topSpeedKnots: 468, minRank: 9,  iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Fokker_100_%28KLM%29_PH-OFN_%2810676665315%29.jpg/1280px-Fokker_100_%28KLM%29_PH-OFN_%2810676665315%29.jpg", type: "plane", rarity: "uncommon" },
-            "Boeing 737-600":           { name: "Boeing 737-600",           category: "Boeing",  price: 1900000,  pax: 108, rangeNM: 3235, topSpeedKnots: 453, minRank: 11, iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Sas_b737-600_ln-rcw_arp.jpg/1280px-Sas_b737-600_ln-rcw_arp.jpg", type: "plane", rarity: "rare" },
+            "Boeing 737-600":           { name: "Boeing 737-600",           category: "Boeing",  price: 1900000,  pax: 108, rangeNM: 3235, topSpeedKnots: 453, minRank: 11, iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Sas_b737-600_ln-rcw_arp.jpg/1280px-Sas_b737-600_ln-rcw_arp.jpg", type: "plane", rarity: "uncommon" },
             "Boeing 737 MAX 9":         { name: "Boeing 737 MAX 9",         category: "Boeing",  price: 3400000,  pax: 193, rangeNM: 3550, topSpeedKnots: 453, minRank: 13, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Boeing%2C_N7379E%2C_Boeing_737-9_MAX_%28cropped%29.jpg/1280px-Boeing%2C_N7379E%2C_Boeing_737-9_MAX_%28cropped%29.jpg", type: "plane", rarity: "rare" },
             "Boeing 737 MAX 10":        { name: "Boeing 737 MAX 10",        category: "Boeing",  price: 3750000,  pax: 204, rangeNM: 3300, topSpeedKnots: 453, minRank: 15, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/737_MAX_10_Roll_Out_%28Nov_2019%29_-_003.jpg/1920px-737_MAX_10_Roll_Out_%28Nov_2019%29_-_003.jpg", type: "plane", rarity: "rare" },
             "COMAC C919":               { name: "COMAC C919",               category: "Other",  price: 3200000,  pax: 168, rangeNM: 3000, topSpeedKnots: 471, minRank: 12, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/B-919A%40PEK_%2820221226151722%29.jpg/1280px-B-919A%40PEK_%2820221226151722%29.jpg", type: "plane", rarity: "rare" },
             "Airbus A321":              { name: "Airbus A321",              category: "Airbus", price: 3100000,  pax: 200, rangeNM: 3200, topSpeedKnots: 447, minRank: 12, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Airbus_A321-231%28w%29_%E2%80%98N915US%E2%80%99_American_Airlines_%2828442733186%29.jpg/1280px-Airbus_A321-231%28w%29_%E2%80%98N915US%E2%80%99_American_Airlines_%2828442733186%29.jpg", type: "plane", rarity: "rare" },
-            "Airbus A321neo":              { name: "Airbus A321neo",              category: "Airbus", price: 4600000,  pax: 206, rangeNM: 4000, topSpeedKnots: 473, minRank: 14, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/N923VA_Virgin_America_Airbus_A321-253N_s-n_7861_%223-2-1_liftoff%22_%2839621889171%29.jpg/1920px-N923VA_Virgin_America_Airbus_A321-253N_s-n_7861_%223-2-1_liftoff%22_%2839621889171%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "rare", isNew:true },
+            "Airbus A321neo":              { name: "Airbus A321neo",              category: "Airbus", price: 4600000,  pax: 206, rangeNM: 4000, topSpeedKnots: 473, minRank: 14, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/N923VA_Virgin_America_Airbus_A321-253N_s-n_7861_%223-2-1_liftoff%22_%2839621889171%29.jpg/1920px-N923VA_Virgin_America_Airbus_A321-253N_s-n_7861_%223-2-1_liftoff%22_%2839621889171%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "rare", isNew:false },
             "Boeing 737-900":           { name: "Boeing 737-900",           category: "Boeing", price: 3400000,  pax: 189, rangeNM: 3200, topSpeedKnots: 453, minRank: 13, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Alaska_Boeing_737-900_Airwim-2.jpg", type: "plane", rarity: "rare" },
             "Airbus A350-1000":         { name: "Airbus A350-1000",         category: "Airbus", price: 15500000, pax: 366, rangeNM: 8700, topSpeedKnots: 513, minRank: 21, iconSize: 32, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Paris_Air_Show_2019%2C_Le_Bourget_%28SIAE9586%29.jpg/1280px-Paris_Air_Show_2019%2C_Le_Bourget_%28SIAE9586%29.jpg", type: "plane", rarity: "epic" },       
             "Bombardier CRJ-900":                  { name: "Bombardier CRJ-900",                  category: "Other",  price: 1700000,  pax: 90,  rangeNM: 1550, topSpeedKnots: 470, minRank: 7,  iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/0/05/EC-JTU_%288544702097%29.jpg", type: "plane", rarity: "uncommon" },
             "Ilyushin Il-96":           { name: "Ilyushin Il-96",           category: "Other",  price: 9500000,  pax: 300, rangeNM: 5000, topSpeedKnots: 480, minRank: 18, iconSize: 32, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/CU-T1250%40PEK_%2820181107114529%29.jpg/1920px-CU-T1250%40PEK_%2820181107114529%29.jpg", type: "plane", rarity: "epic" },
-            "Beriev Be-200 Altair":           { name: "Beriev Be-200 Altair",           category: "Other",  price: 500000,  pax: 44, rangeNM: 1100, topSpeedKnots: 380, minRank: 5, iconSize: 32, img: "https://upload.wikimedia.org/wikipedia/commons/7/71/Beriev_Be-200_AN0213589.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original", type: "plane", rarity: "uncommon", isNew:true, waterOnly:true},
+            "Beriev Be-200 Altair":           { name: "Beriev Be-200 Altair",           category: "Other",  price: 500000,  pax: 44, rangeNM: 1100, topSpeedKnots: 380, minRank: 5, iconSize: 32, img: "https://upload.wikimedia.org/wikipedia/commons/7/71/Beriev_Be-200_AN0213589.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original", type: "plane", rarity: "uncommon", isNew:false, waterOnly:true},
 
         };
  
         // ===== CARGO AIRCRAFT (unlock at rank 10+) =====
         const cargoCatalog = {
             "Cessna 208B Cargomaster":  { name: "Cessna 208B Cargomaster", category: "Cargo", price: 55000,    cargo: 1587,   rangeNM: 792,  topSpeedKnots: 185, minRank: 6, iconSize: 24, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Cessna_208B_Caravan_%27N876FE%27_FedEx_%2813006463414%29.jpg/1280px-Cessna_208B_Caravan_%27N876FE%27_FedEx_%2813006463414%29.jpg", type: "cargo-plane", isCargo: true, rarity: "common" },
-            "Cessna 408 SkyCourier":  { name: "Cessna 408 SkyCourier", category: "Cargo", price: 105000,    cargo: 2722,   rangeNM: 386,  topSpeedKnots: 210, minRank: 8, iconSize: 24, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/2021-07-27_CessnaSkyCourier.jpg/1280px-2021-07-27_CessnaSkyCourier.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "cargo-plane", isCargo: true, rarity: "common", isNew:true },
+            "Cessna 408 SkyCourier":  { name: "Cessna 408 SkyCourier", category: "Cargo", price: 105000,    cargo: 2722,   rangeNM: 386,  topSpeedKnots: 210, minRank: 8, iconSize: 24, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/2021-07-27_CessnaSkyCourier.jpg/1280px-2021-07-27_CessnaSkyCourier.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "cargo-plane", isCargo: true, rarity: "common", isNew:false },
             "ATR 72 Freighter":         { name: "ATR 72 Freighter",         category: "Cargo", price: 750000,   cargo: 8900,   rangeNM: 950,  topSpeedKnots: 270, minRank: 8, iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/9/99/ATR_3.jpg", type: "cargo-plane", isCargo: true, rarity: "uncommon" },
             "Boeing 737-800F":          { name: "Boeing 737-800F",          category: "Cargo", price: 3800000,  cargo: 23900,  rangeNM: 2025, topSpeedKnots: 454, minRank: 14, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/G-NPTA_Boeing_737-86N_BCF_%28West_Atlantic_UK%29_at_East_Midlands_Airport.jpg/1280px-G-NPTA_Boeing_737-86N_BCF_%28West_Atlantic_UK%29_at_East_Midlands_Airport.jpg", type: "cargo-plane", isCargo: true, rarity: "rare" },
             "Boeing 767-300F":          { name: "Boeing 767-300F",          category: "Cargo", price: 9000000,  cargo: 52700,  rangeNM: 3225, topSpeedKnots: 461, minRank: 19, iconSize: 30, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/N107FE%40PEK_%2820190520150305%29.jpg/1280px-N107FE%40PEK_%2820190520150305%29.jpg", type: "cargo-plane", isCargo: true, rarity: "epic" },
             "Airbus A330-200F":         { name: "Airbus A330-200F",         category: "Cargo", price: 16000000, cargo: 70000,  rangeNM: 4000, topSpeedKnots: 470, minRank: 23, iconSize: 32, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/CGN_20190331_SU-GCE_05.jpg/1280px-CGN_20190331_SU-GCE_05.jpg", type: "cargo-plane", isCargo: true, rarity: "epic" },
-            "Boeing 777F":              { name: "Boeing 777F",              category: "Cargo", price: 22000000, cargo: 103700, rangeNM: 4970, topSpeedKnots: 511, minRank: 25, iconSize: 34, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/N866FD%40PEK_%2820200420152652%29.jpg/1280px-N866FD%40PEK_%2820200420152652%29.jpg", type: "cargo-plane", isCargo: true, rarity: "legendary" },
+            "Boeing 777F":              { name: "Boeing 777F",              category: "Cargo", price: 22000000, cargo: 103700, rangeNM: 4970, topSpeedKnots: 511, minRank: 25, iconSize: 34, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/N866FD%40PEK_%2820200420152652%29.jpg/1280px-N866FD%40PEK_%2820200420152652%29.jpg", type: "cargo-plane", isCargo: true, rarity: "legendary", isNew:false },
             "Boeing 747-8F":            { name: "Boeing 747-8F",            category: "Cargo", price: 28000000, cargo: 137700, rangeNM: 4120, topSpeedKnots: 490, minRank: 26, iconSize: 36, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/UPS_Boeing_747-8F_N611UP.jpg/1280px-UPS_Boeing_747-8F_N611UP.jpg", type: "cargo-plane", isCargo: true, rarity: "legendary" },
             "Antonov An-124 Ruslan":    { name: "Antonov An-124 Ruslan",    category: "Cargo", price: 35000000, cargo: 150000, rangeNM: 2000, topSpeedKnots: 465, minRank: 31, iconSize: 38, img: "https://upload.wikimedia.org/wikipedia/commons/b/b6/%D0%90%D0%BD%D1%82%D0%BE%D0%BD%D0%BE%D0%B2_%D0%90%D0%BD-124_9773054055093%2C_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0_-_%D0%94%D0%BE%D0%BC%D0%BE%D0%B4%D0%B5%D0%B4%D0%BE%D0%B2%D0%BE_RP2297.jpg", type: "cargo-plane", isCargo: true, rarity: "legendary" },
             "Antonov An-22":            { name: "Antonov An-22",            category: "Cargo", price: 12000000, cargo: 80000,  rangeNM: 2700, topSpeedKnots: 400, minRank: 19, iconSize: 38, img: "https://upload.wikimedia.org/wikipedia/commons/e/e1/Antonov_An-22A_Antei%2C_Russia_-_Air_Force_AN2203462.jpg", type: "cargo-plane", isCargo: true, rarity: "epic" },
@@ -3998,11 +4015,11 @@ z-index:99999;
           const legacyAircraftCatalog = { 
     "Boeing 727-200":          { name: "Boeing 727-200",              category: "Legacy", price: 320,  pax: 189, rangeNM: 1900, topSpeedKnots: 511,  minRank: 26, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/11gg_-_Northwest_Airlines_Boeing_727-251%3B_N203US%40FLL%3B30.01.1998_%288064695962%29.jpg/1280px-11gg_-_Northwest_Airlines_Boeing_727-251%3B_N203US%40FLL%3B30.01.1998_%288064695962%29.jpg", type: "legacy-plane", isCargo: false, rarity: "rare" },
     "Boeing 314 Clipper":      { name: "Boeing 314 Clipper",          category: "Legacy", price: 130,  pax: 68,  rangeNM: 3202, topSpeedKnots: 180,  minRank: 21, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/6/6e/Boeing_314_Clipper-cropped.jpg", type: "legacy-plane", isCargo: false, rarity: "common", waterOnly: true },
-    "Saunders-Roe SR.45 Princess":      { name: "Saunders-Roe SR.45 Princess",          category: "Legacy", price: 168,  pax: 105,  rangeNM: 4970, topSpeedKnots: 330,  minRank: 21, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Saunders-Roe%2C_SR45%2C_Princess.jpg/1280px-Saunders-Roe%2C_SR45%2C_Princess.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "legacy-plane", isCargo: false, rarity: "uncommon", waterOnly: true, isNew:true },   
-    "Aérospatiale N 262":            { name: "Aérospatiale N 262",                category: "Legacy", price: 40,   pax: 29,  rangeNM: 600, topSpeedKnots: 208,  minRank: 17, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/2/20/Aerospatiale_N-262D-51_Fregate.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", type: "legacy-plane", isCargo: false, rarity: "common", isNew:true },
+    "Saunders-Roe SR.45 Princess":      { name: "Saunders-Roe SR.45 Princess",          category: "Legacy", price: 168,  pax: 105,  rangeNM: 4970, topSpeedKnots: 330,  minRank: 21, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Saunders-Roe%2C_SR45%2C_Princess.jpg/1280px-Saunders-Roe%2C_SR45%2C_Princess.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "legacy-plane", isCargo: false, rarity: "uncommon", waterOnly: true, isNew:false },   
+    "Aérospatiale N 262":            { name: "Aérospatiale N 262",                category: "Legacy", price: 40,   pax: 29,  rangeNM: 600, topSpeedKnots: 208,  minRank: 17, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/2/20/Aerospatiale_N-262D-51_Fregate.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", type: "legacy-plane", isCargo: false, rarity: "common", isNew:false },
     "Douglas DC-3":            { name: "Douglas DC-3",                category: "Legacy", price: 50,   pax: 30,  rangeNM: 1370, topSpeedKnots: 223,  minRank: 18, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/d/df/Douglas_DC-3%2C_SE-CFP.jpg", type: "legacy-plane", isCargo: false, rarity: "common" },
-    "Douglas DC-1":            { name: "Douglas DC-1",                category: "Legacy", price: 35,   pax: 12,  rangeNM: 870, topSpeedKnots: 180,  minRank: 15, iconSize: 28, img: "https://vintageaviationnews.com/wp-content/uploads/Douglas-DC-1-X223Y.webp", type: "legacy-plane", isCargo: false, rarity: "common", isNew:true },
-    "Douglas DC-2":            { name: "Douglas DC-2",                category: "Legacy", price: 37,   pax: 14,  rangeNM: 870, topSpeedKnots: 180,  minRank: 15, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/DC-2_CN1368.jpg/1920px-DC-2_CN1368.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "legacy-plane", isCargo: false, rarity: "common", isNew:true },
+    "Douglas DC-1":            { name: "Douglas DC-1",                category: "Legacy", price: 35,   pax: 12,  rangeNM: 870, topSpeedKnots: 180,  minRank: 15, iconSize: 28, img: "https://vintageaviationnews.com/wp-content/uploads/Douglas-DC-1-X223Y.webp", type: "legacy-plane", isCargo: false, rarity: "common", isNew:false },
+    "Douglas DC-2":            { name: "Douglas DC-2",                category: "Legacy", price: 37,   pax: 14,  rangeNM: 870, topSpeedKnots: 180,  minRank: 15, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/DC-2_CN1368.jpg/1920px-DC-2_CN1368.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "legacy-plane", isCargo: false, rarity: "common", isNew:false },
     "Concorde":                { name: "Aérospatiale-BAC Concorde",   category: "Legacy", price: 1800, pax: 100, rangeNM: 3900, topSpeedKnots: 1176, minRank: 40, iconSize: 42, img: "https://upload.wikimedia.org/wikipedia/commons/8/86/Concorde_first_visit_Heathrow_Fitzgerald.jpg", type: "legacy-plane", isCargo: false, rarity: "legendary" },
     "Vickers VC10":            { name: "Vickers VC10",                category: "Legacy", price: 240,  pax: 151, rangeNM: 4100, topSpeedKnots: 505,  minRank: 24, iconSize: 30, img: "https://upload.wikimedia.org/wikipedia/commons/e/e7/Ghana_Airways_VC-10_9G-ABO_LHR_1972-9-17.png", type: "legacy-plane", isCargo: false, rarity: "uncommon" },
     "McDonnell Douglas DC-10": { name: "McDonnell Douglas DC-10",     category: "Legacy", price: 500,  pax: 380, rangeNM: 4350, topSpeedKnots: 490,  minRank: 30, iconSize: 34, img: "https://upload.wikimedia.org/wikipedia/commons/d/d9/Continental_Airlines_DC-10.jpg", type: "legacy-plane", isCargo: false, rarity: "epic" },
@@ -4015,7 +4032,7 @@ z-index:99999;
     "Lockheed Constellation":   { name: "Lockheed Constellation",  category: "Legacy", price: 160,  pax: 100, rangeNM: 5400, topSpeedKnots: 330, minRank: 22,  iconSize: 30, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI4dd25jx3qqiuXdXR-wqW6wYj6YDUGEQD3SOrr-_OxdUOjOGJx_QsMBE&s=10", type: "legacy-plane", isCargo: false, rarity: "uncommon" },
     "Dornier Do X":             { name: "Dornier Do X",             category: "Legacy", price: 90,   pax: 66,  rangeNM: 1052, topSpeedKnots: 112, minRank: 18,  iconSize: 32, img: "https://static.wikia.nocookie.net/aircraft/images/b/b4/Dornier_Do_X.jpg", type: "legacy-plane", isCargo: false, waterOnly: true, rarity: "common" },
     "Consolidated PBY Catalina":{ name: "Consolidated PBY Catalina", category: "Legacy", price: 60,  pax: 7,   rangeNM: 2520, topSpeedKnots: 117, minRank: 17,  iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/0/07/RIHB_2022_PBY_Catalina.jpg", type: "legacy-plane", isCargo: false, waterOnly: true, rarity: "common" },
-    "Bristol Brabazon":           { name: "Bristol Brabazon",           category: "Legacy", price: 110,   pax: 100, rangeNM: 4800, topSpeedKnots: 260, minRank: 20,  iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/1/1e/ATP_018936_G.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", type: "legacy-plane", isCargo: false, isNew: true, rarity: "common" },  
+    "Bristol Brabazon":           { name: "Bristol Brabazon",           category: "Legacy", price: 110,   pax: 100, rangeNM: 4800, topSpeedKnots: 260, minRank: 20,  iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/1/1e/ATP_018936_G.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", type: "legacy-plane", isCargo: false, isNew: false, rarity: "common" },  
     "Boeing 737-100":           { name: "Boeing 737-100",           category: "Legacy", price: 100,   pax: 100, rangeNM: 2100, topSpeedKnots: 420, minRank: 19,  iconSize: 26, img: "https://www.flugzeuginfo.net/acimages/7371_rees.jpg", type: "legacy-plane", isCargo: false, rarity: "common" },
     "Boeing 737-200":           { name: "Boeing 737-200",           category: "Legacy", price: 120,  pax: 130, rangeNM: 2600, topSpeedKnots: 432, minRank: 20,  iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/South_African_Airlink_Boeing_737-200_Advanced_Smith.jpg/330px-South_African_Airlink_Boeing_737-200_Advanced_Smith.jpg", type: "legacy-plane", isCargo: false, rarity: "common" },
     "Boeing 737-300":           { name: "Boeing 737-300",           category: "Legacy", price: 175,  pax: 149, rangeNM: 2250, topSpeedKnots: 431, minRank: 22,  iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/5/5b/Classic_Colors_Southwest_Airlines_N648SW_Boeing_737-3H4_SJC.jpg", type: "legacy-plane", isCargo: false, rarity: "uncommon" },
@@ -4040,7 +4057,7 @@ z-index:99999;
             "Lockheed SR-71 Blackbird":      { name: "Lockheed SR-71 Blackbird",   category: "Secret", rarity: "mythic",    price: 18000000, pax: 2,   rangeNM: 2900, topSpeedKnots: 1910,minRank: 1, iconSize: 30, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/SR-71A_taking_off_with_afterburner_RAF_Mildenhall_1983.JPEG/1920px-SR-71A_taking_off_with_afterburner_RAF_Mildenhall_1983.JPEG", type: "plane" },
             "Hughes H-4 Hercules":           { name: "Hughes H-4 Hercules",        category: "Secret", rarity: "legendary", price: 12000000,  cargo: 59000, rangeNM: 2600, topSpeedKnots: 204, minRank: 1, iconSize: 42, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/H-4_Hercules_2.jpg/1280px-H-4_Hercules_2.jpg", type: "plane", isCargo: true, waterOnly: true },
             "Messerschmitt Me 323 Gigant":   { name: "Messerschmitt Me 323",       category: "Secret", rarity: "rare",      price: 3000000,  cargo: 12000, rangeNM: 590,  topSpeedKnots: 153, minRank: 1, iconSize: 40, img: "https://upload.wikimedia.org/wikipedia/commons/2/25/Bundesarchiv_Bild_101I-596-0367-05A%2C_Flugzeug_Me_323_Gigant.jpg", type: "plane", isCargo: true },
-            "North American XB-70 Valkyrie":  { name: "North American XB-70 Valkyrie", category: "Secret", rarity: "exotic",    price: 40000000, cargo: 24000, rangeNM: 3725, topSpeedKnots: 1787,minRank: 1, iconSize: 34, img: "https://commons.wikimedia.org/wiki/Special:FilePath/North_American_XB-70A_Valkyrie_in_flight_(cropped).jpg", type: "plane", isNew: true, isCargo: true },
+            "North American XB-70 Valkyrie":  { name: "North American XB-70 Valkyrie", category: "Secret", rarity: "exotic",    price: 40000000, cargo: 24000, rangeNM: 3725, topSpeedKnots: 1787,minRank: 1, iconSize: 34, img: "https://commons.wikimedia.org/wiki/Special:FilePath/North_American_XB-70A_Valkyrie_in_flight_(cropped).jpg", type: "plane", isNew: false, isCargo: true },
             "Wright Flyer":                  { name: "Wright Flyer",               category: "Secret", rarity: "legendary", price: 10000,  pax: 1, rangeNM: 0.1,  topSpeedKnots: 26, minRank: 1, iconSize: 24, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/First_flight2.jpg/1920px-First_flight2.jpg", type: "plane" },
             "Mil V-12":                      { name: "Mil V-12",                   category: "Secret", rarity: "epic",      price: 7000000,  cargo: 44200, rangeNM: 270,  topSpeedKnots: 140, minRank: 1, iconSize: 42, img: "https://upload.wikimedia.org/wikipedia/commons/6/68/Mil_V-12_prototype.jpg", type: "helicopter", isCargo: true },
             "Scaled Composites Model 351 Stratolaunch": { name: "Scaled Composites Model 351 Stratolaunch", category: "Secret", rarity: "mythic", price: 20000000, cargo: 250000, rangeNM: 1000, topSpeedKnots: 460, minRank: 1, iconSize: 44, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/230113-_Stratolaunch_Talon_Photo_Chase-091.jpg/1280px-230113-_Stratolaunch_Talon_Photo_Chase-091.jpg", type: "plane", isCargo: true },
@@ -4048,7 +4065,7 @@ z-index:99999;
             "Bartini Beriev VVA-14":         { name: "Bartini Beriev VVA-14",      category: "Secret", rarity: "rare",      price: 4000000,  cargo: 16500, rangeNM: 1320,  topSpeedKnots: 410, minRank: 1, iconSize: 28, img: "https://preview.redd.it/bartini-beriev-vva-14-in-the-ussr-june-1975-1606x1000-v0-4z91nqogi02f1.jpeg?auto=webp&s=8119bfd522d37aa35ef9f05e2a5b6f6dbb9c446b", type: "plane", isCargo: true },
 
             // ===== ADDITIONAL SECRET AIRCRAFT =====
-            "Caproni Ca.60 Noviplano": { name: "Caproni Ca.60 Noviplano",  category: "Secret", rarity: "rare",  price: 500000,  pax: 100, rangeNM: 1,    topSpeedKnots: 75,  minRank: 1, iconSize: 34, img: "https://i.redd.it/1sia9jj0etia1.jpg", type: "plane", waterOnly: true },
+            "Caproni Ca.60 Noviplano": { name: "Caproni Ca.60 Noviplano",  category: "Secret", rarity: "rare",  price: 500000,  pax: 100, rangeNM: 330,    topSpeedKnots: 75,  minRank: 1, iconSize: 34, img: "https://i.redd.it/1sia9jj0etia1.jpg", type: "plane", waterOnly: true },
             "Kalinin K-7":             { name: "Kalinin K-7",              category: "Secret", rarity: "rare",      price: 2500000,  pax: 120, rangeNM: 620,  topSpeedKnots: 112, minRank: 1, iconSize: 40, img: "https://preview.redd.it/gaijin-please-kalinin-k-7-v0-750iw9ymz0q31.jpg?width=640&crop=smart&auto=webp&s=acf0358c2c59d7b0c293d91317c51d2333575381", type: "plane" },
             "Tupolev ANT-20":          { name: "Tupolev ANT-20",           category: "Secret", rarity: "rare",      price: 3500000,  pax: 64,  rangeNM: 900,  topSpeedKnots: 215, minRank: 1, iconSize: 38, img: "https://upload.wikimedia.org/wikipedia/commons/1/1c/Tupolew_ANT-20_1935.jpg", type: "plane" },
             "Fairey Rotodyne":         { name: "Fairey Rotodyne",          category: "Secret", rarity: "epic",      price: 6000000,  pax: 48,  rangeNM: 400,  topSpeedKnots: 190, minRank: 1, iconSize: 30, img: "https://i.redd.it/britains-fairey-rotodyne-a-late-1950s-then-promising-cross-v0-4heu3r7q63sf1.jpg?width=619&format=pjpg&auto=webp&s=c739089be0024be6176a95d8a491a5f427f4c4b6", type: "helicopter" },
@@ -4060,18 +4077,18 @@ z-index:99999;
         // ===== HELICOPTERS (always unlocked — civilian/utility rotorcraft) =====
         const helicopterCatalog = {
             "Bell 407 Helicopter":      { name: "Bell 407 Helicopter",      category: "Helicopter", price: 150000,    pax: 6,   rangeNM: 324, topSpeedKnots: 140, minRank: 4,  iconSize: 24, img: "https://upload.wikimedia.org/wikipedia/commons/4/4e/Nassau_County_Police_Bell_407.jpg", type: "helicopter" },
-            "Kamov Ka-22":      { name: "Kamov Ka-22",      category: "Helicopter", price: 3200000,    pax: 100,   rangeNM: 240, topSpeedKnots: 202, minRank: 15,  iconSize: 26, img: "https://i.redd.it/8bvkwq4ot2f41.jpg", type: "helicopter", isNew:true },
-            "Kamov Ka-62":      { name: "Kamov Ka-62",      category: "Helicopter", price: 2350000,    pax: 14,   rangeNM: 420, topSpeedKnots: 166, minRank: 4,  iconSize: 22, img: "https://www.aerotime.aero/images/kamov_623_kamov_ka-62_49580576133.jpg", type: "helicopter", isNew:true },
+            "Kamov Ka-22":      { name: "Kamov Ka-22",      category: "Helicopter", price: 3200000,    pax: 100,   rangeNM: 240, topSpeedKnots: 202, minRank: 15,  iconSize: 26, img: "https://i.redd.it/8bvkwq4ot2f41.jpg", type: "helicopter", isNew:false },
+            "Kamov Ka-62":      { name: "Kamov Ka-62",      category: "Helicopter", price: 2350000,    pax: 14,   rangeNM: 420, topSpeedKnots: 166, minRank: 4,  iconSize: 22, img: "https://www.aerotime.aero/images/kamov_623_kamov_ka-62_49580576133.jpg", type: "helicopter", isNew:false },
             "Airbus Helicopters H135":  { name: "Airbus Helicopters H135",  category: "Helicopter", price: 850000,   pax: 6,   rangeNM: 325, topSpeedKnots: 137, minRank: 6,  iconSize: 22, img: "https://canadiandefencereview.com/wp-content/uploads/2025/09/Website-3.png", type: "helicopter" },
             "Airbus Helicopters EC160": { name: "Airbus Helicopters EC160", category: "Helicopter", price: 1200000,  pax: 8,   rangeNM: 335, topSpeedKnots: 150, minRank: 7, iconSize: 22, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ8PJ4SUEtbzQwgt3eSsbZp54GYcyY-o8-5gmBa__oBw&s=10", type: "helicopter" },
             "Sikorsky S-64 Skycrane":   { name: "Sikorsky S-64 Skycrane",   category: "Helicopter", price: 2200000,  cargo: 9100, rangeNM: 200, topSpeedKnots: 115, minRank: 11, iconSize: 24, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Air-Crane_-_Flickr_-_Beige_Alert_%28cropped%29.jpg/1280px-Air-Crane_-_Flickr_-_Beige_Alert_%28cropped%29.jpg", type: "helicopter", isCargo: true }, 
 
             // ===== ADDITIONAL HELICOPTERS =====
             "Robinson R44":             { name: "Robinson R44",             category: "Helicopter", price: 65000,    pax: 4,   rangeNM: 300, topSpeedKnots: 130, minRank: 2,  iconSize: 20, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Robinson_R44_II_%28cropped%29.jpg/1280px-Robinson_R44_II_%28cropped%29.jpg", type: "helicopter", },
-            "Robinson R22":             { name: "Robinson R22",             category: "Helicopter", price: 25000,    pax: 2,   rangeNM: 209, topSpeedKnots: 102, minRank: 1,  iconSize: 20, img: "https://upload.wikimedia.org/wikipedia/commons/5/54/R22_N4044D_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", type: "helicopter", isNew: true},
+            "Robinson R22":             { name: "Robinson R22",             category: "Helicopter", price: 25000,    pax: 2,   rangeNM: 209, topSpeedKnots: 102, minRank: 1,  iconSize: 20, img: "https://upload.wikimedia.org/wikipedia/commons/5/54/R22_N4044D_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", type: "helicopter", isNew: false},
             "Bell 206 JetRanger":       { name: "Bell 206 JetRanger",       category: "Helicopter", price: 85000,   pax: 5,   rangeNM: 370, topSpeedKnots: 122, minRank: 3,  iconSize: 20, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/LAPD_Bell_206_Jetranger.jpg/960px-LAPD_Bell_206_Jetranger.jpg", type: "helicopter", },
             "Bell 429 GlobalRanger":    { name: "Bell 429 GlobalRanger",    category: "Helicopter", price: 1900000,  pax: 7,   rangeNM: 411, topSpeedKnots: 155, minRank: 9,  iconSize: 22, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/8-19-11_NEW_2010_MERCY_FLIGHT_5_AT_WCCH_%28modified%29.jpg/960px-8-19-11_NEW_2010_MERCY_FLIGHT_5_AT_WCCH_%28modified%29.jpg", type: "helicopter", },
-          "Kaman K-1125":    { name: "Kaman K-1125",    category: "Helicopter", price: 2300000,  pax: 12,   rangeNM: 340, topSpeedKnots: 120, minRank: 11,  iconSize: 22, img: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Kaman_K-1125.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", type: "helicopter", isNew: true},
+          "Kaman K-1125":    { name: "Kaman K-1125",    category: "Helicopter", price: 2300000,  pax: 12,   rangeNM: 340, topSpeedKnots: 120, minRank: 11,  iconSize: 22, img: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Kaman_K-1125.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", type: "helicopter", isNew: false},
             "Kaman K-MAX":     { name: "Kaman K-MAX",     category: "Helicopter", price: 650000,   cargo: 2342, rangeNM: 300, topSpeedKnots: 80,  minRank: 5,  iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Kaman_K-1200_Rotex.jpg/1280px-Kaman_K-1200_Rotex.jpg", type: "helicopter", isCargo: true },
             "Airbus Helicopters H145":              { name: "Airbus Helicopters H145",              category: "Helicopter", price: 2100000,  pax: 9,   rangeNM: 350, topSpeedKnots: 140, minRank: 10, iconSize: 24, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Stanford_EC145.jpg/960px-Stanford_EC145.jpg", type: "helicopter", },
         };
@@ -4104,7 +4121,7 @@ z-index:99999;
             "Ilyushin Il-76":             { name: "Ilyushin Il-76",             category: "Military", price: 24000000, cargo: 48000, rangeNM: 2200, topSpeedKnots: 460, minRank: 24, iconSize: 34, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Il-76MD-90A_RF-78653.jpg/960px-Il-76MD-90A_RF-78653.jpg", type: "cargo-plane", isCargo: true, isMilitary: true, rarity: "epic" },
             "Airbus A400M Atlas":                { name: "A400M Atlas",                category: "Military", price: 32000000, cargo: 37000, rangeNM: 2450, topSpeedKnots: 480, minRank: 27, iconSize: 34, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Airbus_A400M_Atlas_of_the_Spanish_Air_Force_%28code_EC-400%29_arrives_RIAT_Fairford_18July2019_arp.jpg/1920px-Airbus_A400M_Atlas_of_the_Spanish_Air_Force_%28code_EC-400%29_arrives_RIAT_Fairford_18July2019_arp.jpg", type: "cargo-plane", isCargo: true, isMilitary: true, rarity: "epic" },
             "Convair XC-99":                     { name: "Convair XC-99",                     category: "Military", price: 15000000, cargo: 45000, rangeNM: 7000, topSpeedKnots: 267, minRank: 20, iconSize: 36, img: "https://upload.wikimedia.org/wikipedia/commons/6/69/Convair_XC-99_in_flight_c1948.jpg", type: "cargo-plane", isCargo: true, isMilitary: true, rarity: "epic" },
-            "Douglas C-47 Skytrain":                     { name: "Douglas C-47 Skytrain",                     category: "Military", price: 2800000, cargo: 2700, rangeNM: 1400, topSpeedKnots: 195, minRank: 18, iconSize: 36, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/C47_Skytrain_-_Duxford_D-Day_Show_2014_%28cropped%29.jpg/1920px-C47_Skytrain_-_Duxford_D-Day_Show_2014_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "cargo-plane", isCargo: true, isMilitary: true, rarity: "uncommon", isNew:true },
+            "Douglas C-47 Skytrain":                     { name: "Douglas C-47 Skytrain",                     category: "Military", price: 2800000, cargo: 2700, rangeNM: 1400, topSpeedKnots: 195, minRank: 18, iconSize: 36, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/C47_Skytrain_-_Duxford_D-Day_Show_2014_%28cropped%29.jpg/1920px-C47_Skytrain_-_Duxford_D-Day_Show_2014_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "cargo-plane", isCargo: true, isMilitary: true, rarity: "uncommon", isNew:false },
 
             // ===== ADDITIONAL MILITARY ROTORCRAFT =====
             "Mil Mi-8":                   { name: "Mil Mi-8",                   category: "Military", price: 1800000,  pax: 24,  rangeNM: 280,  topSpeedKnots: 140, minRank: 18, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/1/1b/Mil_Mi-8P%2C_Baltic_Airlines_%28cropped%29.jpg", type: "helicopter", isMilitary: true, rarity: "uncommon" },
@@ -4134,6 +4151,9 @@ z-index:99999;
         function getRarityTagHtml(type, spec) {
             const r = getAircraftRarity(type, spec);
             return `<span class="rarity-tag rarity-${r}" style="font-size:8px;">${RARITY_LABELS[r]}</span>`;
+        }
+        function getNewTagHtml(spec, inline = false) {
+            return spec && spec.isNew ? `<span class="new-tag${inline ? ' new-tag-inline' : ''}"><span class="new-tag-text">NEW</span></span>` : '';
         }
  
         // ===== ACHIEVEMENTS =====
@@ -4222,7 +4242,7 @@ z-index:99999;
         const DEFAULT_STATE = {
             cash: 0, tokens: 0, rank: 1, xp: 0, airlineName: "", primaryHub: "",
             hangar: {},
-            routes: [], distanceUnit: "NM", speedUnit: "KN", showRouteLines: true, showHospitals: true, multiplierX: 2500, tutorialActive: false, tutorialFastForward: false, interactiveStage: 0, lightTheme: false, layoutMode: 'auto', guiPosition: 'right', guiMode: 'default', mapStyle: 'canvas', mapThemeTint: false, guiFx: false,
+            routes: [], distanceUnit: "NM", speedUnit: "KN", showRouteLines: true, showRouteAirportCodes: false, showRouteAirportCities: false, showHospitals: true, multiplierX: 2500, tutorialActive: false, tutorialFastForward: false, interactiveStage: 0, lightTheme: false, layoutMode: 'auto', guiPosition: 'right', guiMode: 'default', mapStyle: 'canvas', mapThemeTint: false, guiFx: false,
             speedBoostEndTime: 0, speedBoostMultiplier: 0, cratesClaimed: 0, totalRefuels: 0, totalCrashes: 0, legacyFlightTicks: 0,
             crateLuckMultiplier: 0, crateLuckEndTime: 0,
             crateSpawnBoostMultiplier: 0, crateSpawnBoostEndTime: 0,
@@ -4447,12 +4467,16 @@ document.addEventListener('visibilitychange', () => {
             { id:"cash_2k",        label:"$2,000",                         icon:"💵", rarity:"common",    rarityLabel:"COMMON",    weight:60,   apply:(gs)=>{gs.cash+=2000;} },
             { id:"xp_500",         label:"500 XP",                         icon:"⭐", rarity:"common",    rarityLabel:"COMMON",    weight:75,   apply:(gs)=>{gs.xp+=500;} },
             { id:"tokens_2",       label:"2 Tokens",                       icon:"✈", rarity:"common",    rarityLabel:"COMMON",    weight:65,   apply:(gs)=>{gs.tokens+=2;} },
+            { id:"cessna172_drop", label:"Cessna 172 Skyhawk",             icon:"🛩️", rarity:"common",    rarityLabel:"COMMON",    weight:0.5,   apply:(gs)=>{gs.hangar["Cessna 172 Skyhawk"]=(gs.hangar["Cessna 172 Skyhawk"]||0)+1;} },
+            { id:"r22_drop",       label:"Robinson R22",                    icon:"🚁", rarity:"common",    rarityLabel:"COMMON",    weight:0.5,   apply:(gs)=>{gs.hangar["Robinson R22"]=(gs.hangar["Robinson R22"]||0)+1;} },
             // ── UNCOMMON ────────────────────────────────────────────────────
             { id:"cash_5k",        label:"$5,000",                         icon:"💴", rarity:"uncommon",  rarityLabel:"UNCOMMON",  weight:40,   apply:(gs)=>{gs.cash+=5000;} },
             { id:"cash_10k",       label:"$10,000",                        icon:"💴", rarity:"uncommon",  rarityLabel:"UNCOMMON",  weight:35,   apply:(gs)=>{gs.cash+=10000;} },
             { id:"xp_2k",          label:"2,000 XP",                       icon:"⭐", rarity:"uncommon",  rarityLabel:"UNCOMMON",  weight:38,   apply:(gs)=>{gs.xp+=2000;} },
             { id:"tokens_5",       label:"5 Tokens",                       icon:"✈", rarity:"uncommon",  rarityLabel:"UNCOMMON",  weight:36,   apply:(gs)=>{gs.tokens+=5;} },
-            { id:"cessna_drop",    label:"Cessna 208 Caravan",             icon:"🛩️", rarity:"uncommon",  rarityLabel:"UNCOMMON",  weight:28,   apply:(gs)=>{gs.hangar["Cessna 208 Caravan"]=(gs.hangar["Cessna 208 Caravan"]||0)+1;} },
+            { id:"cessna_drop",    label:"Cessna 208 Caravan",             icon:"🛩️", rarity:"uncommon",  rarityLabel:"UNCOMMON",  weight:0.5,   apply:(gs)=>{gs.hangar["Cessna 208 Caravan"]=(gs.hangar["Cessna 208 Caravan"]||0)+1;} },
+            { id:"pc12_drop",      label:"Pilatus PC-12",                   icon:"🛩️", rarity:"uncommon",  rarityLabel:"UNCOMMON",  weight:0.5,   apply:(gs)=>{gs.hangar["Pilatus PC-12"]=(gs.hangar["Pilatus PC-12"]||0)+1;} },
+            { id:"islander_drop",  label:"Britten-Norman BN-2 Islander",   icon:"🛩️", rarity:"uncommon",  rarityLabel:"UNCOMMON",  weight:0.5,   apply:(gs)=>{gs.hangar["Britten-Norman BN-2 Islander"]=(gs.hangar["Britten-Norman BN-2 Islander"]||0)+1;} },
             // ── RARE ────────────────────────────────────────────────────────
             { id:"cash_25k",       label:"$25,000",                        icon:"💰", rarity:"rare",      rarityLabel:"RARE",      weight:18,   apply:(gs)=>{gs.cash+=25000;} },
             { id:"cash_50k",       label:"$50,000",                        icon:"💰", rarity:"rare",      rarityLabel:"RARE",      weight:12,   apply:(gs)=>{gs.cash+=50000;} },
@@ -4461,38 +4485,42 @@ document.addEventListener('visibilitychange', () => {
             { id:"boost_30",       label:"2x Speed 30min",                 icon:"⚡", rarity:"rare",      rarityLabel:"RARE",      weight:10,   apply:(gs)=>{gs.speedBoostMultiplier=mergeMultiplier(gs.speedBoostMultiplier,2);gs.speedBoostEndTime=extendBoostDuration(gs.speedBoostEndTime,30*60*1000);} },
             { id:"crate_luck_2x",  label:"2x Crate Luck 30min",            icon:"🍀", rarity:"rare",      rarityLabel:"RARE",      weight:8,    apply:(gs)=>{gs.crateLuckMultiplier=mergeMultiplier(gs.crateLuckMultiplier,2);gs.crateLuckEndTime=extendBoostDuration(gs.crateLuckEndTime,30*60*1000);} },
             { id:"crate_spawn_2x", label:"2x Crate Spawn 30min",           icon:"📦", rarity:"rare",      rarityLabel:"RARE",      weight:6,    apply:(gs)=>{ if(typeof spawnCrate==='function')spawnCrate(); const oldMult=(typeof getEffectiveCrateSpawnMultiplier==='function')?getEffectiveCrateSpawnMultiplier():1; gs.crateSpawnBoostMultiplier=mergeMultiplier(gs.crateSpawnBoostMultiplier,2); gs.crateSpawnBoostEndTime=extendBoostDuration(gs.crateSpawnBoostEndTime,30*60*1000); const newMult=(typeof getEffectiveCrateSpawnMultiplier==='function')?getEffectiveCrateSpawnMultiplier():1; if(typeof recalcNextCrateSpawn==='function') recalcNextCrateSpawn(oldMult,newMult); } },
-            { id:"atr_drop",       label:"ATR 72-600",                     icon:"🛫", rarity:"rare",      rarityLabel:"RARE",      weight:8,    apply:(gs)=>{gs.hangar["ATR 72-600"]=(gs.hangar["ATR 72-600"]||0)+1;} },
-            { id:"caproni_drop",   label:"Caproni Ca.60 Noviplano",        icon:"🛥️", rarity:"rare",      rarityLabel:"RARE",      weight:7,    apply:(gs)=>{gs.hangar["Caproni Ca.60 Noviplano"]=(gs.hangar["Caproni Ca.60 Noviplano"]||0)+1;} },
-            { id:"kalinin_drop",   label:"Kalinin K-7",                    icon:"🛩️", rarity:"rare",      rarityLabel:"RARE",      weight:6,    apply:(gs)=>{gs.hangar["Kalinin K-7"]=(gs.hangar["Kalinin K-7"]||0)+1;} },
-            { id:"ant20_drop",     label:"Tupolev ANT-20",                 icon:"✈", rarity:"rare",      rarityLabel:"RARE",      weight:6,    apply:(gs)=>{gs.hangar["Tupolev ANT-20"]=(gs.hangar["Tupolev ANT-20"]||0)+1;} },
-            { id:"vva14_drop",     label:"Bartini Beriev VVA-14",          icon:"🐢", rarity:"rare",      rarityLabel:"RARE",      weight:5,    apply:(gs)=>{gs.hangar["Bartini Beriev VVA-14"]=(gs.hangar["Bartini Beriev VVA-14"]||0)+1;} },
-            { id:"me323_drop",     label:"Messerschmitt Me 323 Gigant",    icon:"🛩️", rarity:"rare",      rarityLabel:"RARE",      weight:6,    apply:(gs)=>{gs.hangar["Messerschmitt Me 323 Gigant"]=(gs.hangar["Messerschmitt Me 323 Gigant"]||0)+1;} },
+            { id:"atr_drop",       label:"ATR 72-600",                     icon:"🛫", rarity:"rare",      rarityLabel:"RARE",      weight:0.5,    apply:(gs)=>{gs.hangar["ATR 72-600"]=(gs.hangar["ATR 72-600"]||0)+1;} },
+            { id:"a220100_drop",   label:"Airbus A220-100",                icon:"✈", rarity:"rare",      rarityLabel:"RARE",      weight:0.45,    apply:(gs)=>{gs.hangar["Airbus A220-100"]=(gs.hangar["Airbus A220-100"]||0)+1;} },
+            { id:"e145_drop",      label:"Embraer E145",                    icon:"✈", rarity:"rare",      rarityLabel:"RARE",      weight:0.4,    apply:(gs)=>{gs.hangar["Embraer E145"]=(gs.hangar["Embraer E145"]||0)+1;} },
+            { id:"bell206_drop",   label:"Bell 206 JetRanger",              icon:"🚁", rarity:"rare",      rarityLabel:"RARE",      weight:0.35,    apply:(gs)=>{gs.hangar["Bell 206 JetRanger"]=(gs.hangar["Bell 206 JetRanger"]||0)+1;} },
+            { id:"dc1_drop",       label:"Douglas DC-1",                    icon:"✈", rarity:"rare",      rarityLabel:"RARE",      weight:0.1, apply:(gs)=>{gs.hangar["Douglas DC-1"]=(gs.hangar["Douglas DC-1"]||0)+1;} },
             // ── EPIC ────────────────────────────────────────────────────────
             { id:"cash_100k",      label:"$100,000",                       icon:"💎", rarity:"epic",      rarityLabel:"EPIC",      weight:5,    apply:(gs)=>{gs.cash+=100000;} },
             { id:"cash_200k",      label:"$200,000",                       icon:"💎", rarity:"epic",      rarityLabel:"EPIC",      weight:3,    apply:(gs)=>{gs.cash+=200000;} },
             { id:"tokens_50",      label:"50 Tokens",                      icon:"✈", rarity:"epic",      rarityLabel:"EPIC",      weight:4,    apply:(gs)=>{gs.tokens+=50;} },
             { id:"boost_60",       label:"2x Speed 1hr",                   icon:"⚡", rarity:"epic",      rarityLabel:"EPIC",      weight:3,    apply:(gs)=>{gs.speedBoostMultiplier=mergeMultiplier(gs.speedBoostMultiplier,2);gs.speedBoostEndTime=extendBoostDuration(gs.speedBoostEndTime,60*60*1000);} },
             { id:"region_drop",    label:"Random Region!",                 icon:"🗺️", rarity:"epic",      rarityLabel:"EPIC",      weight:4,    apply:(gs)=>{unlockRandomRegion();} },
-            { id:"a350_drop",      label:"Airbus A350-900",                icon:"✈", rarity:"epic",      rarityLabel:"EPIC",      weight:3,    apply:(gs)=>{gs.hangar["Airbus A350-900"]=(gs.hangar["Airbus A350-900"]||0)+1;} },
-            { id:"milv12_drop",    label:"Mil V-12",                       icon:"🚁", rarity:"epic",      rarityLabel:"EPIC",      weight:2.5,  apply:(gs)=>{gs.hangar["Mil V-12"]=(gs.hangar["Mil V-12"]||0)+1;} },
-            { id:"orlyonok_drop",  label:"A-90 Orlyonok",                  icon:"🌊", rarity:"epic",      rarityLabel:"EPIC",      weight:2.5,  apply:(gs)=>{gs.hangar["A-90 Orlyonok"]=(gs.hangar["A-90 Orlyonok"]||0)+1;} },
-            { id:"rotodyne_drop",  label:"Fairey Rotodyne",                icon:"🚁", rarity:"epic",      rarityLabel:"EPIC",      weight:2,    apply:(gs)=>{gs.hangar["Fairey Rotodyne"]=(gs.hangar["Fairey Rotodyne"]||0)+1;} },
+            { id:"a350_drop",      label:"Airbus A350-900",                icon:"✈", rarity:"epic",      rarityLabel:"EPIC",      weight:0.5,    apply:(gs)=>{gs.hangar["Airbus A350-900"]=(gs.hangar["Airbus A350-900"]||0)+1;} },
+            { id:"milv12_drop",    label:"Mil V-12",                       icon:"🚁", rarity:"epic",      rarityLabel:"EPIC",      weight:0.5,  apply:(gs)=>{gs.hangar["Mil V-12"]=(gs.hangar["Mil V-12"]||0)+1;} },
+            { id:"orlyonok_drop",  label:"A-90 Orlyonok",                  icon:"🌊", rarity:"epic",      rarityLabel:"EPIC",      weight:0.5,  apply:(gs)=>{gs.hangar["A-90 Orlyonok"]=(gs.hangar["A-90 Orlyonok"]||0)+1;} },
+            { id:"rotodyne_drop",  label:"Fairey Rotodyne",                icon:"🚁", rarity:"epic",      rarityLabel:"EPIC",      weight:0.5,    apply:(gs)=>{gs.hangar["Fairey Rotodyne"]=(gs.hangar["Fairey Rotodyne"]||0)+1;} },
+            { id:"kalinin_drop",   label:"Kalinin K-7",                    icon:"🛩️", rarity:"epic",      rarityLabel:"EPIC",      weight:0.5,    apply:(gs)=>{gs.hangar["Kalinin K-7"]=(gs.hangar["Kalinin K-7"]||0)+1;} },
+            { id:"vva14_drop",     label:"Bartini Beriev VVA-14",          icon:"✈️", rarity:"epic",      rarityLabel:"EPIC",      weight:0.5,    apply:(gs)=>{gs.hangar["Bartini Beriev VVA-14"]=(gs.hangar["Bartini Beriev VVA-14"]||0)+1;} },
             // ── LEGENDARY ───────────────────────────────────────────────────
             { id:"cash_500k",      label:"$500,000",                       icon:"🏆", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:1.5,  apply:(gs)=>{gs.cash+=500000;} },
             { id:"tokens_150",     label:"150 Tokens",                     icon:"✈", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:1.2,  apply:(gs)=>{gs.tokens+=150;} },
-            { id:"a380_drop",      label:"Airbus A380",                    icon:"🛫", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:1,    apply:(gs)=>{gs.hangar["Airbus A380"]=(gs.hangar["Airbus A380"]||0)+1;} },
-            { id:"wright_drop",    label:"Wright Flyer",                   icon:"🛸", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.8,  apply:(gs)=>{gs.hangar["Wright Flyer"]=(gs.hangar["Wright Flyer"]||0)+1;} },
-            { id:"voyager_drop",   label:"Rutan Voyager",                  icon:"🌍", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.7,  apply:(gs)=>{gs.hangar["Rutan Voyager"]=(gs.hangar["Rutan Voyager"]||0)+1;} },
+            { id:"a380_drop",      label:"Airbus A380",                    icon:"🛫", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.25,    apply:(gs)=>{gs.hangar["Airbus A380"]=(gs.hangar["Airbus A380"]||0)+1;} },
+            { id:"wright_drop",    label:"Wright Flyer",                   icon:"🛸", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.2,  apply:(gs)=>{gs.hangar["Wright Flyer"]=(gs.hangar["Wright Flyer"]||0)+1;} },
+            { id:"voyager_drop",   label:"Rutan Voyager",                  icon:"🌍", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.2,  apply:(gs)=>{gs.hangar["Rutan Voyager"]=(gs.hangar["Rutan Voyager"]||0)+1;} },
             { id:"crate_luck_4x",  label:"4x Crate Luck 30min",            icon:"🍀", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:1.5,  apply:(gs)=>{gs.crateLuckMultiplier=mergeMultiplier(gs.crateLuckMultiplier,4);gs.crateLuckEndTime=extendBoostDuration(gs.crateLuckEndTime,30*60*1000);} },
             { id:"crate_spawn_4x", label:"4x Crate Spawn 30min",           icon:"📦", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:1.5,  apply:(gs)=>{ if(typeof spawnCrate==='function')spawnCrate(); const oldMult=(typeof getEffectiveCrateSpawnMultiplier==='function')?getEffectiveCrateSpawnMultiplier():1; gs.crateSpawnBoostMultiplier=mergeMultiplier(gs.crateSpawnBoostMultiplier,4); gs.crateSpawnBoostEndTime=extendBoostDuration(gs.crateSpawnBoostEndTime,30*60*1000); const newMult=(typeof getEffectiveCrateSpawnMultiplier==='function')?getEffectiveCrateSpawnMultiplier():1; if(typeof recalcNextCrateSpawn==='function') recalcNextCrateSpawn(oldMult,newMult); } },
-            { id:"lun_drop",       label:"Lun-Class Ekranoplan",           icon:"⚓", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.8,  apply:(gs)=>{gs.hangar["Lun-Class Ekranoplan"]=(gs.hangar["Lun-Class Ekranoplan"]||0)+1;} },
-            { id:"h4_drop",        label:"Hughes H-4 Hercules",            icon:"🛥️", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.7,  apply:(gs)=>{gs.hangar["Hughes H-4 Hercules"]=(gs.hangar["Hughes H-4 Hercules"]||0)+1;} },
+            { id:"lun_drop",       label:"Lun-Class Ekranoplan",           icon:"⚓", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.2,  apply:(gs)=>{gs.hangar["Lun-Class Ekranoplan"]=(gs.hangar["Lun-Class Ekranoplan"]||0)+1;} },
+            { id:"h4_drop",        label:"Hughes H-4 Hercules",            icon:"🛥️", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.2,  apply:(gs)=>{gs.hangar["Hughes H-4 Hercules"]=(gs.hangar["Hughes H-4 Hercules"]||0)+1;} },
+            { id:"caproni_drop",   label:"Caproni Ca.60 Noviplano",        icon:"🛥️", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.15,  apply:(gs)=>{gs.hangar["Caproni Ca.60 Noviplano"]=(gs.hangar["Caproni Ca.60 Noviplano"]||0)+1;} },
+            { id:"ant20_drop",     label:"Tupolev ANT-20",                 icon:"✈", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.15,  apply:(gs)=>{gs.hangar["Tupolev ANT-20"]=(gs.hangar["Tupolev ANT-20"]||0)+1;} },
+            { id:"me323_drop",     label:"Messerschmitt Me 323 Gigant",    icon:"🛩️", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.15,  apply:(gs)=>{gs.hangar["Messerschmitt Me 323 Gigant"]=(gs.hangar["Messerschmitt Me 323 Gigant"]||0)+1;} },
             // ── MYTHIC ──────────────────────────────────────────────────────
-            { id:"sr71_drop",      label:"Lockheed SR-71 Blackbird",       icon:"🔥", rarity:"mythic",    rarityLabel:"MYTHIC",     weight:0.3,  apply:(gs)=>{gs.hangar["Lockheed SR-71 Blackbird"]=(gs.hangar["Lockheed SR-71 Blackbird"]||0)+1;} },
-            { id:"xb70_drop",      label:"North American XB-70 Valkyrie",  icon:"🌈", rarity:"exotic",    rarityLabel:"EXOTIC",     weight:0.05, apply:(gs)=>{gs.hangar["North American XB-70 Valkyrie"]=(gs.hangar["North American XB-70 Valkyrie"]||0)+1;} },
-            { id:"strato_drop",    label:"Scaled Composites Stratolaunch", icon:"🔥", rarity:"mythic",    rarityLabel:"MYTHIC",     weight:0.2,  apply:(gs)=>{gs.hangar["Scaled Composites Model 351 Stratolaunch"]=(gs.hangar["Scaled Composites Model 351 Stratolaunch"]||0)+1;} },
+            { id:"sr71_drop",      label:"Lockheed SR-71 Blackbird",       icon:"🔥", rarity:"mythic",    rarityLabel:"MYTHIC",     weight:0.1,  apply:(gs)=>{gs.hangar["Lockheed SR-71 Blackbird"]=(gs.hangar["Lockheed SR-71 Blackbird"]||0)+1;} },
+            { id:"xb70_drop",      label:"North American XB-70 Valkyrie",  icon:"🌈", rarity:"exotic",    rarityLabel:"EXOTIC",     weight:0.04, apply:(gs)=>{gs.hangar["North American XB-70 Valkyrie"]=(gs.hangar["North American XB-70 Valkyrie"]||0)+1;} },
+            { id:"strato_drop",    label:"Scaled Composites Stratolaunch", icon:"🔥", rarity:"mythic",    rarityLabel:"MYTHIC",     weight:0.08,  apply:(gs)=>{gs.hangar["Scaled Composites Model 351 Stratolaunch"]=(gs.hangar["Scaled Composites Model 351 Stratolaunch"]||0)+1;} },
             // ── EXOTIC ──────────────────────────────────────────────────────
-            { id:"flyingv_drop",   label:"Flying-V",                       icon:"🌈", rarity:"exotic",    rarityLabel:"EXOTIC",     weight:0.05, apply:(gs)=>{gs.hangar["Flying-V"]=(gs.hangar["Flying-V"]||0)+1;} },
+            { id:"flyingv_drop",   label:"Flying-V",                       icon:"🌈", rarity:"exotic",    rarityLabel:"EXOTIC",     weight:0.04, apply:(gs)=>{gs.hangar["Flying-V"]=(gs.hangar["Flying-V"]||0)+1;} },
         ];
  
         function unlockSecretAchievement(id) {
@@ -6200,7 +6228,7 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
     gameState = parsed.gameState;
     attachCashTracking(gameState); attachTokenSpendTracking(gameState);
     // Restore events
-    if (parsed.activeWorldEvents) { activeWorldEvents = parsed.activeWorldEvents.filter(e => Date.now() < e.endTime); }
+    if (parsed.activeWorldEvents) { activeWorldEvents = parsed.activeWorldEvents.filter(e => Date.now() < e.endTime && e.seasonal === 'winter'); }
     if (parsed.eventHistory) { eventHistory = parsed.eventHistory; }
    
     // Fallback defaults for save initialization
@@ -6864,9 +6892,9 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
         }
  
         function convertDistance(nmValue) {
-            if (gameState.distanceUnit === "MI") return `${Math.round(nmValue * 1.15078)} MI`;
-            if (gameState.distanceUnit === "KM") return `${Math.round(nmValue * 1.852)} KM`;
-            return `${nmValue} NM`;
+            if (gameState.distanceUnit === "MI") return `${Math.round(nmValue * 1.15078).toLocaleString()} MI`;
+            if (gameState.distanceUnit === "KM") return `${Math.round(nmValue * 1.852).toLocaleString()} KM`;
+            return `${Math.round(nmValue).toLocaleString()} NM`;
         }
  
         function setDistanceUnit(unit) {
@@ -6894,6 +6922,72 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
             gameState.showRouteLines = show;
             saveProgress();
             updateUI();
+        }
+        function toggleRouteAirportCodes(show) {
+            gameState.showRouteAirportCodes = !!show;
+            if (show) gameState.showRouteAirportCities = false;
+            const citiesCb = document.getElementById('route-airport-cities-checkbox');
+            if (citiesCb) citiesCb.checked = !!gameState.showRouteAirportCities;
+            saveProgress();
+            updateUI();
+        }
+        function toggleRouteAirportCities(show) {
+            gameState.showRouteAirportCities = !!show;
+            if (show) gameState.showRouteAirportCodes = false;
+            const codesCb = document.getElementById('route-airport-codes-checkbox');
+            if (codesCb) codesCb.checked = !!gameState.showRouteAirportCodes;
+            saveProgress();
+            updateUI();
+        }
+        function getRouteAirportDisplayName(name) {
+            if (!name) return '';
+            if (gameState.showRouteAirportCodes) {
+                const match = name.match(/\(([^)]+)\)\s*$/);
+                if (match) return match[1];
+            }
+            if (gameState.showRouteAirportCities) return getAirportServedCity(name);
+            return getFullAirportName(name).split(' (')[0];
+        }
+        function getAirportServedCity(name) {
+            const noCodeServedCities = {
+                'Grouse Mountain Helipad': 'Vancouver',
+                'Prince County Hospital Helipad': 'Summerside',
+                'Mount Rule Farm Airstrip': 'Braddan',
+                'Fontvieille Heliport': 'Monaco',
+                'North Front Heliport': 'Cayman Brac',
+                'Canberra Hospital Heliport': 'Canberra',
+                'King Edward Point Heliport': 'King Edward Point',
+                'Grytviken': 'Grytviken'
+            };
+            if (noCodeServedCities[name]) return noCodeServedCities[name];
+            const codeMatch = name.match(/\(([^)]+)\)\s*$/);
+            const code = codeMatch ? codeMatch[1].toUpperCase() : '';
+            const servedCities = {
+                JFK: 'New York', LGA: 'New York', EWR: 'Newark', SWF: 'Newburgh',
+                LHR: 'London', LGW: 'London', LCY: 'London', STN: 'London', LTN: 'London', SEN: 'London',
+                CDG: 'Paris', ORY: 'Paris', LBG: 'Paris', BVA: 'Paris',
+                HND: 'Tokyo', NRT: 'Tokyo', KIX: 'Osaka', ITM: 'Osaka', UBN: 'Ulaanbaatar', ULN: 'Ulaanbaatar',
+                YYZ: 'Toronto', YTZ: 'Toronto', YVR: 'Vancouver', YYC: 'Calgary', YUL: 'Montreal', YOW: 'Ottawa', YEG: 'Edmonton', YXE: 'Saskatoon', YQR: 'Regina', YWG: 'Winnipeg', YFC: 'Fredericton', YYT: "St. John's", YQX: 'Gander', YXY: 'Whitehorse', YZF: 'Yellowknife',
+                LAX: 'Los Angeles', BUR: 'Los Angeles', SNA: 'Santa Ana', ONT: 'Ontario, California', SFO: 'San Francisco', OAK: 'San Francisco', SJC: 'San Jose',
+                DEN: 'Denver', ORD: 'Chicago', MDW: 'Chicago', MIA: 'Miami', FLL: 'Fort Lauderdale', MCO: 'Orlando', IAD: 'Washington, D.C.', DCA: 'Washington, D.C.', BWI: 'Baltimore', DFW: 'Dallas–Fort Worth', DAL: 'Dallas', ATL: 'Atlanta', SEA: 'Seattle', BOS: 'Boston', PHL: 'Philadelphia', PHX: 'Phoenix', IAH: 'Houston', HOU: 'Houston', LAS: 'Las Vegas', MSP: 'Minneapolis–Saint Paul', DTW: 'Detroit', CLT: 'Charlotte', RDU: 'Raleigh–Durham', BNA: 'Nashville', AUS: 'Austin', SAT: 'San Antonio', SLC: 'Salt Lake City', HNL: 'Honolulu', ANC: 'Anchorage',
+                AMS: 'Amsterdam', FRA: 'Frankfurt', MUC: 'Munich', ZRH: 'Zurich', GVA: 'Geneva', VIE: 'Vienna', FCO: 'Rome', CIA: 'Rome', MXP: 'Milan', LIN: 'Milan', MAD: 'Madrid', BCN: 'Barcelona', LIS: 'Lisbon', OPO: 'Porto', IST: 'Istanbul', SAW: 'Istanbul', DXB: 'Dubai', DWC: 'Dubai', DOH: 'Doha', CAI: 'Cairo', JNB: 'Johannesburg', CPT: 'Cape Town',
+                SYD: 'Sydney', MEL: 'Melbourne', BNE: 'Brisbane', AKL: 'Auckland', SIN: 'Singapore', HKG: 'Hong Kong', ICN: 'Seoul', GMP: 'Seoul', PEK: 'Beijing', PKX: 'Beijing', PVG: 'Shanghai', SHA: 'Shanghai', DEL: 'Delhi', BOM: 'Mumbai', GRU: 'São Paulo', GIG: 'Rio de Janeiro'
+            };
+            Object.assign(servedCities, {
+                MHV: 'Mojave', AA44: 'Juneau', BUF: 'Buffalo', ROC: 'Rochester', SYR: 'Syracuse', BDL: 'Hartford', BDR: 'Bridgeport', BRW: 'Utqiagvik', JNU: 'Juneau', FAI: 'Fairbanks', KOA: 'Kailua-Kona', ITO: 'Hilo', OGG: 'Kahului', GLS: 'Galveston', TUL: 'Tulsa', ABQ: 'Albuquerque', LRU: 'Las Cruces', SLC: 'Salt Lake City', RNO: 'Reno', TUS: 'Tucson', JAX: 'Jacksonville', PNS: 'Pensacola', CMH: 'Columbus', CLE: 'Cleveland', KPCW: 'Port Clinton', AKC: 'Akron',
+                CUU: 'Chihuahua', LTO: 'Loreto', ACA: 'Acapulco', HAH: 'Mexico City', BZE: 'Belize City', SPR: 'San Pedro', HAV: 'Havana', SCU: 'Santiago de Cuba', HOG: 'Holguín', PAP: 'Port-au-Prince', CAP: 'Cap-Haïtien', SDQ: 'Santo Domingo', STI: 'Santiago de los Caballeros', PUJ: 'Punta Cana', LRM: 'La Romana', POP: 'Puerto Plata', SJU: 'San Juan', PSE: 'Ponce', EIS: 'Road Town', NGD: 'Anegada', STT: 'Charlotte Amalie', AXA: 'The Valley', SXM: 'Philipsburg', SKB: 'Basseterre', NEV: 'Charlestown', ANU: "St. John's", BBQ: 'Codrington', MNI: 'Brades', PTP: 'Pointe-à-Pitre', DOM: 'Marigot', FDF: 'Fort-de-France', UVF: 'Vieux Fort', SLU: 'Castries', SVD: 'Kingstown', UNI: 'Clifton', GND: 'St. George\'s', BGI: 'Bridgetown', POS: 'Port of Spain', TAB: 'Scarborough', CUR: 'Willemstad', AUA: 'Oranjestad', BON: 'Kralendijk', NAS: 'Nassau', ZSA: 'Cockburn Town', PLS: 'Providenciales', GDT: 'Cockburn Town', MBJ: 'Montego Bay', KIN: 'Kingston', OCJ: 'Boscobel', GCM: 'George Town', CYB: 'West End',
+                YYJ: 'Victoria', YQT: 'Thunder Bay', YHM: 'Hamilton', YXU: 'London, Ontario', YQG: 'Windsor', YTS: 'Timmins', YKA: 'Kamloops', YXC: 'Cranbrook', YWL: 'Williams Lake', YMM: 'Fort McMurray', YPA: 'Prince Albert', YQB: 'Quebec City', YHZ: 'Halifax', YQQ: 'Comox',
+                VIX: 'Vitória', GIG: 'Rio de Janeiro', BSB: 'Brasília', BVB: 'Boa Vista', CWL: 'Cardiff', ABZ: 'Aberdeen', BFS: 'Belfast', BHD: 'Belfast', LYR: 'Longyearbyen', MAD: 'Madrid', LIS: 'Lisbon', CDG: 'Paris', BIA: 'Bastia', PMO: 'Palermo', NAP: 'Naples', BRI: 'Bari', SUF: 'Lamezia Terme', PSA: 'Pisa', ATH: 'Athens', VIE: 'Vienna', AMS: 'Amsterdam', MLA: 'Valletta', KRK: 'Kraków', GDN: 'Gdańsk', KSC: 'Košice', LCA: 'Larnaca', PFO: 'Paphos', ECN: 'Nicosia', TIA: 'Tirana', KFZ: 'Kukës', BDA: 'St. George\'s', GIB: 'Gibraltar', SVO: 'Moscow', LED: 'Saint Petersburg', VVO: 'Vladivostok', UUS: 'Yuzhno-Sakhalinsk', MCX: 'Makhachkala',
+                CAN: 'Guangzhou', XIY: 'Xi\'an', SYX: 'Sanya', RML: 'Colombo', CMB: 'Colombo', HRI: 'Hambantota', JAF: 'Jaffna', ISB: 'Islamabad', KHI: 'Karachi', MUX: 'Multan', SKT: 'Sialkot', KBL: 'Kabul', HEA: 'Herat', KDH: 'Kandahar', LBD: 'Khujand', KQT: 'Bokhtar', TJU: 'Kulob', DYU: 'Dushanbe', TAS: 'Tashkent', SKD: 'Samarkand', BHK: 'Bukhara', NCU: 'Nukus', NMA: 'Namangan', BSZ: 'Bishkek', IKU: 'Tamchy', OSS: 'Osh', KTM: 'Kathmandu', BWA: 'Bhairahawa', PHH: 'Pokhara', TLV: 'Tel Aviv', HFA: 'Haifa', ETM: 'Eilat', KUL: 'Kuala Lumpur', BKI: 'Kota Kinabalu', CGK: 'Jakarta', DPS: 'Denpasar', RUH: 'Riyadh', JED: 'Jeddah', ADD: 'Addis Ababa', DIR: 'Dire Dawa', MGQ: 'Mogadishu', HGA: 'Hargeisa', ASM: 'Asmara', MSW: 'Massawa', ASA: 'Assab', JIB: 'Djibouti', NIM: 'Niamey', AJY: 'Agadez', DUR: 'Durban', TNR: 'Antananarivo', BME: 'Broome', DRW: 'Darwin', SJO: 'San José', LIR: 'Liberia, Costa Rica', LIO: 'Limón', SYQ: 'San José', TGU: 'Tegucigalpa', SAP: 'San Pedro Sula', RTB: 'Coxen Hole', LCE: 'La Ceiba', VLI: 'Port Vila', MLE: 'Malé', GAN: 'Gan', HAQ: 'Hanimaadhoo', NMF: 'Maafaru', DIL: 'Dili', OEC: 'Pante Macassar', UAI: 'Suai', PBM: 'Paramaribo', RTA: 'Rothera Research Station', AT03: 'Concordia Station',
+                'HT-0016': 'Port-au-Prince', 'GB-1287': 'Glasgow', LLBL: 'Petah Tikva', LPCB: 'Castelo Branco', LOXN: 'Wiener Neustadt', LOAN: 'Wiener Neustadt', GSQ: 'East Oweinat', 'VA-0001': 'Vatican City', 'AQ-0011': 'Wolfs Fang', NKW: 'Diego Garcia', ENJA: 'Jan Mayen', CCA3: 'Cable Head', '1XS3': 'Fort Worth', '22HI': 'Kahului', CKH9: 'Kelowna', 'VI-0002': 'Cruz Bay', 'GR-0073': 'Grevena', 'JP-2279': 'Tokyo', 'CN-0365': "Xi'an", PVD: 'Providence', GRR: 'Grand Rapids', SDF: 'Louisville', TOP: 'Topeka', ICT: 'Wichita', CYS: 'Cheyenne', OSL: 'Oslo', CPH: 'Copenhagen', ARN: 'Stockholm', BMA: 'Stockholm', HEL: 'Helsinki', PRG: 'Prague', WAW: 'Warsaw', BUD: 'Budapest', BRU: 'Brussels', DUB: 'Dublin', LSI: 'Lerwick', KEF: 'Reykjavík', NCE: 'Nice', CTA: 'Catania', VCE: 'Venice', GOA: 'Genoa', BLQ: 'Bologna', OLB: 'Olbia', CAG: 'Cagliari'
+            });
+            if (servedCities[code]) return servedCities[code];
+
+            // For airports without a custom city mapping, use the locality in the airport's name.
+            let base = getFullAirportName(name).split(' (')[0];
+            base = base.replace(/\s+(International|Intl\.?|Regional|Municipal|National)?\s*(Airport|Airfield|Airstrip|Airpark|Aerodrome|Aeroporto|Heliport|Helipad|Landing Zone)$/i, '');
+            base = base.replace(/\s+(International|Intl\.?|Regional|Municipal|National)$/i, '');
+            return base || name.split(' (')[0];
         }
         function toggleSkipScrapConfirm(skip) {
             gameState.skipScrapConfirm = !!skip;
@@ -7082,6 +7176,10 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
         function refreshSettingsControls() {
             refreshGuiThemeControls();
             document.getElementById('route-line-checkbox').checked = gameState.showRouteLines;
+            const routeAirportCodesCb = document.getElementById('route-airport-codes-checkbox');
+            if (routeAirportCodesCb) routeAirportCodesCb.checked = !!gameState.showRouteAirportCodes;
+            const routeAirportCitiesCb = document.getElementById('route-airport-cities-checkbox');
+            if (routeAirportCitiesCb) routeAirportCitiesCb.checked = !!gameState.showRouteAirportCities;
             const snowCb=document.getElementById('snowfall-checkbox');if(snowCb)snowCb.checked=gameState.snowfallEnabled!==false;
             const snowAmount=getSnowfallPercent(),snowSlider=document.getElementById('snowfall-amount-slider'),snowAmountLabel=document.getElementById('snowfall-amount-value');
             if(snowSlider){snowSlider.value=String(snowAmount);snowSlider.style.setProperty('--snowfall-progress',`${((snowAmount-25)/175)*100}%`);}if(snowAmountLabel)snowAmountLabel.textContent=`${snowAmount}%`;
@@ -7209,7 +7307,7 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
             if (!sidebar || !content) return;
             window._selectedAirportDetailsName = ap.name;
             window._selectedAirportDetailsRegion = regionName;
-            const code = ap.name.includes('(') ? (ap.name.match(/\(([^)]+)\)/)?.[1] || '') : '';
+            const code = ap.name.match(/\(([^)]+)\)\s*$/)?.[1] || '';
             const isHospital = isHospitalAirport(ap);
             const isHeliport = isHeliportType(ap) && !isHospital;
             const kind = isHospital ? '🏥 Medical airport' : isHeliport ? '🚁 Heliport' : '✈ Airport';
@@ -7218,12 +7316,13 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
             const demandColor = currentDemand >= 80 ? '#10b981' : currentDemand >= 50 ? '#eab308' : '#94a3b8';
             const runway = ap.runwayLength > 0 ? formatRunwayLength(ap.runwayLength) : 'Not listed';
             const coords = `${Number(ap.lat).toFixed(4)}°, ${Number(ap.lng).toFixed(4)}°`;
-            content.innerHTML = `<div class="airport-sidebar-top"><div><h2 style="font-size:20px;line-height:1.25;margin:0;">${ap.name}</h2><div class="airport-sidebar-code">${code ? `IATA / airport code: <b>${code}</b>` : 'Airport details'}</div></div><button class="airport-sidebar-close" type="button" aria-label="Close airport details" onclick="closeAirportSidebar()">×</button></div>
+            content.innerHTML = `<div class="airport-sidebar-top"><div><h2 style="font-size:20px;line-height:1.25;margin:0;">${getFullAirportName(ap.name)}</h2><div class="airport-sidebar-code">${code ? `IATA / airport code: <b>${code}</b>` : 'Airport details'}</div></div><button class="airport-sidebar-close" type="button" aria-label="Close airport details" onclick="closeAirportSidebar()">×</button></div>
                 <div class="airport-sidebar-type">${kind}${ap.isHub ? ' · HUB' : ''}</div>
                 <div class="airport-sidebar-grid">
                     <div class="airport-sidebar-stat"><span>Passenger demand</span><strong id="airport-sidebar-demand" style="color:${demandColor};">${currentDemand}%</strong><small style="display:block;color:#94a3b8;font-size:9px;margin-top:4px;">Usual: ${baselineDemand}% · changes over time</small></div>
                     <div class="airport-sidebar-stat"><span>Runway length</span><strong>${runway}</strong></div>
                     <div class="airport-sidebar-stat"><span>Region</span><strong>${regionName}</strong></div>
+                    <div class="airport-sidebar-stat"><span>City Served</span><strong>${getAirportServedCity(ap.name)}</strong></div>
                     <div class="airport-sidebar-stat"><span>Coastal</span><strong>${ap.isCoastal ? 'Yes 🌊' : 'No'}</strong></div>
                     <div class="airport-sidebar-stat"><span>Hub status</span><strong>${ap.isHub ? 'Your hub ⭐' : 'Not a hub'}</strong></div>
                     <div class="airport-sidebar-stat"><span>Facility type</span><strong>${isHospital ? 'Medical' : isHeliport ? 'Heliport' : 'Airport'}</strong></div>
@@ -8518,6 +8617,14 @@ const hub =
                         } else if (f.type === "Boeing 777F") {
                             htmlContent = `<img src="${BOEING777}" style="${imgStyle}">`;
                         } else if (f.type === "Boeing 787-9 Dreamliner") {
+                          htmlContent = `<img src="${BOEING777}" style="${imgStyle}">`;
+                        } else if (f.type === "Boeing 777-300ER") {
+                        htmlContent = `<img src="${BOEING777}" style="${imgStyle}">`;
+                        } else if (f.type === "Boeing 777-200ER") {
+                          htmlContent = `<img src="${BOEING777}" style="${imgStyle}">`;
+                        } else if (f.type === "Boeing 777-200") {
+                          htmlContent = `<img src="${BOEING777}" style="${imgStyle}">`;
+                        } else if (f.type === "Boeing 777-200LR") {
                             htmlContent = `<img src="${BOEING787}" style="${imgStyle}">`;
                         } else if (f.type === "Boeing C-17 Globemaster III") {
                             htmlContent = `<img src="${C17_ICON}" style="${imgStyle}">`;
@@ -8685,7 +8792,7 @@ const hub =
                             <div style="margin:4px 0;border-top:1px solid #334155;padding-top:4px;">
                                 <div>⚡ <b>${convertSpeed(craftSpec?.topSpeedKnots)}</b></div>
                                 <div style="margin-top:2px;">${capacityLabel}</div>
-                                <div style="margin-top:2px;">📍 ${route.origin.split(' (')[0]} ➔ ${route.destination.split(' (')[0]}</div>
+                                <div style="margin-top:2px;">📍 ${getRouteAirportDisplayName(route.origin)} ➔ ${getRouteAirportDisplayName(route.destination)}</div>
                                 <div style="margin-top:2px;color:#94a3b8;font-size:10px;">${convertDistance(route.distanceNM)} total · ${progressPct}% leg</div>
                                 <div style="margin-top:4px;font-size:10px;">⛽ <b style="color:${fuelPct<20?'#ef4444':fuelPct<40?'#f97316':'#10b981'}">${fuelPct}%</b> &nbsp; 🔧 <b style="color:${condPct<20?'#ef4444':condPct<40?'#eab308':'#06b6d4'}">${condPct}%</b></div>
                             </div>`;
@@ -8964,9 +9071,9 @@ if (!isTabFocused || !isLiveTick) {
                     let distanceMod = 1 - (distanceNM / 20000);
                     let finalD = getPotentialRouteDemandPct(orig, dest, Math.max(10, Math.min(100, Math.round(base * distanceMod))));
                     const demandMod = finalD / 100;
-                    const distStr = gameState.distanceUnit === 'km' ? `${Math.round(distanceNM * 1.852).toLocaleString()} km` : `${distanceNM.toLocaleString()} NM`;
+                    const distStr = convertDistance(distanceNM);
                     panel.style.display = 'block';
-                    document.getElementById('rp-route-label').textContent = `${orig.split(' (')[0]} ➔ ${dest.split(' (')[0]}`;
+                    document.getElementById('rp-route-label').textContent = `${getRouteAirportDisplayName(orig)} ➔ ${getRouteAirportDisplayName(dest)}`;
                     const badge = document.getElementById('rp-demand-badge');
                     badge.textContent = `${finalD}% demand`;
                     badge.style.background = finalD >= 70 ? '#15803d' : finalD >= 40 ? '#92400e' : '#7f1d1d';
@@ -9020,7 +9127,7 @@ if (gameState.tutorialActive && gameState.interactiveStage === 0) {
  
 saveProgress();
 updateUI();
-triggerMilestonePopupNotification(`🛫 Route Opened`, `${orig.split(' (')[0]} → ${dest.split(' (')[0]} · ${distanceNM.toLocaleString()} NM · ${getPotentialRouteDemandPct(orig, dest, demand)}% demand`);
+triggerMilestonePopupNotification(`🛫 Route Opened`, `${getRouteAirportDisplayName(orig)} → ${getRouteAirportDisplayName(dest)} · ${distanceNM.toLocaleString()} NM · ${getPotentialRouteDemandPct(orig, dest, demand)}% demand`);
         }
         const runwayRequirements = {
     // ===== PASSENGER AIRCRAFT =====
@@ -9126,6 +9233,11 @@ triggerMilestonePopupNotification(`🛫 Route Opened`, `${orig.split(' (')[0]} �
     "Bombardier CRJ700":                 6100,   // Stretched CRJ200 derivative
     "Fokker 100":                        6500,   // Stretched Fokker 70
     "Boeing 737-600":                    6300,   // Shortest 737NG, lighter than -700/-800
+    "Boeing 777-300ER":                  10550,
+    "Boeing 777-300":                  10600,
+     "Boeing 777-200ER":                  11100,
+    "Boeing 777-200LR":                  9200,
+    "Boeing 777-200":                  8000,
     "Boeing 737 MAX 9":                  7000,   // Stretched MAX variant, heavier than MAX 8
     "Boeing 737 MAX 10":                 7600,   // Longest/heaviest 737 MAX variant
     // ===== ADDITIONAL CARGO AIRCRAFT =====
@@ -9400,8 +9512,8 @@ if (allCraftsForCheck[type] && allCraftsForCheck[type].waterOnly) {
             resetScrapModalMode();
             pendingScrapRouteId = routeId;
             if (gameState.skipScrapConfirm) { confirmScrapRoute(); return; }
-            const origShort = r.origin.split(' (')[0];
-            const destShort = r.destination.split(' (')[0];
+            const origShort = getRouteAirportDisplayName(r.origin);
+            const destShort = getRouteAirportDisplayName(r.destination);
             const fleetCount = r.fleet ? r.fleet.length : 0;
             document.getElementById('scrap-route-desc').innerHTML =
                 `You're about to scrap <strong>${origShort} → ${destShort}</strong>.` +
@@ -9476,7 +9588,7 @@ if (allCraftsForCheck[type] && allCraftsForCheck[type].waterOnly) {
             else allCatalog = aircraftCatalog;
             const spec = allCatalog[type] || legacyAircraftCatalog[type] || aircraftCatalog[type] || cargoCatalog[type] || helicopterCatalog[type] || airshipCatalog[type] || militaryCatalog[type];
             const typeLabel = spec.type === 'helicopter' ? '🚁' : spec.type === 'airship' ? '🎈' : (spec.isMilitary ? '🎖️' : (spec.isCargo ? '📦' : (spec.type === 'legacy-plane' ? '🕰️' : '✈')));
-            document.getElementById('market-modal-title').innerText = `${spec.name} ${typeLabel}`;
+            document.getElementById('market-modal-title').innerHTML = `${spec.name}${getNewTagHtml(spec, true)} ${typeLabel}`;
             document.getElementById('market-modal-img').style.backgroundImage = `url('${spec.img}')`;
             const unitLabel = spec.isCargo ? `Cargo Capacity: ${spec.cargo?.toLocaleString()}kg` : `Payload: ${spec.pax} Seats`;
             document.getElementById('market-modal-stats').innerHTML = `
@@ -9683,9 +9795,7 @@ if (allCraftsForCheck[type] && allCraftsForCheck[type].waterOnly) {
 
     let html = '';
     for (const [name, data] of allEntries) {
-        const flagHtml = typeof data.flag === 'string' && data.flag.startsWith('http')
-            ? `<img src="${data.flag}" style="width:20px;height:15px;border-radius:2px;object-fit:cover;vertical-align:middle;margin-right:5px;">`
-            : `<span style="margin-right:4px;font-size:16px;">${data.flag}</span>`;
+        const flagHtml = getFlagHtml(data.flag, 20, name);
 
         // Strip trailing country code suffix like " (US)", " (AU)" from the display name
         const displayName = name.replace(/\s*\([A-Z]{2,3}\)\s*$/, '').trim();
@@ -9758,12 +9868,33 @@ if (allCraftsForCheck[type] && allCraftsForCheck[type].waterOnly) {
     listEl.innerHTML = html;
 }
 
-        function getFlagHtml(flag, size) {
-            const w = size || 16, h = Math.round(w * 0.75);
-            if (typeof flag === 'string' && flag.startsWith('http')) {
-                return `<img src="${flag}" style="width:${w}px;height:${h}px;border-radius:2px;object-fit:cover;vertical-align:middle;border:1px solid rgba(255,255,255,0.2);">`;
+        function getFlagHtml(flag, size, regionName) {
+            const w = size || 16, h = Math.round(w * 0.68);
+            const imageUrl = regionName
+                ? getRouteFlagSource(regionName)
+                : (typeof flag === 'string' && flag.startsWith('http') ? flag : '');
+            if (imageUrl) {
+                return `<img src="${imageUrl}" alt="" style="height:${h}px;width:auto;max-width:${Math.round(w * 1.8)}px;border-radius:4px;object-fit:contain;vertical-align:middle;border:0;background:transparent;">`;
             }
-            return `<span style="vertical-align:middle;">${flag || ''}</span>`;
+            return '';
+        }
+
+        function getRouteFlagSource(regionName) {
+            const regionBase = regionName.replace(/\s*\([^)]*\)\s*$/, '').trim();
+            const fileOverrides = {
+                'The Bahamas':'Flag_of_the_Bahamas.svg',
+                'British Virgin Islands':'Flag_of_the_British_Virgin_Islands.svg',
+                'United States Virgin Islands':'Flag_of_the_United_States_Virgin_Islands.svg',
+                'Newfoundland & Labrador':'Flag_of_Newfoundland_and_Labrador.svg',
+                'Northern Cyprus':'Flag_of_the_Turkish_Republic_of_Northern_Cyprus.svg',
+                'Saint Martin':'Flag_of_Saint_Martin.svg',
+                'South Georgia and the South Sandwich Islands':'Flag_of_South_Georgia_and_the_South_Sandwich_Islands.svg',
+                'Cocos (Keeling) Islands':'Flag_of_the_Cocos_(Keeling)_Islands.svg',
+                'Canary Islands':'Flag_of_the_Canary_Islands.svg'
+            };
+            const normalizedName = regionBase.replace(/&/g, 'and').replace(/\s+/g, '_');
+            const fileName = fileOverrides[regionBase] || `Flag_of_${normalizedName}.svg`;
+            return `https://en.wikipedia.org/wiki/Special:FilePath/${encodeURIComponent(fileName)}`;
         }
 
         window._airportNationCache = null;
@@ -9771,13 +9902,16 @@ if (allCraftsForCheck[type] && allCraftsForCheck[type].waterOnly) {
             if (!airportName) return '';
             if (!window._airportNationCache) {
                 const cache = {};
-                for (const r of Object.values(regions)) {
-                    for (const ap of r.airports) cache[ap.name] = r.flag;
+                for (const [regionName, region] of Object.entries(regions)) {
+                    const src = getRouteFlagSource(regionName, region);
+                    const label = regionName.replace(/\s*\([^)]*\)\s*$/, '').trim();
+                    for (const ap of region.airports) cache[ap.name] = { src, label };
                 }
                 window._airportNationCache = cache;
             }
             const flag = window._airportNationCache[airportName];
-            return flag ? getFlagHtml(flag, 14) : '';
+            if (!flag || !flag.src) return '';
+            return `<img src="${flag.src}" alt="${flag.label} flag" title="${flag.label}" style="height:22px;width:auto;max-width:44px;border-radius:4px;object-fit:contain;vertical-align:middle;border:0;background:transparent;">`;
         }
 
         function buildDirectoryTree() {
@@ -9852,7 +9986,7 @@ if (allCraftsForCheck[type] && allCraftsForCheck[type].waterOnly) {
         if (matchingAps.length === 0) continue;
         anyVisible = true;
 
-        const flagHtml = getFlagHtml(r.flag, 18) + ' ';
+        const flagHtml = getFlagHtml(r.flag, 18, key) + ' ';
 
         // Strip trailing country code suffix like " (US)", " (AU)" from the display name
         const regionDisplayName = key.replace(/\s*\([A-Z]{2,3}\)\s*$/, '').trim();
@@ -10946,9 +11080,8 @@ if (!achievements.route_it_ns.unlocked && routeExists("Bolzano Airport", "Lamped
             const icon = cfg.iconFn ? cfg.iconFn(plane) : (cfg.icon || '');
             const nameStyle = `font-size:${cfg.nameSize || '11px'};font-weight:bold;margin-bottom:${cfg.nameMargin || '2px'};${cfg.nameColor ? `color:${cfg.nameColor};` : ''}`;
             return `
-                ${plane.isNew ? `<div class="new-badge">★ NEW</div>` : ''}
                 <div class="market-item-img" style="background-image:url('${plane.img}')"></div>
-                <div style="${nameStyle}">${icon ? icon + ' ' : ''}${plane.name}</div>
+                <div style="${nameStyle}">${icon ? icon + ' ' : ''}${plane.name}${getNewTagHtml(plane)}</div>
                 <div style="margin-bottom:3px;">${getRarityTagHtml(id, plane)}</div>
                 ${marketCapacityHtml(cfg, plane)}
                 ${marketPriceHtml(cfg, plane)}
@@ -11162,8 +11295,8 @@ if (groundAllBtn) {
                         if (!haystack.includes(routeSearchTerm)) return;
                     }
                     const isContract = route.isSpecialContract;
-                    const origShort = route.origin.split(' (')[0];
-                    const destShort = route.destination.split(' (')[0];
+                    const origShort = getRouteAirportDisplayName(route.origin);
+                    const destShort = getRouteAirportDisplayName(route.destination);
                     const distStr = convertDistance(route.distanceNM);
                     const demandPct = Math.round(getRouteDemandMod(route, 0) * 100);
                     const demandColor = demandPct >= 70 ? '#10b981' : demandPct >= 40 ? '#eab308' : '#94a3b8';
@@ -11269,7 +11402,7 @@ if (groundAllBtn) {
                     card.innerHTML = `
                         <div class="route-card-header" style="display:flex;justify-content:space-between;align-items:flex-start;padding:10px;cursor:pointer;" onclick="toggleRouteCard(${JSON.stringify(route.id)})">
                             <div style="min-width:0;">
-                                <div style="font-size:13px;font-weight:900;color:var(--accent-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${getFlagForAirport(route.origin)} ${origShort} → ${getFlagForAirport(route.destination)} ${destShort}</div>
+                        <div style="font-size:13px;font-weight:900;color:var(--accent-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${getFlagForAirport(route.origin)} ${getRouteAirportDisplayName(route.origin)} → ${getFlagForAirport(route.destination)} ${getRouteAirportDisplayName(route.destination)}</div>
                                 <div style="font-size:10px;color:#64748b;margin-top:2px;">${distStr} · <span style="color:${demandColor};">${demandPct}% demand</span>${pnlChipHtml}${isContract ? ' · 🔒 Contract' : ''}${evBadge}${tierBadge}</div>
                                 <div style="font-size:10px;color:#64748b;margin-top:3px;">${summaryEarn}${fleetCount > 0 ? `✈️ ${flyingCount}/${fleetCount} flying` : '<span style="color:#f59e0b;">No aircraft assigned</span>'}</div>
                             </div>
@@ -11362,7 +11495,7 @@ if (groundAllBtn) {
                 let routeInfo = '';
                 for (const r of gameState.routes) {
                     if (r.fleet && r.fleet.some(f => f.type === type)) {
-                        routeInfo = `${r.origin.split(' (')[0]} ➔ ${r.destination.split(' (')[0]}`;
+                        routeInfo = `${getRouteAirportDisplayName(r.origin)} ➔ ${getRouteAirportDisplayName(r.destination)}`;
                         break;
                     }
                 }
@@ -11370,12 +11503,12 @@ if (groundAllBtn) {
                 btn.className = 'hangar-card-btn';
                 const categoryColor = categoryLabel && gameState.categoryColors?.[categoryLabel] ? gameState.categoryColors[categoryLabel] : null;
                 const rarityTag = getRarityTagHtml(type, spec);
+                const newTag = getNewTagHtml(spec);
                 if (isCargo) btn.style.borderColor = 'var(--cargo-color)';
                 if (categoryColor) btn.style.boxShadow = `0 0 0 1px ${categoryColor}33`;
                 btn.innerHTML = `
-                    ${spec.isNew ? `<div class="new-badge">★ NEW</div>` : ''}
                     <div class="aircraft-img" style="background-image:url('${spec.img}')"></div>
-                    <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;"><div class="label">${type}</div>${rarityTag}</div>
+                    <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;"><div class="label">${type}</div>${newTag}${rarityTag}</div>
                     <div class="sub-label" style="color:${categoryColor || '#94a3b8'};">${routeInfo || (data.flight > 0 ? 'In flight' : 'Idle in hangar')}</div>
                     <div style="margin-top:4px;font-size:10px;color:var(--achievement-color);font-weight:bold;">×${totalCount}</div>
                 `;
@@ -11500,6 +11633,94 @@ if (groundAllBtn) {
         function getFullAirportName(shortName) {
             // Map short codes to full names
             const map = {
+                "Heathrow Airport (LHR)": "London Heathrow Airport (LHR)",
+                "Gatwick Airport (LGW)": "London Gatwick Airport (LGW)",
+                "St. Petersburg Pulkovo (LED)": "Pulkovo Airport (LED)",
+                "Falcone–Borsellino (PMO)": "Palermo Airport (Falcone–Borsellino) (PMO)",
+                "Eliporto Internazionale della Città del Vaticano (VA-0001)": "Vatican City Heliport (VA-0001)",
+                "Charles de Gaulle International Airport (CDG)": "Paris Charles de Gaulle Airport (CDG)",
+                "Haneda Airport (HND)": "Tokyo Haneda Airport (HND)",
+                "Dallas/Fort Worth (DFW)": "Dallas/Fort Worth International Airport (DFW)",
+                "Timmins/Victor M. Power (YTS)": "Timmins/Victor M. Power Airport (YTS)",
+                "CFB Cold Lake (YOD)": "CFB Cold Lake Airport (YOD)",
+                "Falcone–Borsellino (PMO)": "Falcone–Borsellino Airport (PMO)",
+                "Wiener Neustadt West (LOXN)": "Wiener Neustadt West Airport (LOXN)",
+                "Wiener Neustadt East (LOAN)": "Wiener Neustadt East Airport (LOAN)",
+                "Gdańsk Lech Wałęsa (GDN)": "Gdańsk Lech Wałęsa Airport (GDN)",
+                "St. Petersburg Pulkovo (LED)": "Pulkovo Airport (LED)",
+                "El Owainat East (GSQ)": "East Oweinat Airport (GSQ)",
+                "O.R. Tambo (JNB)": "O. R. Tambo International Airport (JNB)",
+                "Rothera Research Station (RTA)": "Rothera Air Facility (RTA)",
+                "Prince Albert Glass Field (YPA)": "Prince Albert Airport (Glass Field) (YPA)",
+                "Concordia Skyway (AT03)": "Concordia Station Airfield (AT03)",
+                "Naval Support Facility Diego Garcia (NKW)": "Diego Garcia Naval Support Facility Airport (NKW)",
+                "Barlett Regional Hospital Heliport (AA44)": "Bartlett Regional Hospital Heliport (AA44)",
+                "Queen Elizabeth Hospital (GB-1287)": "Queen Elizabeth Hospital Heliport (GB-1287)",
+                "Rabin Medical Center (Beilinson) (LLBL)": "Rabin Medical Center (Beilinson) Heliport (LLBL)",
+                "JFK International (JFK)": "John F. Kennedy International Airport (JFK)",
+                "Albany Regional (ALB)": "Albany International Airport (ALB)",
+                "Newark Liberty Intl (EWR)": "Newark Liberty International Airport (EWR)",
+                "San Diego International (SAN)": "San Diego International Airport (SAN)",
+                "Scholes International (GLS)": "Scholes International Airport (GLS)",
+                "Miami International (MIA)": "Miami International Airport (MIA)",
+                "Orlando International (MCO)": "Orlando International Airport (MCO)",
+                "Mexico City International (MEX)": "Mexico City International Airport (MEX)",
+                "Cancún International (CUN)": "Cancún International Airport (CUN)",
+                "José Martí International (HAV)": "José Martí International Airport (HAV)",
+                "Cap-Haïtien International (CAP)": "Cap-Haïtien International Airport (CAP)",
+                "Ottawa International (YOW)": "Ottawa International Airport (YOW)",
+                "Thunder Bay International (YQT)": "Thunder Bay International Airport (YQT)",
+                "Vancouver International (YVR)": "Vancouver International Airport (YVR)",
+                "Victoria International (YYJ)": "Victoria International Airport (YYJ)",
+                "Kelowna International (YLW)": "Kelowna International Airport (YLW)",
+                "Calgary International (YYC)": "Calgary International Airport (YYC)",
+                "Edmonton International (YEG)": "Edmonton International Airport (YEG)",
+                "Saskatoon International (YXE)": "Saskatoon John G. Diefenbaker International Airport (YXE)",
+                "Regina International (YQR)": "Regina International Airport (YQR)",
+                "Winnipeg International (YWG)": "Winnipeg James Armstrong Richardson International Airport (YWG)",
+                "Fredericton International (YFC)": "Fredericton International Airport (YFC)",
+                "St. John's International (YYT)": "St. John's International Airport (YYT)",
+                "Gander International (YQX)": "Gander International Airport (YQX)",
+                "Whitehorse International (YXY)": "Erik Nielsen Whitehorse International Airport (YXY)",
+                "Yellowknife International (YZF)": "Yellowknife Airport (YZF)",
+                "Galeão International (GIG)": "Rio de Janeiro/Galeão–Antonio Carlos Jobim International Airport (GIG)",
+                "Aberdeen International (ABZ)": "Aberdeen International Airport (ABZ)",
+                "Athens International (ATH)": "Athens International Airport (ATH)",
+                "Vienna International (VIE)": "Vienna International Airport (VIE)",
+                "Malta International (MLA)": "Malta International Airport (MLA)",
+                "Larnaca International (LCA)": "Larnaca International Airport (LCA)",
+                "Paphos International (PFO)": "Paphos International Airport (PFO)",
+                "Ercan International (ECN)": "Ercan International Airport (ECN)",
+                "Tirana International (TIA)": "Tirana International Airport (TIA)",
+                "Kukës International (KFZ)": "Kukës International Airport (KFZ)",
+                "Gibraltar International (GIB)": "Gibraltar International Airport (GIB)",
+                "Indira Gandhi International (DEL)": "Indira Gandhi International Airport (DEL)",
+                "Islamabad International (ISB)": "Islamabad International Airport (ISB)",
+                "Jinnah International (KHI)": "Jinnah International Airport (KHI)",
+                "Tribhuvan International (KTM)": "Tribhuvan International Airport (KTM)",
+                "Chinggis Khaan International (UBN)": "Chinggis Khaan International Airport (UBN)",
+                "Kuala Lumpur International (KUL)": "Kuala Lumpur International Airport (KUL)",
+                "Kota Kinabalu International (BKI)": "Kota Kinabalu International Airport (BKI)",
+                "King Khalid International (RUH)": "King Khalid International Airport (RUH)",
+                "King Abdulaziz International (JED)": "King Abdulaziz International Airport (JED)",
+                "Cairo International (CAI)": "Cairo International Airport (CAI)",
+                "Aden Adde International (MGQ)": "Aden Adde International Airport (MGQ)",
+                "Hargeisa Egal International (HGA)": "Hargeisa Egal International Airport (HGA)",
+                "Asmara International (ASM)": "Asmara International Airport (ASM)",
+                "Massawa International (MSW)": "Massawa International Airport (MSW)",
+                "Djibouti-Ambouli International (JIB)": "Djibouti–Ambouli International Airport (JIB)",
+                "Mano Dayak International (AJY)": "Mano Dayak International Airport (AJY)",
+                "Cape Town International (CPT)": "Cape Town International Airport (CPT)",
+                "King Shaka International (DUR)": "King Shaka International Airport (DUR)",
+                "Ivato International (TNR)": "Ivato International Airport (TNR)",
+                "Broome International (BME)": "Broome International Airport (BME)",
+                "Darwin International (DRW)": "Darwin International Airport (DRW)",
+                "Juan Santamaría International (SJO)": "Juan Santamaría International Airport (SJO)",
+                "Toncontín International (TGU)": "Toncontín International Airport (TGU)",
+                "Bauerfield International (VLI)": "Bauerfield International Airport (VLI)",
+                "Velana International (MLE)": "Velana International Airport (MLE)",
+                "Presidente Nicolau Lobato International (DIL)": "Presidente Nicolau Lobato International Airport (DIL)",
+                "Johan Adolf Pengel International (PBM)": "Johan Adolf Pengel International Airport (PBM)",
                 "Los Angeles (LAX)": "Los Angeles International Airport (LAX)",
                 "San Francisco (SFO)": "San Francisco International Airport (SFO)",
                 "San Diego Intl (SAN)": "San Diego International Airport (SAN)",
@@ -11519,6 +11740,15 @@ if (groundAllBtn) {
             };
             if (map[shortName]) return map[shortName];
             // If it already looks like a full name, return as-is
+            const codeMatch = shortName.match(/\s\(([^)]+)\)$/);
+            if (codeMatch) {
+                let base = shortName.slice(0, codeMatch.index);
+                if (/\bIntl\.?$/i.test(base)) base = base.replace(/\bIntl\.?$/i, 'International Airport');
+                else if (/\bInternational$/i.test(base)) base += ' Airport';
+                else if (/\bRegional$/i.test(base)) base += ' Airport';
+                else if (!/\b(Airport|Heliport|Airfield|Airpark|Airstrip|Runway|Port|Hospital|Base|Field|Strip|Station|Skyport|Sunport|Aeroporto|Aerodrome)\b/i.test(base)) base += ' Airport';
+                return `${base} (${codeMatch[1]})`;
+            }
             if (shortName.includes('International') || shortName.includes('Airport') || shortName.includes('Heliport') || shortName.includes('Airfield') || shortName.includes('Airstrip') || shortName.includes('Port')) return shortName;
             // Add "Airport" suffix for generic airport names
             if (shortName.includes('(') && !shortName.includes('Airport') && !shortName.includes('Heliport') && !shortName.includes('Intl') && !shortName.includes('Airfield')) {
@@ -11533,7 +11763,7 @@ if (groundAllBtn) {
             const nations = {};
             for (const [rName, rData] of Object.entries(regions)) {
                 if (!rData.unlocked) continue;
-                if (!nations[rData.nation]) nations[rData.nation] = { flag: rData.flag, airports: [] };
+                if (!nations[rData.nation]) nations[rData.nation] = { flag: rData.flag, flagRegionName: rName, airports: [] };
                 for (const ap of rData.airports) {
                     nations[rData.nation].airports.push(ap.name);
                 }
@@ -11655,7 +11885,7 @@ if (groundAllBtn) {
                 const distStr = `${s.distNM.toLocaleString()} NM`;
                 const demandColor = s.demand >= 70 ? '#10b981' : s.demand >= 40 ? '#f59e0b' : '#94a3b8';
                 html += `<div class="quick-route-result" style="display:flex;justify-content:space-between;align-items:center;" onmousedown="applySuggestedRoute('${s.orig.replace(/'/g,"\\'")}','${s.dest.replace(/'/g,"\\'")}')">
-                    <span style="font-size:11px;">${s.orig.split(' (')[0]} ➔ ${s.dest.split(' (')[0]}</span>
+                    <span style="font-size:11px;">${getRouteAirportDisplayName(s.orig)} ➔ ${getRouteAirportDisplayName(s.dest)}</span>
                     <span style="font-size:10px;color:#94a3b8;">${distStr} · <span style="color:${demandColor}">${s.demand}%</span></span>
                 </div>`;
             }
@@ -11689,7 +11919,7 @@ if (groundAllBtn) {
             let html = '';
             const sortedNations = Object.entries(nations).sort((a, b) => a[0].localeCompare(b[0]));
             for (const [nation, data] of sortedNations) {
-                const flagHtml = typeof data.flag === 'string' && data.flag.startsWith('http') ? `<img src="${data.flag}" class="flag-icon" style="width:16px;height:12px;">` : data.flag;
+                const flagHtml = getFlagHtml(data.flag, 16, data.flagRegionName);
                 html += `<div class="city-dropdown-group">${flagHtml} ${nation}</div>`;
                 const sortedAirports = data.airports.slice().sort((a, b) => getFullAirportName(a).localeCompare(getFullAirportName(b)));
                 for (const ap of sortedAirports) {
@@ -11730,7 +11960,7 @@ if (groundAllBtn) {
                 const matching = data.airports.filter(ap => ap.toLowerCase().includes(lowerTerm) || getFullAirportName(ap).toLowerCase().includes(lowerTerm))
                     .sort((a, b) => getFullAirportName(a).localeCompare(getFullAirportName(b)));
                 if (matching.length === 0) continue;
-                const flagHtml = typeof data.flag === 'string' && data.flag.startsWith('http') ? `<img src="${data.flag}" class="flag-icon" style="width:16px;height:12px;">` : data.flag;
+                const flagHtml = getFlagHtml(data.flag, 16, data.flagRegionName);
                 html += `<div class="city-dropdown-group">${flagHtml} ${nation}</div>`;
                 for (const ap of matching) {
                     const fullName = getFullAirportName(ap);
@@ -11854,7 +12084,7 @@ if (groundAllBtn) {
             if (!spec) return;
            
             document.getElementById('hangar-detail-img').style.backgroundImage = `url('${spec.img}')`;
-            document.getElementById('hangar-detail-name').innerText = type;
+            document.getElementById('hangar-detail-name').innerHTML = `${type}${getNewTagHtml(spec, true)}`;
 
             const badgeIconEl = document.getElementById('hangar-detail-badge-icon');
             const badgeIconUrl = getAircraftBadgeIcon(type, spec);
@@ -11869,7 +12099,7 @@ if (groundAllBtn) {
             let routeInfo = 'Idle in hangar';
             for (const r of gameState.routes) {
                 if (r.fleet && r.fleet.some(f => f.type === type)) {
-                    routeInfo = `${r.origin.split(' (')[0]} ➔ ${r.destination.split(' (')[0]}`;
+                    routeInfo = `${getRouteAirportDisplayName(r.origin)} ➔ ${getRouteAirportDisplayName(r.destination)}`;
                     break;
                 }
             }
@@ -11892,7 +12122,7 @@ if (groundAllBtn) {
                 for (const f of r.fleet) {
                     if (f.type !== type) continue;
                     const reg = getAircraftRegistration(f.id);
-                    const routeLabel = `${r.origin.split(' (')[0]} ➔ ${r.destination.split(' (')[0]}`;
+                    const routeLabel = `${getRouteAirportDisplayName(r.origin)} ➔ ${getRouteAirportDisplayName(r.destination)}`;
                     const fuel = Math.floor(getAircraftStat(f.id, 'fuel'));
                     const cond = Math.floor(getAircraftStat(f.id, 'condition'));
                     const grounded = gameState.voluntarilyGrounded[f.id];
@@ -12124,6 +12354,23 @@ if (groundAllBtn) {
             { id:'global_grounding', rarity:'mythic',    emoji:'🚫',  title:'Global Groundstop',      desc:'A global crisis temporarily halts all flights — no earnings.',        durationMin:3,  durationMax:6,  earningsMod:-1.0, demandMod:-0.90, scope:'global' },
         ];
 
+        // Keep the original events in the catalog for later seasons, but disable them for now.
+        EVENT_CATALOG.forEach(event => { event.enabled = false; });
+        EVENT_CATALOG.push(
+            { id:'frosty_morning',      seasonal:'winter', enabled:true, rarity:'common',    emoji:'❄️', title:'Frosty Morning',       desc:'Cold weather slows travel at one airport for a little while.', durationMin:2, durationMax:4, demandMod:-0.12, scope:'airport' },
+            { id:'holiday_travel_rush', seasonal:'winter', enabled:true, rarity:'common',    emoji:'🎁', title:'Holiday Travel Rush',  desc:'Families are heading home for the holidays — passenger demand rises at one airport.', durationMin:3, durationMax:6, demandMod:+0.22, earningsMod:+0.08, scope:'airport' },
+            { id:'winter_fuel_deal',    seasonal:'winter', enabled:true, rarity:'common',    emoji:'⛽', title:'Winter Fuel Deal',     desc:'A seasonal fuel discount lowers refueling costs worldwide.', durationMin:3, durationMax:5, fuelCostMod:0.75, scope:'global' },
+            { id:'ski_season',          seasonal:'winter', enabled:true, rarity:'uncommon',  emoji:'🎿', title:'Ski Season Rush',      desc:'Travelers flock to a winter getaway, boosting demand at one airport.', durationMin:5, durationMax:9, demandMod:+0.40, earningsMod:+0.12, scope:'airport' },
+            { id:'regional_snowfall',   seasonal:'winter', enabled:true, rarity:'uncommon',  emoji:'🌨️', title:'Regional Snowfall',   desc:'Snow slows travel across a region and lowers demand for a while.', durationMin:4, durationMax:8, demandMod:-0.24, scope:'region' },
+            { id:'winter_market',       seasonal:'winter', enabled:true, rarity:'uncommon',  emoji:'🎄', title:'Winter Market',       desc:'A popular seasonal market brings extra visitors to one city.', durationMin:4, durationMax:8, demandMod:+0.30, scope:'airport' },
+            { id:'blizzard_warning',    seasonal:'winter', enabled:true, rarity:'rare',      emoji:'🥶', title:'Blizzard Warning',    desc:'A heavy snowstorm disrupts travel across a region.', durationMin:5, durationMax:9, demandMod:-0.48, earningsMod:-0.12, scope:'region' },
+            { id:'northern_lights',     seasonal:'winter', enabled:true, rarity:'rare',      emoji:'🌌', title:'Northern Lights',     desc:'The aurora draws visitors to an airport north of 55° latitude.', durationMin:5, durationMax:10, demandMod:+0.48, earningsMod:+0.18, scope:'airport' },
+            { id:'holiday_cargo',       seasonal:'winter', enabled:true, rarity:'rare',      emoji:'📦', title:'Holiday Cargo Rush',  desc:'Gift shipments increase demand across all routes.', durationMin:5, durationMax:10, demandMod:+0.22, earningsMod:+0.14, scope:'global' },
+            { id:'winter_storm',        seasonal:'winter', enabled:true, rarity:'epic',      emoji:'🌬️', title:'Major Winter Storm',  desc:'A powerful winter storm disrupts air travel across a region.', durationMin:8, durationMax:14, demandMod:-0.58, earningsMod:-0.22, scope:'region' },
+            { id:'holiday_travel_boom', seasonal:'winter', enabled:true, rarity:'epic',      emoji:'🛷', title:'Holiday Travel Boom', desc:'A worldwide holiday travel surge lifts passenger demand and earnings.', durationMin:7, durationMax:13, demandMod:+0.38, earningsMod:+0.22, scope:'global' },
+            { id:'winter_wonderland',   seasonal:'winter', enabled:true, rarity:'legendary', emoji:'☃️', title:'Winter Wonderland',   desc:'A season of clear skies and festive travel brings a major worldwide boost.', durationMin:10, durationMax:18, demandMod:+0.55, earningsMod:+0.42, scope:'global' }
+        );
+
         // Cost in AeroTokens to cancel a negative event early — estimated from the real
         // routes/fleet it's actually hurting, not a flat guess.
         function getEventCancelCost(ev) {
@@ -12236,6 +12483,22 @@ if (groundAllBtn) {
             return allAps[Math.floor(Math.random() * allAps.length)];
         }
 
+        function pickRandomNorthernAirportName() {
+            const routeAirports = new Set();
+            (gameState.routes || []).forEach(route => {
+                if (route.origin) routeAirports.add(route.origin);
+                if (route.destination) routeAirports.add(route.destination);
+            });
+            const northernAirports = [...routeAirports].filter(name => {
+                const airport = findAirportData(name);
+                const latitude = airport ? Number(airport.lat) : NaN;
+                return Number.isFinite(latitude) && latitude >= 55;
+            });
+            return northernAirports.length
+                ? northernAirports[Math.floor(Math.random() * northernAirports.length)]
+                : null;
+        }
+
         function pickRandomRegionName() {
             if (typeof findRegionNameByAirport !== 'function') return null;
             const apName = pickRandomAirportName();
@@ -12247,12 +12510,15 @@ if (groundAllBtn) {
             if (activeWorldEvents.length >= MAX_ACTIVE_EVENTS) return;
             // 25% chance each interval to actually spawn
             if (Math.random() > 0.25) return;
-            const template = pickWeighted(EVENT_CATALOG, e => EVENT_RARITY_WEIGHTS[e.rarity] || 1);
+            const enabledEvents = EVENT_CATALOG.filter(e => e.enabled !== false);
+            if (enabledEvents.length === 0) return;
+            const template = pickWeighted(enabledEvents, e => EVENT_RARITY_WEIGHTS[e.rarity] || 1);
             const durationSec = (template.durationMin + Math.random() * (template.durationMax - template.durationMin)) * 60;
             const endTime = Date.now() + durationSec * 1000;
             let targetName = null;
-            if (template.scope === 'airport') targetName = pickRandomAirportName();
-            if (template.scope === 'region')  targetName = pickRandomRegionName();
+            if (template.id === 'northern_lights') targetName = pickRandomNorthernAirportName();
+            else if (template.scope === 'airport') targetName = pickRandomAirportName();
+            if (template.scope === 'region') targetName = pickRandomRegionName();
             // Don't spawn if scope needs a target but none found
             if ((template.scope === 'airport' || template.scope === 'region') && !targetName) return;
             const ev = { ...template, endTime, targetName, instanceId: Date.now() + Math.random() };
@@ -12276,7 +12542,7 @@ if (groundAllBtn) {
                 if (ev.targetName) {
                     let fEl = '';
                     if (ev.scope === 'airport') fEl = getFlagForAirport(ev.targetName);
-                    else if (ev.scope === 'region' && regions[ev.targetName]) fEl = getFlagHtml(regions[ev.targetName].flag, 14);
+                    else if (ev.scope === 'region' && regions[ev.targetName]) fEl = getFlagHtml(regions[ev.targetName].flag, 14, ev.targetName);
                     scopeEl.innerHTML = `📍 ${fEl ? fEl + ' ' : ''}${ev.targetName.split(' (')[0]}`;
                 } else if (ev.scope === 'global') {
                     scopeEl.textContent = '🌍 Affects all routes';
@@ -12389,7 +12655,7 @@ if (groundAllBtn) {
                     if (ev.scope === 'airport' && ev.targetName) {
                         scopeFlag = getFlagForAirport(ev.targetName);
                     } else if (ev.scope === 'region' && ev.targetName && regions[ev.targetName]) {
-                        scopeFlag = getFlagHtml(regions[ev.targetName].flag, 14);
+                        scopeFlag = getFlagHtml(regions[ev.targetName].flag, 14, ev.targetName);
                     }
                     const scopeTag = ev.targetName ? `<span style="color:#94a3b8;font-size:10px;"> · ${scopeFlag ? scopeFlag + ' ' : ''}${ev.targetName.split(' (')[0]}</span>` : '';
                     const mods = [];
