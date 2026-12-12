@@ -475,7 +475,7 @@
         .search-dropdown-list { position: absolute; top:100%; left:0; right:0; max-height:200px; overflow-y:auto; background:var(--panel-color); border:1px solid var(--input-border); border-radius:0 0 4px 4px; z-index:999; display:none; }
         .search-dropdown-item { padding:5px 8px; cursor:pointer; font-size:12px; border-bottom:1px solid var(--card-border); }
         .search-dropdown-item:hover { background:var(--accent-color); color:#fff; }
-        .search-dropdown-group-header { padding:4px 8px; font-size:11px; font-weight:bold; color:var(--token-color); background:rgba(0,0,0,0.2); border-bottom:1px solid var(--card-border); position:sticky; top:0; }
+        .search-dropdown-group-header { padding:4px 8px; font-size:11px; font-weight:bold; color:var(--token-color); background:#0f1a2e; z-index:2; border-bottom:1px solid var(--card-border); position:sticky; top:0; }
         .hangar-grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         @media (max-width: 768px) { .hangar-grid-2col { grid-template-columns: 1fr; } }
         .hangar-card-btn { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 8px; cursor: pointer; transition: transform 0.2s, border-color 0.2s; text-align: center; position: relative; }
@@ -543,7 +543,7 @@
         .city-search-container { position: relative; width: 100%; }
         .city-search-input { width:100%; padding:8px; background:var(--input-bg); border:1px solid var(--input-border); color:var(--text-color); border-radius:4px; font-size:13px; cursor:pointer; }
         .city-search-dropdown { position: absolute; top:100%; left:0; right:0; max-height:250px; overflow-y:auto; background:var(--panel-color); border:1px solid var(--input-border); border-radius:0 0 4px 4px; z-index:999; display:none; }
-        .city-dropdown-group { padding:4px 6px; font-size:10px; font-weight:bold; color:var(--token-color); background:rgba(0,0,0,0.2); position:sticky; top:0; border-bottom:1px solid var(--card-border); display:flex; align-items:center; gap:4px; }
+        .city-dropdown-group { padding:4px 6px; font-size:10px; font-weight:bold; color:var(--token-color); background:#0f1a2e; z-index:2; position:sticky; top:0; border-bottom:1px solid var(--card-border); display:flex; align-items:center; gap:4px; }
         .city-dropdown-item { padding:6px 8px; cursor:pointer; font-size:11px; border-bottom:1px solid var(--card-border); display:flex; align-items:center; gap:5px; }
         .city-dropdown-item:hover { background:var(--accent-color); color:#fff; }
         .city-select-wrap { display:flex; flex-direction:column; gap:4px; }
@@ -1254,10 +1254,10 @@ z-index:99999;
             <div class="settings-row">
                 <span>GUI Position</span>
                 <div class="unit-toggle-bar" style="gap:3px;flex-wrap:wrap;">
-                    <button id="gui-position-right" class="unit-btn" onclick="setGuiPosition('right')">Right</button>
-                    <button id="gui-position-left" class="unit-btn" onclick="setGuiPosition('left')">Left</button>
-                    <button id="gui-position-top" class="unit-btn" onclick="setGuiPosition('top')">Top</button>
-                    <button id="gui-position-bottom" class="unit-btn" onclick="setGuiPosition('bottom')">Bottom</button>
+                    <button id="gui-position-right" class="unit-btn" onclick="setGuiPosition('right', true)">Right</button>
+                    <button id="gui-position-left" class="unit-btn" onclick="setGuiPosition('left', true)">Left</button>
+                    <button id="gui-position-top" class="unit-btn" onclick="setGuiPosition('top', true)">Top</button>
+                    <button id="gui-position-bottom" class="unit-btn" onclick="setGuiPosition('bottom', true)">Bottom</button>
                 </div>
             </div>
 
@@ -1470,6 +1470,8 @@ z-index:99999;
                         <option value="demand-high">Demand: high to low</option>
                         <option value="net24-high">Net last 24h: best first</option>
                         <option value="net24-low">Net last 24h: worst first</option>
+                        <option value="dist-low">Distance: short to long</option>
+                        <option value="dist-high">Distance: long to short</option>
                         <option value="profit-high">Profit: high to low</option>
                         <option value="profit-low">Profit: low to high</option>
                         <option value="fleet-high">Fleet size: high to low</option>
@@ -2045,12 +2047,30 @@ z-index:99999;
             "Fairey Rotodyne": ROTODYNE_ICON,
             // Placeholder icons for newly added aircraft (swap in dedicated art when available)
             "Boeing 777-9": BOEING777,
+            "Boeing 777-300": BOEING777,
+            "Boeing 747SP": 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/747SP.png?raw=true',
+            "Tupolev Tu-144": 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/TU144.png?raw=true',
+            "Aero Spacelines Super Guppy": 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/guppysuper.png?raw=true',
+            "Boeing 787-8 Dreamliner": BOEING787,
+            "Boeing 787-10 Dreamliner": BOEING787,
+            "Boeing 757-300": B757_ICON,
+            "Boeing 777-8": BOEING777,
+            "Boeing 737 MAX 7": BOEING737_600_ICON_B64,
+            "Airbus A330-900neo": A330_ICON,
+            "Airbus A330-800": A330_ICON,
+            "Airbus A321XLR": A320_ICON,
+            "Airbus A350-900ULR": A350_ICON,
+            "Airbus A350-1000ULR": A350_ICON,
+            "Embraer E195-E2": A330_ICON,
+            "Sukhoi Superjet 100": A318_ICON,
+            "Short Belfast": L100_ICON,
+            "Ilyushin Il-62": VICKERS_ICON_B64,
             "Antonov An-148": 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/AN148.png?raw=true',
             "Basler BT-67": OLDDOUG_ICON_B64,
             "Antonov An-8": 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/AN8.png?raw=true',
             "Aviation Traders ATL-98 Carvair": 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/ATL-98.png?raw=true',
             "Piasecki PA-97 Helistat": 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/helistat.png?raw=true',
-            "Shin Meiwa GS": HERCULE_ICON_B64,
+            "Shin Meiwa GS": 'https://github.com/WormDude/Airline-Manager-81-3-64/blob/main/GS.png?raw=true',
         };  
 
         function getAircraftBadgeIcon(type, spec) {
@@ -3984,6 +4004,13 @@ z-index:99999;
             "Boeing 777-9":               { name: "Boeing 777-9",              category: "Boeing", price: 17500000,  pax: 426, rangeNM: 7285, topSpeedKnots: 513, minRank: 22, iconSize: 32, img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/N779XY_B777-9%2C_Boeing_Field_09-15-26.jpg/1280px-N779XY_B777-9%2C_Boeing_Field_09-15-26.jpg", type: "plane", rarity: "epic", isNew: true },
             "Antonov An-148":             { name: "Antonov An-148",            category: "Other",  price: 2400000,   pax: 75,  rangeNM: 2100, topSpeedKnots: 451, minRank: 9,  iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/a/a2/Air_Koryo_Antonov_An-148-100B.jpg", type: "plane", rarity: "uncommon", isNew: true },
             "Basler BT-67":               { name: "Basler BT-67",              category: "Other",  price: 750000,    pax: 30,  rangeNM: 1500, topSpeedKnots: 175, minRank: 5,  iconSize: 26, img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/590_Douglas_DC-3_Fuerza_Aerea_Guatemalteca_%287468281124%29.jpg/1280px-590_Douglas_DC-3_Fuerza_Aerea_Guatemalteca_%287468281124%29.jpg", type: "plane", rarity: "uncommon", isNew: true },
+            "Boeing 787-8 Dreamliner":    { name: "Boeing 787-8 Dreamliner",   category: "Boeing", price: 7600000,  pax: 220, rangeNM: 7355, topSpeedKnots: 516, minRank: 15, iconSize: 32, img:"https://upload.wikimedia.org/wikipedia/commons/7/7b/Boeing_787-8_Dreamliner%2C_United_Airlines_JP7500927.jpg", type: "plane", rarity: "epic", isNew: true },
+            "Boeing 787-10 Dreamliner":   { name: "Boeing 787-10 Dreamliner",  category: "Boeing", price: 9400000,  pax: 330, rangeNM: 6430, topSpeedKnots: 516, minRank: 17, iconSize: 32, img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Singapore_Airlines_Boeing_787_9V-SCI_Perth_2024_%2801%29.jpg/1920px-Singapore_Airlines_Boeing_787_9V-SCI_Perth_2024_%2801%29.jpg", type: "plane", rarity: "epic", isNew: true },
+            "Boeing 757-300":             { name: "Boeing 757-300",            category: "Boeing", price: 4300000,  pax: 243, rangeNM: 3395, topSpeedKnots: 500, minRank: 15, iconSize: 30, img:"https://upload.wikimedia.org/wikipedia/commons/c/c6/Condor_Airlines_B757-300_%28D-ABOH%29_%40_FRA%2C_July_2005.jpg", type: "plane", rarity: "rare", isNew: true },
+            "Boeing 747SP":               { name: "Boeing 747SP",              category: "Boeing", price: 12000000, pax: 276, rangeNM: 8650, topSpeedKnots: 513, minRank: 20, iconSize: 34, img:"https://upload.wikimedia.org/wikipedia/commons/9/97/Boeing_747SP-94%2C_Syrianair_-_Syrian_Arab_Airlines_JP6045151.jpg", type: "plane", rarity: "epic", isNew: true },
+            "Airbus A330-900neo":         { name: "Airbus A330-900neo",        category: "Airbus", price: 11500000, pax: 287, rangeNM: 7200, topSpeedKnots: 475, minRank: 18, iconSize: 32, img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Airbus_A330neo_F-WTTN_37.jpg/1920px-Airbus_A330neo_F-WTTN_37.jpg", type: "plane", rarity: "epic", isNew: true },
+            "Embraer E195-E2":            { name: "Embraer E195-E2",           category: "Other",  price: 3100000,  pax: 120, rangeNM: 2600, topSpeedKnots: 450, minRank: 11, iconSize: 28, img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/EC-NHA_Embraer_195-E2_Binter_arrecife_29-02-20.jpg/1280px-EC-NHA_Embraer_195-E2_Binter_arrecife_29-02-20.jpg", type: "plane", rarity: "rare", isNew: true },
+            "Sukhoi Superjet 100":        { name: "Sukhoi Superjet 100",       category: "Other",  price: 2600000,  pax: 98,  rangeNM: 2400, topSpeedKnots: 450, minRank: 10, iconSize: 28, img:"https://upload.wikimedia.org/wikipedia/commons/b/bd/Sukhoi_Superjet_100_%285096752902%29_%28cropped%29.jpg", type: "plane", rarity: "rare", isNew: true },
             "Boeing 777-300":            { name: "Boeing 777-300",           category: "Boeing", price: 13700000,  pax: 396, rangeNM: 6030, topSpeedKnots: 512, minRank: 14, iconSize: 30, img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/B-HNF%40HKG_%2820190716164500%29.jpg/1280px-B-HNF%40HKG_%2820190716164500%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "epic", isNew:true },
             "Boeing 777-200":            { name: "Boeing 777-200",           category: "Boeing", price: 12600000,  pax: 313, rangeNM: 5240, topSpeedKnots: 512, minRank: 13, iconSize: 28, img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/N774UA_B777-222_United_Al_LHR_01JUN02_%288187152724%29.jpg/1920px-N774UA_B777-222_United_Al_LHR_01JUN02_%288187152724%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "epic", isNew:true },
           "Boeing 777-200ER":            { name: "Boeing 777-200ER",           category: "Boeing", price: 13100000,  pax: 313, rangeNM: 7065, topSpeedKnots: 512, minRank: 13, iconSize: 28, img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/G-VIIN_Boeing_772_British_Airways_%2813894471233%29.jpg/1280px-G-VIIN_Boeing_772_British_Airways_%2813894471233%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "epic", isNew:true },
@@ -4018,6 +4045,12 @@ z-index:99999;
             "Airbus A321neo":              { name: "Airbus A321neo",              category: "Airbus", price: 4600000,  pax: 206, rangeNM: 4000, topSpeedKnots: 473, minRank: 14, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/N923VA_Virgin_America_Airbus_A321-253N_s-n_7861_%223-2-1_liftoff%22_%2839621889171%29.jpg/1920px-N923VA_Virgin_America_Airbus_A321-253N_s-n_7861_%223-2-1_liftoff%22_%2839621889171%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "plane", rarity: "rare", isNew:false },
             "Boeing 737-900":           { name: "Boeing 737-900",           category: "Boeing", price: 3400000,  pax: 189, rangeNM: 3200, topSpeedKnots: 453, minRank: 13, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Alaska_Boeing_737-900_Airwim-2.jpg", type: "plane", rarity: "rare" },
             "Airbus A350-1000":         { name: "Airbus A350-1000",         category: "Airbus", price: 15500000, pax: 366, rangeNM: 8700, topSpeedKnots: 513, minRank: 21, iconSize: 32, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Paris_Air_Show_2019%2C_Le_Bourget_%28SIAE9586%29.jpg/1280px-Paris_Air_Show_2019%2C_Le_Bourget_%28SIAE9586%29.jpg", type: "plane", rarity: "epic" },       
+            "Airbus A350-900ULR":        { name: "Airbus A350-900ULR",       category: "Airbus", price: 14500000, pax: 161, rangeNM: 9700, topSpeedKnots: 488, minRank: 21, iconSize: 32, img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Singapore_Airlines_Airbus_A350_XWB_-9_9V-SGC_landing_SFO.jpg/1920px-Singapore_Airlines_Airbus_A350_XWB_-9_9V-SGC_landing_SFO.jpg", type: "plane", rarity: "epic", isNew: true },
+            "Airbus A350-1000ULR":       { name: "Airbus A350-1000ULR",      category: "Airbus", price: 17500000, pax: 238, rangeNM: 9700, topSpeedKnots: 488, minRank: 24, iconSize: 32, img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Airbus_Industrie_F-WULR_Airbus_A350-1041_Melbourne_International_Airport_%28MEL_YMML%29_%2855483824952%29.jpg/1280px-Airbus_Industrie_F-WULR_Airbus_A350-1041_Melbourne_International_Airport_%28MEL_YMML%29_%2855483824952%29.jpg", type: "plane", rarity: "epic", isNew: true },
+            "Airbus A330-800":           { name: "Airbus A330-800",          category: "Airbus", price: 10800000, pax: 257, rangeNM: 8150, topSpeedKnots: 475, minRank: 17, iconSize: 32, img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/9K-APF_Airbus_A330-841_Kuwait_Airways_Frankfurt_22.6.22_%28cropped%29.jpg/1920px-9K-APF_Airbus_A330-841_Kuwait_Airways_Frankfurt_22.6.22_%28cropped%29.jpg", type: "plane", rarity: "epic", isNew: true },
+            "Airbus A321XLR":            { name: "Airbus A321XLR",           category: "Airbus", price: 5400000,  pax: 200, rangeNM: 4700, topSpeedKnots: 450, minRank: 14, iconSize: 28, img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Iberia_Airbus_A321XLR_EC-OIL_on_final_approach_to_Boston_March_2025_2.jpg/1920px-Iberia_Airbus_A321XLR_EC-OIL_on_final_approach_to_Boston_March_2025_2.jpg", type: "plane", rarity: "rare", isNew: true },
+            "Boeing 777-8":              { name: "Boeing 777-8",             category: "Boeing", price: 16800000, pax: 384, rangeNM: 8730, topSpeedKnots: 513, minRank: 21, iconSize: 32, img:"https://www.ainonline.com/cdn-cgi/image/width=3840,format=webp,quality=95/https://backend.ainonline.com/sites/default/files/styles/fpsc_1200x630/public/uploads/2019/08/3b777x.jpg?h=cc766518&itok=keGNM5jb", type: "plane", rarity: "epic", isNew: true },
+            "Boeing 737 MAX 7":          { name: "Boeing 737 MAX 7",         category: "Boeing", price: 3000000,  pax: 153, rangeNM: 3850, topSpeedKnots: 453, minRank: 8,  iconSize: 28, img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/EGLF_-_Boeing_737_Max_-_N7201S_%2843406207022%29.jpg/1280px-EGLF_-_Boeing_737_Max_-_N7201S_%2843406207022%29.jpg", type: "plane", rarity: "rare", isNew: true },
             "Bombardier CRJ-900":                  { name: "Bombardier CRJ-900",                  category: "Other",  price: 1700000,  pax: 90,  rangeNM: 1550, topSpeedKnots: 470, minRank: 7,  iconSize: 26, img: "https://upload.wikimedia.org/wikipedia/commons/0/05/EC-JTU_%288544702097%29.jpg", type: "plane", rarity: "uncommon" },
             "Ilyushin Il-96":           { name: "Ilyushin Il-96",           category: "Other",  price: 9500000,  pax: 300, rangeNM: 5000, topSpeedKnots: 480, minRank: 18, iconSize: 32, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/CU-T1250%40PEK_%2820181107114529%29.jpg/1920px-CU-T1250%40PEK_%2820181107114529%29.jpg", type: "plane", rarity: "epic" },
             "Beriev Be-200 Altair":           { name: "Beriev Be-200 Altair",           category: "Other",  price: 500000,  pax: 44, rangeNM: 1100, topSpeedKnots: 380, minRank: 5, iconSize: 32, img: "https://upload.wikimedia.org/wikipedia/commons/7/71/Beriev_Be-200_AN0213589.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original", type: "plane", rarity: "uncommon", isNew:false, waterOnly:true},
@@ -4041,6 +4074,8 @@ z-index:99999;
             // ===== ADDITIONAL CARGO AIRCRAFT =====
             "Antonov An-12":            { name: "Antonov An-12",            category: "Cargo",  price: 4500000,  cargo: 20000, rangeNM: 2000, topSpeedKnots: 342, minRank: 16, iconSize: 30, img: "https://upload.wikimedia.org/wikipedia/commons/b/b5/Antonov_An-12BK%2C_Russia_-_Air_Force_AN1879625.jpg", type: "cargo-plane", isCargo: true, rarity: "rare" },
             "Aviation Traders ATL-98 Carvair": { name: "Aviation Traders ATL-98 Carvair", category: "Cargo", price: 900000, cargo: 8000, rangeNM: 1500, topSpeedKnots: 175, minRank: 11, iconSize: 30, img: "https://upload.wikimedia.org/wikipedia/commons/2/29/British_Air_Ferries_Carvair_G-ASHZ.jpg", type: "cargo-plane", isCargo: true, rarity: "rare", isNew: true },
+            "Aero Spacelines Super Guppy": { name: "Aero Spacelines Super Guppy", category: "Cargo", price: 5500000, cargo: 24000, rangeNM: 1000, topSpeedKnots: 250, minRank: 17, iconSize: 32, img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Super_Guppy_N941_NASA_landing_%28crop%29.jpg/1920px-Super_Guppy_N941_NASA_landing_%28crop%29.jpg", type: "cargo-plane", isCargo: true, rarity: "rare", isNew: true },
+            "Short Belfast":            { name: "Short Belfast",             category: "Cargo",  price: 6000000,  cargo: 34000, rangeNM: 2400, topSpeedKnots: 300, minRank: 18, iconSize: 32, img:"https://upload.wikimedia.org/wikipedia/commons/4/4e/HeavyLift_Cargo_Airlines_Short_Belfast_PER_Monty.jpg", type: "cargo-plane", isCargo: true, rarity: "rare", isNew: true },
             "Airbus Beluga":            { name: "Airbus Beluga",            category: "Cargo",  price: 14000000, cargo: 47000, rangeNM: 900,  topSpeedKnots: 247, minRank: 21, iconSize: 34, img: "https://upload.wikimedia.org/wikipedia/commons/f/f6/Hamburg-Finkenwerder_Airport_Airbus_Transport_International_Airbus_A300B4-608ST_F-GSTD_%28DSC09656%29.jpg", type: "cargo-plane", isCargo: true, rarity: "epic" },
             "Airbus BelugaXL":          { name: "Airbus BelugaXL",         category: "Cargo",  price: 18000000, cargo: 51000, rangeNM: 2370, topSpeedKnots: 260, minRank: 23, iconSize: 36, img: "https://skybrary.aero/sites/default/files/A337.jpg", type: "cargo-plane", isCargo: true, rarity: "epic" },
             "Antonov An-225 Mriya":     { name: "Antonov An-225 Mriya",     category: "Cargo", price: 80000000, cargo: 250000, rangeNM: 2160, topSpeedKnots: 459, minRank: 34, iconSize: 42, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Antonov_Design_Bureau_Antonov_An-225_Mriya_at_Leipzig_Halle_%28EDDP-LEJ%29.jpg/1280px-Antonov_Design_Bureau_Antonov_An-225_Mriya_at_Leipzig_Halle_%28EDDP-LEJ%29.jpg", type: "cargo-plane", isCargo: true, rarity: "legendary" },
@@ -4066,6 +4101,7 @@ z-index:99999;
     "Douglas DC-2":            { name: "Douglas DC-2",                category: "Legacy", price: 37,   pax: 14,  rangeNM: 870, topSpeedKnots: 180,  minRank: 15, iconSize: 28, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/DC-2_CN1368.jpg/1920px-DC-2_CN1368.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail", type: "legacy-plane", isCargo: false, rarity: "common", isNew:false },
     "Concorde":                { name: "Aérospatiale-BAC Concorde",   category: "Legacy", price: 1800, pax: 100, rangeNM: 3900, topSpeedKnots: 1176, minRank: 40, iconSize: 42, img: "https://upload.wikimedia.org/wikipedia/commons/8/86/Concorde_first_visit_Heathrow_Fitzgerald.jpg", type: "legacy-plane", isCargo: false, rarity: "legendary" },
     "Vickers VC10":            { name: "Vickers VC10",                category: "Legacy", price: 240,  pax: 151, rangeNM: 4100, topSpeedKnots: 505,  minRank: 24, iconSize: 30, img: "https://upload.wikimedia.org/wikipedia/commons/e/e7/Ghana_Airways_VC-10_9G-ABO_LHR_1972-9-17.png", type: "legacy-plane", isCargo: false, rarity: "uncommon" },
+            "Ilyushin Il-62":          { name: "Ilyushin Il-62",              category: "Legacy", price: 320,  pax: 186, rangeNM: 5400, topSpeedKnots: 470, minRank: 25, iconSize: 30, img:"https://upload.wikimedia.org/wikipedia/commons/4/4a/Air-to-air_with_a_Russian_Air_Force_Ilyushin_Il-62M_%28retouched%29.jpg", type: "legacy-plane", isCargo: false, rarity: "rare", isNew: true },
     "McDonnell Douglas DC-10": { name: "McDonnell Douglas DC-10",     category: "Legacy", price: 500,  pax: 380, rangeNM: 4350, topSpeedKnots: 490,  minRank: 30, iconSize: 34, img: "https://upload.wikimedia.org/wikipedia/commons/d/d9/Continental_Airlines_DC-10.jpg", type: "legacy-plane", isCargo: false, rarity: "epic" },
     "McDonnell Douglas MD-11": { name: "McDonnell Douglas MD-11",     category: "Legacy", price: 650,  pax: 410, rangeNM: 6725, topSpeedKnots: 503,  minRank: 34, iconSize: 34, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/McDonnell_Douglas_MD-11P_KLM_PH-KCC.jpg/1280px-McDonnell_Douglas_MD-11P_KLM_PH-KCC.jpg", type: "legacy-plane", isCargo: false, rarity: "epic" },
 
@@ -4117,7 +4153,8 @@ z-index:99999;
             // ===== SECOND ADDITIONAL SECRET AIRCRAFT =====
             "Rutan Voyager":                 { name: "Rutan Voyager",              category: "Secret", rarity: "legendary", price: 9000000,  pax: 2,  rangeNM: 24986, topSpeedKnots: 116, minRank: 1, iconSize: 30, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Voyager_aircraft_return_from_non-stop_trip_around_the_world_%28EC87-0029-02%29.jpg/1280px-Voyager_aircraft_return_from_non-stop_trip_around_the_world_%28EC87-0029-02%29.jpg", type: "plane", isCargo: false },
             "Piasecki PA-97 Helistat":       { name: "Piasecki PA-97 Helistat",    category: "Secret", rarity: "mythic",    price: 5000000,  cargo: 25000, rangeNM: 250,  topSpeedKnots: 60,  minRank: 1, iconSize: 42, img: "https://upload.wikimedia.org/wikipedia/commons/a/ad/PA-97_Helistat.jpg", type: "helicopter", isCargo: true, isNew: true },
-            "Shin Meiwa GS":               { name: "Shin Meiwa GS",            category: "Secret", rarity: "exotic",    price: 30000000, pax: 1200, rangeNM: 3500, topSpeedKnots: 486, minRank: 1, iconSize: 44, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo8PREesUB9wMwXOPKFqEt1v-RtdKa78yeGcLYZy05cLGLsj18UQ0uLe0&s=10", type: "plane", waterOnly: true, isNew: true },
+            "Shin Meiwa GS":               { name: "Shin Meiwa GS",            category: "Secret", rarity: "exotic",    price: 30000000, pax: 1200, rangeNM: 3500, topSpeedKnots: 486, minRank: 1, iconSize: 56, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo8PREesUB9wMwXOPKFqEt1v-RtdKa78yeGcLYZy05cLGLsj18UQ0uLe0&s=10", type: "plane", waterOnly: true, isNew: true },
+            "Tupolev Tu-144":                { name: "Tupolev Tu-144",             category: "Secret", rarity: "legendary", price: 20000000, pax: 140, rangeNM: 2800, topSpeedKnots: 1320, minRank: 1, iconSize: 40, img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Tupolev_TU-144_%286060104119%29.jpg/1280px-Tupolev_TU-144_%286060104119%29.jpg", type: "plane", isNew: true },
         };
 
         // ===== HELICOPTERS (always unlocked — civilian/utility rotorcraft) =====
@@ -4220,6 +4257,13 @@ z-index:99999;
             "rank_15":          { title: "Industry Legend",          desc: "Reach Rank 15",                                          unlocked: false, badge: "✨", rewardDesc: "$125,000 and +35 AeroTokens", rarity: "Rare" },
             "rank_50":          { title: "Global Aerospace Tycoon",  desc: "Reach Rank 50",                                          unlocked: false, badge: "💫", rewardDesc: "$250,000 and +50 AeroTokens", rarity: "Epic" },
             "rank_100":         { title: "Monarch of the Skies",     desc: "Reach Rank 100",                                         unlocked: false, badge: "🌠", rewardDesc: "$500,000 and +100 AeroTokens", rarity: "Epic" },
+            "fleet_100":        { title: "Armada of the Skies",      desc: "Own 100 aircraft in total",                               unlocked: false, badge: "✈️", rewardDesc: "$400,000 and +60 AeroTokens", rarity: "Epic" },
+            "types_25":         { title: "Variety Show",             desc: "Own 25 different aircraft types",                         unlocked: false, badge: "📚", rewardDesc: "$100,000 and +25 AeroTokens", rarity: "Rare" },
+            "types_75":         { title: "Hangar Curator",           desc: "Own 75 different aircraft types",                         unlocked: false, badge: "🏛️", rewardDesc: "$300,000 and +60 AeroTokens", rarity: "Epic" },
+            "tycoon_100m":      { title: "Hundred Million Club",     desc: "Hold $100,000,000 in cash at once",                       unlocked: false, badge: "💰", rewardDesc: "$500,000 and +40 AeroTokens", rarity: "Rare" },
+            "route_master_25":  { title: "Network Builder",          desc: "Have 25 or more routes",                                  unlocked: false, badge: "🗺️", rewardDesc: "$200,000 and +40 AeroTokens", rarity: "Epic" },
+            "route_master_50":  { title: "Global Web",               desc: "Have 50 or more routes",                                  unlocked: false, badge: "🌐", rewardDesc: "$500,000 and +75 AeroTokens", rarity: "Legendary" },
+            "token_hoarder":    { title: "Token Hoarder",            desc: "Hold 500 AeroTokens at once",                             unlocked: false, badge: "🪙", rewardDesc: "$50,000 and +20 AeroTokens", rarity: "Uncommon" },
             "rank_1000":        { title: "Aviation Immortal",        desc: "Reach Rank 1000",                                        unlocked: false, badge: "🎇", rewardDesc: "$2,500,000 and +500 AeroTokens", rarity: "Legendary" },
             "token_collector":  { title: "Token Hoarder",            desc: "Accumulate 500 AeroTokens at once",                      unlocked: false, badge: "🎫", rewardDesc: "$20,000", rarity: "Rare" },
             "crate_hunter":     { title: "Crate Hunter",             desc: "Claim 10 supply crates",                                 unlocked: false, badge: "📫", rewardDesc: "+50 AeroTokens", rarity: "Uncommon" },
@@ -4234,7 +4278,7 @@ z-index:99999;
             "first_refuel":     { title: "Refuels",             desc: "Refuel an aircraft for the first time",                  unlocked: false, badge: "⛽", rewardDesc: "+5 AeroTokens", rarity: "Common" },
             "first_repair":     { title: "Repairs",             desc: "Repair an aircraft for the first time",                  unlocked: false, badge: "🔧", rewardDesc: "+5 AeroTokens", rarity: "Common" },
             "bad_financial_decision": { title: "Bad Financial Decision", desc: "Open a route to the airport with the lowest global demand", unlocked: false, badge: "📉", rewardDesc: "+10 AeroTokens", rarity: "Uncommon" },
-            "purchasable_collector": { title: "Standard Fleet Operator", desc: "Own at least one of every purchasable passenger, cargo, and legacy aircraft", unlocked: false, badge: "🛫", rewardDesc: "$1,000,000 and +250 AeroTokens", rarity: "Epic" },
+            "purchasable_collector": { title: "Standard Fleet Operator", desc: "Own at least one of every purchasable passenger, cargo, and legacy aircraft", unlocked: false, badge: "🛫", rewardDesc: "$2,000,000 and +400 AeroTokens", rarity: "Legendary" },
             "mythic_collector": { title: "Mythic Aviator",           desc: "Own at least one of every mythical secret aircraft", unlocked: false, badge: "🔥", rewardDesc: "$5,000,000 and +500 AeroTokens", rarity: "Mythic" },
             "wright_flyer_collector": { title: "Wright Brothers",    desc: "Collect the legendary Wright Flyer from a crate",        unlocked: false, badge: "📜", rewardDesc: "$50,000 and +100 AeroTokens", rarity: "Legendary" },
             "route_ca_ns":      { title: "North to South - CA",      desc: "Have a route from the northernmost Canadian airport to the southernmost",   unlocked: false, badge: "🇨🇦", rewardDesc: "$50,000 and +20 AeroTokens", rarity: "Rare" },
@@ -4284,7 +4328,7 @@ z-index:99999;
             "streak_30":        { title: "Creature of Habit",        desc: "Reach a 30 day login streak",                    unlocked: false, badge: "🗓️", rewardDesc: "$250,000 and +100 AeroTokens", rarity: "Epic" },
             "five_star_airline": { title: "Five Star Airline",       desc: "Achieve a 5 star overall reputation rating",     unlocked: false, badge: "⭐", rewardDesc: "$300,000 and +75 AeroTokens", rarity: "Epic" },
             "quests_perfect_day": { title: "Quest Sweep",            desc: "Complete all 5 daily quests for the first time", unlocked: false, badge: "🎯", rewardDesc: "$30,000 and +20 AeroTokens", rarity: "Uncommon" },
-            "manufacturer_collector": { title: "Brand Loyalist",     desc: "Own at least one aircraft from every manufacturer", unlocked: false, badge: "🏭", rewardDesc: "$2,000,000 and +400 AeroTokens", rarity: "Legendary" },
+            "manufacturer_collector": { title: "Brand Loyalist",     desc: "Own at least one aircraft from every manufacturer", unlocked: false, badge: "🏭", rewardDesc: "$1,000,000 and +250 AeroTokens", rarity: "Epic" },
         };
         const DEFAULT_STATE = {
             cash: 0, tokens: 0, rank: 1, xp: 0, airlineName: "", primaryHub: "",
@@ -4519,6 +4563,7 @@ document.addEventListener('visibilitychange', () => {
             // ── UNCOMMON ────────────────────────────────────────────────────
             { id:"cash_5k",        label:"$5,000",                         icon:"💴", rarity:"uncommon",  rarityLabel:"UNCOMMON",  weight:40,   apply:(gs)=>{gs.cash+=5000;} },
             { id:"cash_10k",       label:"$10,000",                        icon:"💴", rarity:"uncommon",  rarityLabel:"UNCOMMON",  weight:35,   apply:(gs)=>{gs.cash+=10000;} },
+            { id:"cash_15k",       label:"$15,000",                        icon:"💵", rarity:"uncommon",  rarityLabel:"UNCOMMON",  weight:30,   apply:(gs)=>{gs.cash+=15000;} },
             { id:"xp_2k",          label:"2,000 XP",                       icon:"⭐", rarity:"uncommon",  rarityLabel:"UNCOMMON",  weight:38,   apply:(gs)=>{gs.xp+=2000;} },
             { id:"tokens_5",       label:"5 Tokens",                       icon:"✈", rarity:"uncommon",  rarityLabel:"UNCOMMON",  weight:36,   apply:(gs)=>{gs.tokens+=5;} },
             { id:"cessna_drop",    label:"Cessna 208 Caravan",             icon:"🛩️", rarity:"uncommon",  rarityLabel:"UNCOMMON",  weight:0.5,   apply:(gs)=>{gs.hangar["Cessna 208 Caravan"]=(gs.hangar["Cessna 208 Caravan"]||0)+1;} },
@@ -4527,8 +4572,10 @@ document.addEventListener('visibilitychange', () => {
             // ── RARE ────────────────────────────────────────────────────────
             { id:"cash_25k",       label:"$25,000",                        icon:"💰", rarity:"rare",      rarityLabel:"RARE",      weight:18,   apply:(gs)=>{gs.cash+=25000;} },
             { id:"cash_50k",       label:"$50,000",                        icon:"💰", rarity:"rare",      rarityLabel:"RARE",      weight:12,   apply:(gs)=>{gs.cash+=50000;} },
+            { id:"cash_75k",       label:"$75,000",                        icon:"💰", rarity:"rare",      rarityLabel:"RARE",      weight:8,    apply:(gs)=>{gs.cash+=75000;} },
             { id:"xp_10k",         label:"10,000 XP",                      icon:"⭐", rarity:"rare",      rarityLabel:"RARE",      weight:15,   apply:(gs)=>{gs.xp+=10000;} },
             { id:"tokens_15",      label:"15 Tokens",                      icon:"✈", rarity:"rare",      rarityLabel:"RARE",      weight:14,   apply:(gs)=>{gs.tokens+=15;} },
+            { id:"tokens_25",      label:"25 Tokens",                      icon:"🪙", rarity:"rare",      rarityLabel:"RARE",      weight:9,    apply:(gs)=>{gs.tokens+=25;} },
             { id:"boost_30",       label:"2x Speed 30min",                 icon:"⚡", rarity:"rare",      rarityLabel:"RARE",      weight:10,   apply:(gs)=>{gs.speedBoostMultiplier=mergeMultiplier(gs.speedBoostMultiplier,2);gs.speedBoostEndTime=extendBoostDuration(gs.speedBoostEndTime,30*60*1000);} },
             { id:"crate_luck_2x",  label:"2x Crate Luck 30min",            icon:"🍀", rarity:"rare",      rarityLabel:"RARE",      weight:8,    apply:(gs)=>{gs.crateLuckMultiplier=mergeMultiplier(gs.crateLuckMultiplier,2);gs.crateLuckEndTime=extendBoostDuration(gs.crateLuckEndTime,30*60*1000);} },
             { id:"crate_spawn_2x", label:"2x Crate Spawn 30min",           icon:"📦", rarity:"rare",      rarityLabel:"RARE",      weight:6,    apply:(gs)=>{ if(typeof spawnCrate==='function')spawnCrate(); const oldMult=(typeof getEffectiveCrateSpawnMultiplier==='function')?getEffectiveCrateSpawnMultiplier():1; gs.crateSpawnBoostMultiplier=mergeMultiplier(gs.crateSpawnBoostMultiplier,2); gs.crateSpawnBoostEndTime=extendBoostDuration(gs.crateSpawnBoostEndTime,30*60*1000); const newMult=(typeof getEffectiveCrateSpawnMultiplier==='function')?getEffectiveCrateSpawnMultiplier():1; if(typeof recalcNextCrateSpawn==='function') recalcNextCrateSpawn(oldMult,newMult); } },
@@ -4540,6 +4587,8 @@ document.addEventListener('visibilitychange', () => {
             // ── EPIC ────────────────────────────────────────────────────────
             { id:"cash_100k",      label:"$100,000",                       icon:"💎", rarity:"epic",      rarityLabel:"EPIC",      weight:5,    apply:(gs)=>{gs.cash+=100000;} },
             { id:"cash_200k",      label:"$200,000",                       icon:"💎", rarity:"epic",      rarityLabel:"EPIC",      weight:3,    apply:(gs)=>{gs.cash+=200000;} },
+            { id:"cash_300k",      label:"$300,000",                       icon:"💰", rarity:"epic",      rarityLabel:"EPIC",      weight:2,    apply:(gs)=>{gs.cash+=300000;} },
+            { id:"tokens_75",      label:"75 Tokens",                      icon:"🪙", rarity:"epic",      rarityLabel:"EPIC",      weight:2.5,  apply:(gs)=>{gs.tokens+=75;} },
             { id:"tokens_50",      label:"50 Tokens",                      icon:"✈", rarity:"epic",      rarityLabel:"EPIC",      weight:4,    apply:(gs)=>{gs.tokens+=50;} },
             { id:"boost_60",       label:"2x Speed 1hr",                   icon:"⚡", rarity:"epic",      rarityLabel:"EPIC",      weight:3,    apply:(gs)=>{gs.speedBoostMultiplier=mergeMultiplier(gs.speedBoostMultiplier,2);gs.speedBoostEndTime=extendBoostDuration(gs.speedBoostEndTime,60*60*1000);} },
             { id:"region_drop",    label:"Random Region!",                 icon:"🗺️", rarity:"epic",      rarityLabel:"EPIC",      weight:4,    apply:(gs)=>{unlockRandomRegion();} },
@@ -4553,6 +4602,8 @@ document.addEventListener('visibilitychange', () => {
             // ── LEGENDARY ───────────────────────────────────────────────────
             { id:"cash_500k",      label:"$500,000",                       icon:"🏆", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:1.5,  apply:(gs)=>{gs.cash+=500000;} },
             { id:"tokens_150",     label:"150 Tokens",                     icon:"✈", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:1.2,  apply:(gs)=>{gs.tokens+=150;} },
+            { id:"cash_1m",         label:"$1,000,000",                     icon:"💰", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.6,  apply:(gs)=>{gs.cash+=1000000;} },
+            { id:"tokens_250",     label:"250 Tokens",                     icon:"🪙", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.5,  apply:(gs)=>{gs.tokens+=250;} },
             { id:"a380_drop",      label:"Airbus A380",                    icon:"🛫", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.25,    apply:(gs)=>{gs.hangar["Airbus A380"]=(gs.hangar["Airbus A380"]||0)+1;} },
             { id:"wright_drop",    label:"Wright Flyer",                   icon:"🛸", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.2,  apply:(gs)=>{gs.hangar["Wright Flyer"]=(gs.hangar["Wright Flyer"]||0)+1;} },
             { id:"voyager_drop",   label:"Rutan Voyager",                  icon:"🌍", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.2,  apply:(gs)=>{gs.hangar["Rutan Voyager"]=(gs.hangar["Rutan Voyager"]||0)+1;} },
@@ -4564,6 +4615,7 @@ document.addEventListener('visibilitychange', () => {
             { id:"ant20_drop",     label:"Tupolev ANT-20",                 icon:"✈", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.15,  apply:(gs)=>{gs.hangar["Tupolev ANT-20"]=(gs.hangar["Tupolev ANT-20"]||0)+1;} },
             { id:"me323_drop",     label:"Messerschmitt Me 323 Gigant",    icon:"🛩️", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.15,  apply:(gs)=>{gs.hangar["Messerschmitt Me 323 Gigant"]=(gs.hangar["Messerschmitt Me 323 Gigant"]||0)+1;} },
             { id:"shinmeiwa_drop", label:"Shin Meiwa GS",                icon:"✈️", rarity:"exotic",    rarityLabel:"EXOTIC",     weight:0.04, apply:(gs)=>{gs.hangar["Shin Meiwa GS"]=(gs.hangar["Shin Meiwa GS"]||0)+1;} },
+            { id:"tu144_drop",     label:"Tupolev Tu-144",                 icon:"✈️", rarity:"legendary", rarityLabel:"LEGENDARY",  weight:0.2,  apply:(gs)=>{gs.hangar["Tupolev Tu-144"]=(gs.hangar["Tupolev Tu-144"]||0)+1;} },
             // ── MYTHIC ──────────────────────────────────────────────────────
             { id:"sr71_drop",      label:"Lockheed SR-71 Blackbird",       icon:"🔥", rarity:"mythic",    rarityLabel:"MYTHIC",     weight:0.1,  apply:(gs)=>{gs.hangar["Lockheed SR-71 Blackbird"]=(gs.hangar["Lockheed SR-71 Blackbird"]||0)+1;} },
             { id:"xb70_drop",      label:"North American XB-70 Valkyrie",  icon:"🌈", rarity:"exotic",    rarityLabel:"EXOTIC",     weight:0.04, apply:(gs)=>{gs.hangar["North American XB-70 Valkyrie"]=(gs.hangar["North American XB-70 Valkyrie"]||0)+1;} },
@@ -4615,6 +4667,23 @@ document.addEventListener('visibilitychange', () => {
             pendingHubPurchase = null;
         }
  
+        function removeHubAirport(airportName) {
+            const ap = findAirportData(airportName);
+            if (!ap || !ap.isHub) return;
+            const shortName = airportName.split(' (')[0];
+            if (airportName === gameState.primaryHub) { alert('This is your main hub and cannot be removed.'); return; }
+            const hubCount = Object.values(regions).reduce((n, r) => n + r.airports.filter(a => a.isHub).length, 0);
+            if (hubCount <= 1) { alert('You need at least one hub.'); return; }
+            const startingHere = (gameState.routes || []).filter(r => r.origin === airportName).length;
+            if (startingHere > 0) { alert(`${startingHere} route${startingHere !== 1 ? 's start' : ' starts'} at ${shortName}. Scrap or move ${startingHere !== 1 ? 'them' : 'it'} first, then you can remove this hub.`); return; }
+            if (!confirm(`Remove ${shortName} as a hub?\n\nThere is no refund, and you would have to pay again to re-establish it. Achievements you already earned are kept.`)) return;
+            ap.isHub = false;
+            renderMapGraphics();
+            saveProgress(); updateUI();
+            const selectedAirport = findAirportData(airportName);
+            if (selectedAirport) showAirportSidebar(selectedAirport, window._selectedAirportDetailsRegion || "");
+            triggerMilestonePopupNotification('Hub Removed', `${shortName} is no longer a hub.`);
+        }
         function confirmBuyHub() {
             if (!pendingHubPurchase) return;
             const { airportName, cashCost, tokenCost } = pendingHubPurchase;
@@ -4899,7 +4968,7 @@ function repairAllGrounded() {
             document.getElementById('crash-modal').style.display = 'none';
         }
  
-        function refuelAircraft(routeId, fleetId) {
+        function refuelAircraft(routeId, fleetId, silent) {
             const route = gameState.routes.find(r => String(r.id) === String(routeId));
             if (!route) return;
             const f = route.fleet.find(fl => String(fl.id) === String(fleetId));
@@ -4908,10 +4977,10 @@ function repairAllGrounded() {
             const voluntGrnd = isVoluntarilyGrounded(fleetId);
             const fleetEntry = route.fleet.find(fl => fl.id === fleetId);
 const isLanded = inCooldown || voluntGrnd || gameState.voluntarilyGrounded[fleetId] === "maintenance" || (fleetEntry && fleetEntry.progress < 2);
-if (!isLanded) { alert("Aircraft must be on the ground to refuel!"); return; }
+if (!isLanded) { if (!silent) alert("Aircraft must be on the ground to refuel!"); return 0; }
             const fuel = getAircraftStat(fleetId, 'fuel');
             const needed = 100 - fuel;
-            if (needed <= 0) { alert("Already full!"); return; }
+            if (needed <= 0) { if (!silent) alert("Already full!"); return 0; }
             // Grab the aircraft data to find its base price
 const allCrafts = { ...aircraftCatalog, ...cargoCatalog, ...legacyAircraftCatalog, ...secretCatalog, ...helicopterCatalog, ...airshipCatalog, ...militaryCatalog };
 const basePrice = allCrafts[f.type].price;
@@ -4920,7 +4989,7 @@ const basePrice = allCrafts[f.type].price;
 const dynamicRefuelCost = Math.max(1, basePrice * 0.00025);
 const fuelEvMod = (typeof getGlobalFuelMod === 'function') ? getGlobalFuelMod() : 1;
 const cost = Math.ceil(needed * dynamicRefuelCost * fuelEvMod);
-            if (gameState.cash < cost) { alert(`Insufficient funds. Need ${curMoney(cost)} to refuel.`); return; }
+            if (gameState.cash < cost) { if (!silent) alert(`Insufficient funds. Need ${curMoney(cost)} to refuel.`); return 0; }
             gameState.cash -= cost;
             recordRouteCost(route, 'fuel', cost);
             setAircraftStat(fleetId, 'fuel', 100);
@@ -4941,11 +5010,13 @@ const cost = Math.ceil(needed * dynamicRefuelCost * fuelEvMod);
                     setAircraftStat(fleetId, 'cooldownTicks', COOLDOWN_TICKS);
                 }
             }
+            if (silent) return cost;
             saveProgress(); updateUI();
             triggerMilestonePopupNotification("Refuelled!", `Refuelled to 100% for ${curMoney(cost)}`);
+            return cost;
         }
  
-        function repairAircraft(routeId, fleetId) {
+        function repairAircraft(routeId, fleetId, silent) {
             const route = gameState.routes.find(r => r.id == routeId);
             if (!route) return;
             const f = route.fleet.find(fl => String(fl.id) === String(fleetId));
@@ -4954,10 +5025,10 @@ const cost = Math.ceil(needed * dynamicRefuelCost * fuelEvMod);
             const voluntGrnd = isVoluntarilyGrounded(fleetId);
             const fleetEntry = route.fleet.find(fl => fl.id === fleetId);
 const isLanded = inCooldown || voluntGrnd || gameState.voluntarilyGrounded[fleetId] === "maintenance" || (fleetEntry && fleetEntry.progress < 2);
-if (!isLanded) { alert("Aircraft must be on the ground to repair!"); return; }
+if (!isLanded) { if (!silent) alert("Aircraft must be on the ground to repair!"); return 0; }
             const cond = getAircraftStat(fleetId, 'condition');
             const needed = 100 - cond;
-            if (needed <= 0) { alert("Already in perfect condition!"); return; }
+            if (needed <= 0) { if (!silent) alert("Already in perfect condition!"); return 0; }
             // Grab the aircraft data to find its base price
 const allCrafts = { ...aircraftCatalog, ...cargoCatalog, ...legacyAircraftCatalog, ...secretCatalog, ...helicopterCatalog, ...airshipCatalog, ...militaryCatalog };
 const basePrice = allCrafts[f.type].price;
@@ -4966,7 +5037,7 @@ const basePrice = allCrafts[f.type].price;
 const dynamicRepairCost = Math.max(1, basePrice * 0.00075);
 const repairEvMod = (typeof getGlobalRepairMod === 'function') ? getGlobalRepairMod() : 1;
 const cost = Math.ceil(needed * dynamicRepairCost * repairEvMod);
-            if (gameState.cash < cost) { alert(`Insufficient funds. Need ${curMoney(cost)} to repair.`); return; }
+            if (gameState.cash < cost) { if (!silent) alert(`Insufficient funds. Need ${curMoney(cost)} to repair.`); return 0; }
             gameState.cash -= cost;
             recordRouteCost(route, 'repairs', cost);
             gameState.totalRepairs = (gameState.totalRepairs || 0) + 1;
@@ -4987,8 +5058,10 @@ const cost = Math.ceil(needed * dynamicRepairCost * repairEvMod);
                     setAircraftStat(fleetId, 'cooldownTicks', COOLDOWN_TICKS);
                 }
             }
+            if (silent) return cost;
             saveProgress(); updateUI();
             triggerMilestonePopupNotification("Repaired!", `Restored to 100% condition for ${curMoney(cost)}`);
+            return cost;
         }
  
         function getEffectiveCrateLuckMultiplier() {
@@ -6787,7 +6860,7 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
             setInterval(gameSimulationTick, 100);
             setInterval(refreshAirportDemandCycle, 5000);
             setInterval(rollContractChance, 120000);
-            setInterval(autoMaintenanceScan, 5000);
+            setInterval(autoMaintenanceScan, 300); // must be well under the ~2s ground cooldown or landings get missed
             setInterval(refreshDailyQuestsIfNeeded, 30000); // catches the midnight rollover (normal + hard quests together) during long sessions
  
              // Crate spawning — timestamp-based, checked every second
@@ -7157,7 +7230,12 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
                     const fuelEvMod = (typeof getGlobalFuelMod === 'function') ? getGlobalFuelMod() : 1;
                     const repairEvMod = (typeof getGlobalRepairMod === 'function') ? getGlobalRepairMod() : 1;
                     const fuel = getAircraftStat(f.id, 'fuel');
-                    if (fuel < AUTO_MAINTENANCE_THRESHOLD) {
+                    // Fuel a single leg burns = 50% x (route distance / aircraft range) x wear. A flat 40% trigger
+                    // isn't enough on long routes, so refuel whenever the tank can't safely cover the next leg.
+                    const _wearMult = (typeof getReputationWearMultiplier === 'function') ? getReputationWearMultiplier() : 1;
+                    const _legFuel = 50 * (route.distanceNM / craftSpec.rangeNM) * _wearMult;
+                    const _fuelFloor = Math.max(AUTO_MAINTENANCE_THRESHOLD, Math.min(100, _legFuel * 1.3 + 8));
+                    if (fuel < _fuelFloor) {
                         const needed = 100 - fuel;
                         const cost = Math.ceil(needed * Math.max(1, craftSpec.price * 0.00025) * fuelEvMod);
                         if (gameState.cash >= cost) {
@@ -7203,19 +7281,36 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
                 const btn = document.getElementById('layout-' + m + '-btn');
                 if (btn) btn.classList.toggle('active', m === mode);
             });
+            applyGuiPosition();
             saveProgress();
             if (window.map) map.invalidateSize();
         }
-        function setGuiPosition(position) {
-            const valid=['right','left','top','bottom'];
-            if(!valid.includes(position)) position='right';
-            gameState.guiPosition=position;
-            document.body.classList.remove(...valid.map(value=>'gui-position-'+value));
-            document.body.classList.add('gui-position-'+position);
-            valid.forEach(value=>{const button=document.getElementById('gui-position-'+value);if(button)button.classList.toggle('active',value===position);});
-            saveProgress();
-            if(typeof map !== 'undefined' && map) setTimeout(()=>map.invalidateSize(),80);
+        // True when the game is showing its mobile layout (forced Mobile mode, or Auto on a narrow screen)
+        function isMobileLayoutActive() {
+            const mode = gameState.layoutMode || 'auto';
+            if (mode === 'mobile') return true;
+            if (mode === 'pc') return false;
+            return !!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
         }
+        // Mobile layout forces the panel to the bottom unless the player picked a position themselves in settings
+        function applyGuiPosition() {
+            const valid = ['right', 'left', 'top', 'bottom'];
+            let position = valid.includes(gameState.guiPosition) ? gameState.guiPosition : 'right';
+            if (!gameState.guiPositionManual && isMobileLayoutActive()) position = 'bottom';
+            document.body.classList.remove(...valid.map(value => 'gui-position-' + value));
+            document.body.classList.add('gui-position-' + position);
+            valid.forEach(value => { const button = document.getElementById('gui-position-' + value); if (button) button.classList.toggle('active', value === position); });
+            if (typeof map !== 'undefined' && map) setTimeout(() => map.invalidateSize(), 80);
+        }
+        function setGuiPosition(position, manual) {
+            const valid = ['right', 'left', 'top', 'bottom'];
+            if (!valid.includes(position)) position = 'right';
+            if (manual) { gameState.guiPosition = position; gameState.guiPositionManual = true; }
+            else if (!valid.includes(gameState.guiPosition)) gameState.guiPosition = position;
+            applyGuiPosition();
+            saveProgress();
+        }
+        window.addEventListener('resize', () => { if (typeof gameState !== 'undefined' && gameState && !gameState.guiPositionManual) applyGuiPosition(); });
         function setRunwayUnit(unit) {
             gameState.runwayUnit = unit;
             const rft = document.getElementById('runway-ft-btn'); if (rft) rft.classList.toggle('active', unit === 'ft');
@@ -7403,7 +7498,7 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
                     <div class="airport-sidebar-stat"><span>Hub status</span><strong>${ap.isHub ? 'Your hub ⭐' : 'Not a hub'}</strong></div>
                     <div class="airport-sidebar-stat"><span>Facility type</span><strong>${isHospital ? 'Medical' : isHeliport ? 'Heliport' : 'Airport'}</strong></div>
                 </div><div class="airport-sidebar-location">📍 ${coords}</div>
-                <div class="airport-hub-action">${ap.isHub ? '<button type="button" disabled>⭐ Already your hub</button>' : '<button type="button" onclick="openSelectedAirportHubPurchase()">🏢 Establish as Hub</button>'}</div>`;
+                <div class="airport-hub-action">${ap.isHub ? (ap.name === gameState.primaryHub ? '<button type="button" disabled>\u2B50 Main hub (cannot be removed)</button>' : '<button type="button" style="background:#7f1d1d;border-color:#ef4444;color:#fecaca;" onclick="removeHubAirport(window._selectedAirportDetailsName)">Remove this hub</button>') : '<button type="button" onclick="openSelectedAirportHubPurchase()">🏢 Establish as Hub</button>'}</div>`;
             const airportPhoto=document.getElementById('airport-sidebar-photo');
             const airportPhotoNote=document.querySelector('.airport-sidebar-photo-note');
             airportPhoto.alt=`Photo of ${ap.name}`;
@@ -8060,6 +8155,27 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
                 }
             }
 
+            // ===== ADDED SPECIALTY CONTRACTS =====
+            {
+                const _addSpec = (type, title, desc, reward, minDist) => {
+                    if ((gameState.hangar[type] || 0) <= 0 || !allCrafts[type]) return;
+                    const d = findValidContractDestination(hub, allCrafts[type].rangeNM, hub.name);
+                    if (!d) return;
+                    const dNM = Math.max(minDist || 50, Math.round(L.latLng(hub.lat, hub.lng).distanceTo(L.latLng(d.lat, d.lng)) / 1852));
+                    possibleContracts.push({ type, title, desc: desc.replace('{dest}', d.name.split(' (')[0]), reward, dist: dNM, destAp: d });
+                };
+                _addSpec("Tupolev Tu-144", "🚀 Supersonic Charter", "A delegation wants to reach {dest} at twice the speed of sound.", 1200000, 300);
+                _addSpec("Piasecki PA-97 Helistat", "🚁 Heavy Lift Mission", "Lift an oversized load that no runway aircraft can carry to {dest}.", 250000, 20);
+                _addSpec("Aero Spacelines Super Guppy", "🛰️ Oversized Fuselage Section", "Deliver an aircraft fuselage section to the assembly line at {dest}.", 160000, 100);
+                _addSpec("Short Belfast", "🏗️ Outsize Freight", "A bulky industrial payload needs a freight hold that big, bound for {dest}.", 170000, 100);
+                _addSpec("Ilyushin Il-62", "❄️ Long-Range Delegation Flight", "A government delegation needs a reliable long-haul jet to {dest}.", 90000, 200);
+                _addSpec("Aviation Traders ATL-98 Carvair", "🚗 Car Ferry Service", "Ferry a collector's cars and their owners to {dest}.", 70000, 50);
+                _addSpec("Basler BT-67", "🧊 Polar Supply Flight", "Resupply a remote research station near {dest}.", 60000, 50);
+                _addSpec("Boeing 747SP", "🌏 Record-Setting Flight", "Fly a publicity long-haul to {dest} to set a new distance mark.", 520000, 500);
+                ["Antonov An-124 Ruslan", "Antonov An-22", "Lockheed C-5 Galaxy", "Boeing C-17 Globemaster III"].forEach(t =>
+                    _addSpec(t, "🛡️ Outsize Strategic Airlift", "Heavy machinery must be airlifted to {dest} - only a strategic airlifter will do.", 400000, 200));
+            }
+
             console.log("Before filter:", possibleContracts.length);
             console.log(possibleContracts);
 
@@ -8080,6 +8196,7 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
             }
 
             currentActiveContract = possibleContracts[Math.floor(Math.random() * possibleContracts.length)];
+            currentActiveContract.originName = hub.name; // the hub this offer was range-checked from
             playContractSound();
 
             // Populating game's precise UI elements from your HTML layout
@@ -8107,7 +8224,10 @@ Object.values(regions).forEach(region => {
     });
 });
 
+// Use the same hub the contract was generated from (falls back to the main hub, then any owned hub)
 const hub =
+    (currentActiveContract.originName && findAirportData(currentActiveContract.originName)) ||
+    findAirportData(gameState.primaryHub) ||
     ownedHubs[Math.floor(Math.random() * ownedHubs.length)];
             if (!isContractInRange(currentActiveContract, hub, allCrafts)) {
                 alert("Contract unavailable: this aircraft cannot safely fly the required distance.");
@@ -8258,6 +8378,8 @@ const hub =
                                 continue;
                             }
 
+                            // Time spent flying a legacy aircraft (100ms ticks) - used by Old Faithful
+                            if (legacyAircraftCatalog[f.type]) gameState.legacyAirTicks = (gameState.legacyAirTicks || 0) + deltaTicks;
                             // Only drain fuel/condition during live real-time play (tab focused, not catch-up)
                             if (isLiveTick) {
                                 const fuelBefore = getAircraftStat(f.id, 'fuel');
@@ -8828,7 +8950,7 @@ const hub =
                             htmlContent = `<img src="${VOYAGER_ICON}" style="${imgStyle}">`;
                         } else if (f.type === "Fairey Rotodyne") {
                             htmlContent = `<img src="${ROTODYNE_ICON}" style="${imgStyle}">`;
-                        } else if (["Boeing 777-9","Antonov An-148","Basler BT-67","Antonov An-8","Aviation Traders ATL-98 Carvair","Piasecki PA-97 Helistat","Shin Meiwa GS"].includes(f.type) && AIRCRAFT_ICON_LOOKUP[f.type]) {
+                        } else if (["Boeing 777-9","Antonov An-148","Basler BT-67","Antonov An-8","Aviation Traders ATL-98 Carvair","Piasecki PA-97 Helistat","Shin Meiwa GS","Boeing 747SP","Tupolev Tu-144","Aero Spacelines Super Guppy","Boeing 777-300","Boeing 787-8 Dreamliner","Boeing 787-10 Dreamliner","Boeing 757-300","Boeing 777-8","Boeing 737 MAX 7","Airbus A330-900neo","Airbus A330-800","Airbus A321XLR","Airbus A350-900ULR","Airbus A350-1000ULR","Embraer E195-E2","Sukhoi Superjet 100","Short Belfast","Ilyushin Il-62"].includes(f.type) && AIRCRAFT_ICON_LOOKUP[f.type]) {
                             htmlContent = `<img src="${AIRCRAFT_ICON_LOOKUP[f.type]}" style="${imgStyle} object-fit:contain;">`;
                         } else if (isAirship) {
                             htmlContent = `<img src="${BLIMP_ICON_B64}" style="${imgStyle}">`;
@@ -9261,6 +9383,23 @@ triggerMilestonePopupNotification(`🛫 Route Opened`, `${getRouteAirportDisplay
     "Hughes H-4 Hercules":                      0,      // Flying boat - uses water, no runway
     "Piasecki PA-97 Helistat":                  0,      // Helicopter-airship hybrid - VTOL, no runway
     "Shin Meiwa GS":                          0,      // Giant concept flying boat - uses water
+    "Boeing 787-8 Dreamliner":           9000,
+    "Boeing 787-10 Dreamliner":          9900,
+    "Boeing 757-300":                    9200,
+    "Boeing 747SP":                      9500,
+    "Airbus A330-900neo":                9800,
+    "Embraer E195-E2":                   5700,
+    "Sukhoi Superjet 100":               6000,
+    "Aero Spacelines Super Guppy":       7000,
+    "Short Belfast":                     4200,
+    "Ilyushin Il-62":                    8500,
+    "Tupolev Tu-144":                    10000,  // Supersonic airliner, long takeoff roll
+    "Airbus A350-900ULR":                9500,
+    "Airbus A350-1000ULR":               9800,
+    "Airbus A330-800":                   9700,
+    "Airbus A321XLR":                    7500,
+    "Boeing 777-8":                      10200,
+    "Boeing 737 MAX 7":                  6000,
     "Messerschmitt Me 323 Gigant":              2800,   // WWII glider/transport, unpaved capable
     "North American XB-70 Valkyrie":            10000,  // Six-engine Mach 3 bomber, long heavy takeoff run
     "Wright Flyer":                             200,    // First flight was only ~120ft!
@@ -9569,6 +9708,137 @@ if (allCraftsForCheck[type] && allCraftsForCheck[type].waterOnly) {
         }
 
 
+        // ===== Route-level quick actions =====
+        function _routeAircraftOnGround(f) {
+            return isInCooldown(f.id) || gameState.voluntarilyGrounded[f.id] === true || gameState.voluntarilyGrounded[f.id] === 'maintenance';
+        }
+        function serviceRouteAll(routeId, kind) {
+            const route = gameState.routes.find(r => String(r.id) === String(routeId));
+            if (!route || !route.fleet) return;
+            const stat = kind === 'fuel' ? 'fuel' : 'condition';
+            const eligible = route.fleet.filter(f => _routeAircraftOnGround(f) && Math.floor(getAircraftStat(f.id, stat)) < 100);
+            if (eligible.length === 0) { alert(kind === 'fuel' ? 'No aircraft on this route need fuel right now (they must be on the ground).' : 'No aircraft on this route need repairs right now (they must be on the ground).'); return; }
+            let total = 0, done = 0;
+            eligible.forEach(f => {
+                const cost = (kind === 'fuel' ? refuelAircraft : repairAircraft)(routeId, f.id, true);
+                if (cost > 0) { total += cost; done++; }
+            });
+            saveProgress(); updateUI();
+            const label = kind === 'fuel' ? 'Refuelled' : 'Repaired';
+            if (done === 0) alert(`Insufficient funds to ${kind === 'fuel' ? 'refuel' : 'repair'} these aircraft.`);
+            else triggerMilestonePopupNotification(`${label} ${done} aircraft`, `${curMoney(total)} spent` + (done < eligible.length ? ` - ran out of cash for ${eligible.length - done} more` : ''));
+        }
+        function groundRouteAll(routeId) {
+            const route = gameState.routes.find(r => String(r.id) === String(routeId));
+            if (!route || !route.fleet) return;
+            if (!gameState.voluntarilyGrounded) gameState.voluntarilyGrounded = {};
+            if (!gameState.pendingGround) gameState.pendingGround = {};
+            const isHeld = f => gameState.voluntarilyGrounded[f.id] === true || gameState.voluntarilyGrounded[f.id] === 'maintenance' || gameState.pendingGround[f.id] === true;
+            const anyActive = route.fleet.some(f => !isHeld(f));
+            route.fleet.filter(f => anyActive ? !isHeld(f) : isHeld(f)).forEach(f => toggleVoluntaryGround(routeId, f.id));
+        }
+        function removeAllAircraftFromRoute(routeId) {
+            const route = gameState.routes.find(r => String(r.id) === String(routeId));
+            if (!route || !route.fleet || route.fleet.length === 0) return;
+            if (!confirm(`Take all ${route.fleet.length} aircraft off this route and return them to your hangar?\n\nThe route itself stays, it just won't have any aircraft until you add some.`)) return;
+            route.fleet.slice().forEach(f => removeAircraftFromRoute(routeId, f.id));
+        }
+
+        // ===== "Add aircraft" picker: searchable, sortable, stays open so you can add several =====
+        let _rapState = { routeId: null, sort: 'capacity', q: '' };
+        function _rapBlockReason(type, spec, route) {
+            const origAp = findAirportData(route.origin), destAp = findAirportData(route.destination);
+            const need = runwayRequirements[type];
+            if (need && ((origAp.runwayLength || 0) < need || (destAp.runwayLength || 0) < need)) return 'Needs a longer runway';
+            if (spec.waterOnly && (!origAp.isCoastal || !destAp.isCoastal)) return 'Coastal airports only';
+            if ((isHeliportType(origAp) || isHeliportType(destAp)) && spec.type !== 'helicopter' && spec.type !== 'airship') return 'Heliport: helicopters and airships only';
+            return '';
+        }
+        function openRouteAircraftPicker(routeId) {
+            const route = gameState.routes.find(r => String(r.id) === String(routeId));
+            if (!route) return;
+            _rapState = { routeId, sort: _rapState.sort || 'capacity', q: '' };
+            closeRouteAircraftPicker();
+            const overlay = document.createElement('div');
+            overlay.id = 'route-ac-picker';
+            overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.72);z-index:20000;display:flex;align-items:center;justify-content:center;padding:10px;';
+            overlay.onclick = (e) => { if (e.target === overlay) closeRouteAircraftPicker(); };
+            overlay.innerHTML = `<div style="background:#111c33;border:2px solid var(--accent-color);border-radius:16px;padding:14px;width:100%;max-width:520px;max-height:90vh;display:flex;flex-direction:column;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
+                    <div style="min-width:0;"><div style="font-weight:900;font-size:14px;">Add aircraft</div>
+                    <div style="font-size:11px;color:#94a3b8;">${getRouteAirportDisplayName(route.origin)} \u2192 ${getRouteAirportDisplayName(route.destination)} \u00B7 ${convertDistance(route.distanceNM)}</div></div>
+                    <button onclick="closeRouteAircraftPicker()" style="background:var(--accent-color);color:#001018;border:none;border-radius:8px;padding:6px 14px;font-weight:bold;cursor:pointer;">Done</button>
+                </div>
+                <div style="display:flex;gap:6px;margin-bottom:8px;">
+                    <input id="rap-search" type="text" placeholder="Search your hangar..." oninput="_rapState.q = this.value.toLowerCase(); renderRouteAircraftPicker()" style="flex:1;min-width:0;background:var(--input-bg);color:var(--text-color);border:1px solid var(--input-border);padding:7px 9px;border-radius:8px;font-size:12px;">
+                    <select id="rap-sort" onchange="_rapState.sort = this.value; renderRouteAircraftPicker()" style="background:var(--input-bg);color:var(--text-color);border:1px solid var(--input-border);padding:7px;border-radius:8px;font-size:12px;">
+                        <option value="capacity">Most capacity</option>
+                        <option value="range">Longest range</option>
+                        <option value="speed">Fastest</option>
+                        <option value="price">Most valuable</option>
+                        <option value="name">A\u2013Z</option>
+                    </select>
+                </div>
+                <div id="rap-list" style="overflow-y:auto;flex:1;"></div>
+            </div>`;
+            document.body.appendChild(overlay);
+            document.getElementById('rap-sort').value = _rapState.sort;
+            renderRouteAircraftPicker();
+        }
+        function closeRouteAircraftPicker() { const el = document.getElementById('route-ac-picker'); if (el) el.remove(); }
+        function renderRouteAircraftPicker() {
+            const listEl = document.getElementById('rap-list');
+            if (!listEl) return;
+            const route = gameState.routes.find(r => String(r.id) === String(_rapState.routeId));
+            if (!route) { closeRouteAircraftPicker(); return; }
+            const all = { ...aircraftCatalog, ...cargoCatalog, ...legacyAircraftCatalog, ...secretCatalog, ...helicopterCatalog, ...airshipCatalog, ...militaryCatalog };
+            let items = [];
+            for (const [type, count] of Object.entries(gameState.hangar)) {
+                const spec = all[type];
+                if (!spec || count <= 0 || spec.rangeNM < route.distanceNM) continue;
+                if (_rapState.q && !type.toLowerCase().includes(_rapState.q)) continue;
+                items.push({ type, count, spec, cap: spec.isCargo ? (spec.cargo || 0) : (spec.pax || 0), block: _rapBlockReason(type, spec, route) });
+            }
+            const sorters = {
+                capacity: (a, b) => b.cap - a.cap,
+                range: (a, b) => b.spec.rangeNM - a.spec.rangeNM,
+                speed: (a, b) => (b.spec.topSpeedKnots || 0) - (a.spec.topSpeedKnots || 0),
+                price: (a, b) => (b.spec.price || 0) - (a.spec.price || 0),
+                name: (a, b) => a.type.localeCompare(b.type)
+            };
+            items.sort((a, b) => (a.block ? 1 : 0) - (b.block ? 1 : 0) || (sorters[_rapState.sort] || sorters.capacity)(a, b) || a.type.localeCompare(b.type));
+            if (items.length === 0) {
+                listEl.innerHTML = `<div style="text-align:center;color:#64748b;padding:24px;font-size:12px;">${_rapState.q ? 'No matching aircraft in your hangar can fly this route.' : 'No aircraft in your hangar can fly this route.'}</div>`;
+                return;
+            }
+            listEl.innerHTML = items.map(it => {
+                const t = JSON.stringify(it.type).replace(/"/g, '&quot;');
+                const capLabel = it.spec.isCargo ? `\uD83D\uDCE6 ${it.cap.toLocaleString()} kg` : `\uD83D\uDC65 ${it.cap} seats`;
+                const disabled = !!it.block;
+                return `<div style="display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--card-border);border-radius:10px;margin-bottom:6px;${disabled ? 'opacity:0.55;' : ''}">
+                    <div style="width:64px;height:40px;flex:none;border-radius:6px;background:#1e293b center/cover no-repeat url('${it.spec.img || ''}');"></div>
+                    <div style="flex:1;min-width:0;">
+                        <div style="font-weight:bold;font-size:12px;">${it.type} <span style="color:#94a3b8;font-weight:normal;">\u00D7${it.count}</span></div>
+                        <div style="font-size:10px;color:#94a3b8;">${capLabel} \u00B7 ${convertDistance(it.spec.rangeNM)} \u00B7 ${convertSpeed(it.spec.topSpeedKnots)}</div>
+                        ${disabled ? `<div style="font-size:10px;color:#ef4444;">${it.block}</div>` : ''}
+                    </div>
+                    <div style="display:flex;gap:4px;flex:none;">
+                        <button class="btn" ${disabled ? 'disabled' : ''} style="width:auto;margin:0;padding:8px 12px;font-size:12px;${disabled ? 'background:#334155;' : ''}" onclick="rapAdd(${t}, false)">+1</button>
+                        ${it.count > 1 && !disabled ? `<button class="btn" style="width:auto;margin:0;padding:8px 10px;font-size:12px;background:var(--accent-color);color:#001018;" onclick="rapAdd(${t}, true)">All ${it.count}</button>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+        function rapAdd(type, all) {
+            const routeId = _rapState.routeId;
+            let guard = 0;
+            do {
+                const before = gameState.hangar[type] || 0;
+                assignAircraftToRoute(routeId, type);
+                if ((gameState.hangar[type] || 0) >= before) break; // blocked - stop instead of repeating alerts
+            } while (all && (gameState.hangar[type] || 0) > 0 && guard++ < 60);
+            renderRouteAircraftPicker();
+        }
         function removeAircraftFromRoute(routeId, fleetId) {
             const route = gameState.routes.find(r => String(r.id) === String(routeId));
             if (!route || !route.fleet) return;
@@ -9692,12 +9962,13 @@ if (allCraftsForCheck[type] && allCraftsForCheck[type].waterOnly) {
             : (() => {
                 const inflated = getInflatedPrice(spec.price);
                 const mult = getAircraftPriceMultiplier();
-                const multStr = mult > 1 ? ` <span style="font-size:10px;color:#f97316;">(${mult}x market)</span>` : '';
+                const multStr = mult > 1 ? ` <span style="font-size:10px;color:#f97316;cursor:help;" title="Aircraft prices rise with your lifetime earnings (max 5x).">(${mult}x market)</span>` : '';
                 return `${curMoney(inflated)}${multStr}`;
               })()
         }
     </span>
 </div>
+                ${(spec.type !== "legacy-plane" && getAircraftPriceMultiplier() > 1) ? `<div style="font-size:10px;color:#94a3b8;margin-top:6px;line-height:1.4;">ℹ️ <b>${getAircraftPriceMultiplier()}x market</b>: aircraft prices scale up as your lifetime earnings grow (capped at 5x). It can't be lowered, but the sell value of your planes scales with it too. Legacy aircraft are bought with AeroTokens at a flat price.</div>` : ''}
                 ${spec.isCargo ? `<div style="font-size:10px;color:var(--cargo-color);margin-top:6px;font-weight:bold;">📦 CARGO: Earns per KG per NM — high value routes!</div>` : ''}
                 ${spec.type === 'legacy-plane' ? `<div style="font-size:10px;color:#a855f7;margin-top:6px;font-weight:bold;">🕰️ LEGACY: Iconic retired airliner!</div>` : ''}
                 ${spec.rarity ? (() => { const rColors = { mythic:'#ef4444', legendary:'#eab308', epic:'#a855f7', rare:'#06b6d4', uncommon:'#10b981', common:'#94a3b8', exotic:'#00d4ff' }; const isSecret = spec.category === 'Secret'; return `<div style="margin-top:6px;"><span class="rarity-tag rarity-${spec.rarity}">${spec.rarity.toUpperCase()}</span>${isSecret ? ` <span style="font-size:10px;color:${rColors[spec.rarity]};">Secret aircraft — crate drop only</span>` : ''}</div>`; })() : ''}`;
@@ -9718,7 +9989,8 @@ if (allCraftsForCheck[type] && allCraftsForCheck[type].waterOnly) {
     let qty = parseInt(document.getElementById('market-modal-qty').value) || 1;
     if (qty < 1) qty = 1;
 
-    const totalCost = getInflatedPrice(spec.price) * qty;
+    // Legacy aircraft are bought with AeroTokens at their listed price - the dollar market multiplier must not apply
+    const totalCost = (spec.type === "legacy-plane" ? spec.price : getInflatedPrice(spec.price)) * qty;
 
     const isLegacy = spec.type === "legacy-plane";
 
@@ -10555,6 +10827,25 @@ if (allCraftsForCheck[type] && allCraftsForCheck[type].waterOnly) {
         }
 
         function checkMilestones() {
+            // --- Added achievements ---
+            {
+                const _grant = (key, cash, tokens) => {
+                    const a = achievements[key];
+                    if (!a || a.unlocked) return;
+                    a.unlocked = true; gameState.cash += cash; gameState.tokens += tokens;
+                    triggerMilestonePopupNotification(a.title, a.rewardDesc);
+                };
+                const _owned = Object.keys(gameState.hangar || {}).filter(k => (gameState.hangar[k] || 0) > 0);
+                const _totalOwned = _owned.reduce((sum, k) => sum + (gameState.hangar[k] || 0), 0);
+                if (_totalOwned >= 100) _grant('fleet_100', 400000, 60);
+                if (_owned.length >= 25) _grant('types_25', 100000, 25);
+                if (_owned.length >= 75) _grant('types_75', 300000, 60);
+                if (gameState.cash >= 100000000) _grant('tycoon_100m', 500000, 40);
+                const _routeCount = (gameState.routes || []).length;
+                if (_routeCount >= 25) _grant('route_master_25', 200000, 40);
+                if (_routeCount >= 50) _grant('route_master_50', 500000, 75);
+                if (gameState.tokens >= 500) _grant('token_hoarder', 50000, 20);
+            }
             if (!achievements.hidden_ghost_region.unlocked && Object.values(regions).some(r => r.unlocked && !r.airports.some(a => a.type === 'airport' || isHeliportType(a)))) {
                 achievements.hidden_ghost_region.unlocked = true; gameState.cash += 100000; gameState.tokens += 50;
                 triggerMilestonePopupNotification(achievements.hidden_ghost_region.revealTitle, achievements.hidden_ghost_region.revealDesc);
@@ -10760,7 +11051,7 @@ gameState.routes.forEach(r => { if (r.fleet) r.fleet.forEach(f => ownedCrafts.ad
 const purchasable = [...Object.keys(aircraftCatalog), ...Object.keys(cargoCatalog), ...Object.keys(legacyAircraftCatalog), ...Object.keys(helicopterCatalog), ...Object.keys(airshipCatalog), ...Object.keys(militaryCatalog)];
 if (!achievements.purchasable_collector.unlocked && purchasable.every(c => ownedCrafts.has(c))) {
     achievements.purchasable_collector.unlocked = true;
-    gameState.cash += 1000000; gameState.tokens += 250;
+    gameState.cash += 2000000; gameState.tokens += 400;
     triggerMilestonePopupNotification(achievements.purchasable_collector.title, achievements.purchasable_collector.rewardDesc);
 }
 
@@ -10848,7 +11139,7 @@ if (!achievements.route_it_ns.unlocked && routeExists("Bolzano Airport", "Lamped
 
             // Secret Collector: own all 7 secret aircraft
             if (!achievements.secret_collector.unlocked) {
-                const secretNames = ["Lockheed SR-71 Blackbird","North American XB-70 Valkyrie","Scaled Composites Model 351 Stratolaunch","Mil V-12","Lun-Class Ekranoplan","Messerschmitt Me 323 Gigant","Wright Flyer","A-90 Orlyonok","Bartini Beriev VVA-14","Caproni Ca.60 Noviplano","Kalinin K-7","Tupolev ANT-20","Fairey Rotodyne","Flying-V","Hughes H-4 Hercules","Rutan Voyager","Piasecki PA-97 Helistat","Shin Meiwa GS"];
+                const secretNames = ["Lockheed SR-71 Blackbird","North American XB-70 Valkyrie","Scaled Composites Model 351 Stratolaunch","Mil V-12","Lun-Class Ekranoplan","Messerschmitt Me 323 Gigant","Wright Flyer","A-90 Orlyonok","Bartini Beriev VVA-14","Caproni Ca.60 Noviplano","Kalinin K-7","Tupolev ANT-20","Fairey Rotodyne","Flying-V","Hughes H-4 Hercules","Rutan Voyager","Piasecki PA-97 Helistat","Shin Meiwa GS","Tupolev Tu-144"];
                 const owned2 = new Set(Object.keys(gameState.hangar).filter(k => gameState.hangar[k] > 0));
                 gameState.routes.forEach(r => { if (r.fleet) r.fleet.forEach(f => owned2.add(f.type)); });
                 if (secretNames.every(n => owned2.has(n))) {
@@ -10865,7 +11156,7 @@ if (!achievements.route_it_ns.unlocked && routeExists("Bolzano Airport", "Lamped
 
             // Old Faithful: legacy aircraft flew 6000 legs (≈10 real minutes of full-speed bouncing)
             // Each leg ≈ 0.1s at 100ms tick. 10 min = 6000 ticks = 6000 legs
-            if (!achievements.old_faithful.unlocked && (gameState.legacyFlightTicks || 0) >= 6000) {
+            if (!achievements.old_faithful.unlocked && ((gameState.legacyAirTicks || 0) >= 6000 || (gameState.legacyFlightTicks || 0) >= 5)) {
                 achievements.old_faithful.unlocked = true; gameState.cash += 75000; gameState.tokens += 30;
                 triggerMilestonePopupNotification(achievements.old_faithful.title, achievements.old_faithful.rewardDesc);
             }
@@ -10894,6 +11185,8 @@ if (!achievements.route_it_ns.unlocked && routeExists("Bolzano Airport", "Lamped
 
             const allCraftsSpecs = { ...aircraftCatalog, ...cargoCatalog, ...legacyAircraftCatalog, ...secretCatalog, ...helicopterCatalog, ...airshipCatalog, ...militaryCatalog };
             const ownedTypes = new Set(Object.keys(gameState.hangar).filter(k => gameState.hangar[k] > 0));
+            // aircraft assigned to routes leave the hangar count, but they are still owned
+            (gameState.routes || []).forEach(r => (r.fleet || []).forEach(f => ownedTypes.add(f.type)));
             gameState.routes.forEach(r => { if (r.fleet) r.fleet.forEach(f => ownedTypes.add(f.type)); });
 
             let ownedTotal = 0;
@@ -11002,7 +11295,7 @@ if (!achievements.route_it_ns.unlocked && routeExists("Bolzano Airport", "Lamped
                 const allManufacturers = new Set(Object.keys(allCraftsSpecs).map(t => getAircraftManufacturer(t)));
                 const ownedManufacturers = new Set([...ownedTypes].map(t => getAircraftManufacturer(t)));
                 if (allManufacturers.size > 0 && [...allManufacturers].every(m => ownedManufacturers.has(m))) {
-                    achievements.manufacturer_collector.unlocked = true; gameState.cash += 2000000; gameState.tokens += 400;
+                    achievements.manufacturer_collector.unlocked = true; gameState.cash += 1000000; gameState.tokens += 250;
                     triggerMilestonePopupNotification(achievements.manufacturer_collector.title, achievements.manufacturer_collector.rewardDesc);
                 }
             }
@@ -11028,7 +11321,7 @@ if (!achievements.route_it_ns.unlocked && routeExists("Bolzano Airport", "Lamped
             "R101": "Royal Airship Works",
             "Basler BT-67": "Basler Turbo Conversions"
         };
-        const MULTI_WORD_MANUFACTURER_PREFIXES = ["de Havilland Canada", "Airbus Helicopters", "McDonnell Douglas", "Boeing-Vertol", "Aviation Traders"];
+        const MULTI_WORD_MANUFACTURER_PREFIXES = ["de Havilland Canada", "Airbus Helicopters", "McDonnell Douglas", "Boeing-Vertol", "Aviation Traders", "Aero Spacelines"];
         function getAircraftManufacturer(id) {
             if (MANUFACTURER_OVERRIDES[id]) return MANUFACTURER_OVERRIDES[id];
             for (const prefix of MULTI_WORD_MANUFACTURER_PREFIXES) {
@@ -11047,6 +11340,8 @@ if (!achievements.route_it_ns.unlocked && routeExists("Bolzano Airport", "Lamped
         // broken-image icon on screen.
         const MANUFACTURER_LOGOS = {
             "Boeing": { logo: "Boeing_full_logo.svg", wiki: "Boeing" },
+            "Aero Spacelines": { logo: "Boeing_full_logo.svg", wiki: "Aero_Spacelines" },
+            "Sukhoi": { logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Sukhoi_logo.svg/1920px-Sukhoi_logo.svg.png", wiki: "Sukhoi" },
             "Boeing-Vertol": { logo: "Boeing_full_logo.svg", wiki: "Boeing_Vertol" },
             "Airbus": { logo: "Logo_Airbus_2014.svg", wiki: "Airbus" },
             "Airbus Helicopters": { logo: "Airbus_Helicopters_logo_2014.svg", wiki: "Airbus_Helicopters" },
@@ -11077,7 +11372,7 @@ if (!achievements.route_it_ns.unlocked && routeExists("Bolzano Airport", "Lamped
             "Bristol": { logo: "Bristol_Aeroplane_Company.png", wiki: "Bristol_Aeroplane_Company" },
             "Britten-Norman": { logo: "Britten-Norman_logo.svg", wiki: "Britten-Norman", host: "en.wikipedia.org", rounded: true },
             "Tupolev": { logo: "UAC_Tupolev_logo.svg", wiki: "Tupolev" },
-            "Antonov": { logo: "ANTONOV_logo.svg", wiki: "Antonov" },
+            "Antonov": { logo: "ANTONOV_logo.svg", wiki: "Antonov", lightBg: true },
             "Ilyushin": { logo: "Ilyushin_logo.png", wiki: "Ilyushin", host: "en.wikipedia.org" },
             "Mil": { logo: "Логотип_Московского_вертолётного_завода_имени_М._Л._Миля.svg", wiki: "Mil_Moscow_Helicopter_Plant" },
             "Kaman": { logo: "Kaman_Corporation_logo.svg", wiki: "Kaman_Aircraft" },
@@ -11111,10 +11406,12 @@ if (!achievements.route_it_ns.unlocked && routeExists("Bolzano Airport", "Lamped
             const host = entry.host || 'commons.wikimedia.org';
             const src = entry.logo.startsWith('http') ? entry.logo : `https://${host}/wiki/Special:FilePath/${entry.logo}`;
             const radius = entry.rounded ? 'border-radius:8px;' : '';
+            const bgStyle = entry.lightBg ? 'background:rgba(255,255,255,0.94);padding:4px 10px;border-radius:8px;' : '';
             // onerror restores the name label if the logo image fails to load, so a bad
             // filename never leaves the card with neither a logo nor a name showing.
-            return `<span style="display:inline-flex;align-items:center;vertical-align:middle;margin-right:6px;" title="${company}">
+            return `<span style="display:inline-flex;${entry.caption ? 'flex-direction:column;' : ''}align-items:center;vertical-align:middle;margin-right:6px;${bgStyle}" title="${company}">
                 <img src="${src}" alt="${company} logo" style="height:48px;max-width:140px;object-fit:contain;vertical-align:middle;${radius}" onerror="this.parentElement.style.display='none'; const n=this.closest('.company-card')?.querySelector('.company-name-fallback'); if(n) n.style.display='flex';" />
+                ${entry.caption ? `<span style="display:block;font-size:9px;font-weight:800;letter-spacing:0.8px;color:#cbd5e1;text-align:center;margin-top:2px;">${entry.caption}</span>` : ''}
             </span>`;
         }
 
@@ -11249,7 +11546,28 @@ if (!achievements.route_it_ns.unlocked && routeExists("Bolzano Airport", "Lamped
             if (viewMode === 'company' && drill) {
                 entries = entries.filter(([id]) => getAircraftManufacturer(id) === drill);
             }
+            // Variant families (e.g. Boeing 777-200 ... 777-9) are collapsed into one card with a variant picker
+            const familyMembers = {};
+            if (catalogType === 'passenger') entries.forEach(([id, plane]) => { const f = getVariantFamily(id); if (f) (familyMembers[f] = familyMembers[f] || []).push([id, plane]); });
+            const familiesShown = new Set();
             entries.sort((a, b) => a[1].price - b[1].price).forEach(([id, plane]) => {
+                const fam = catalogType === 'passenger' ? getVariantFamily(id) : null;
+                if (fam && familyMembers[fam].length > 1) {
+                    if (familiesShown.has(fam)) return;
+                    familiesShown.add(fam);
+                    const members = familyMembers[fam].slice().sort((a, b) => a[1].price - b[1].price);
+                    const rep = members[0];
+                    const famItem = document.createElement('div');
+                    famItem.className = 'market-item';
+                    famItem.dataset.family = fam;
+                    famItem.dataset.aircraftId = rep[0];
+                    if (cfg.borderColor) famItem.style.borderColor = cfg.borderColor;
+                    famItem.innerHTML = buildAircraftCardHtml(cfg, rep[0], { ...rep[1], name: fam, isNew: members.some(m => m[1].isNew) })
+                        + `<div style="font-size:10px;color:var(--accent-color);font-weight:bold;margin-top:3px;">\u25BE ${members.length} variants</div>`;
+                    famItem.onclick = () => openVariantPicker(fam, members.map(m => m[0]), catalogType);
+                    grid.appendChild(famItem);
+                    return;
+                }
                 const item = document.createElement('div');
                 item.className = 'market-item' + (catalogType === 'cargo' ? ' cargo-item' : '');
                 item.dataset.aircraftId = id;
@@ -11263,6 +11581,43 @@ if (!achievements.route_it_ns.unlocked && routeExists("Bolzano Airport", "Lamped
             applyTutorialMarketHighlight(catalogType);
         }
 
+        // Which variant family an aircraft belongs to (null = standalone)
+        function getVariantFamily(id) {
+            const rules = [
+                [/^Boeing 737/, 'Boeing 737'], [/^Boeing 747/, 'Boeing 747'], [/^Boeing 757/, 'Boeing 757'],
+                [/^Boeing 767/, 'Boeing 767'], [/^Boeing 777/, 'Boeing 777'], [/^Boeing 787/, 'Boeing 787'],
+                [/^Airbus A22\d/, 'Airbus A220'], [/^Airbus A3(18|19|20|21)/, 'Airbus A320 family'],
+                [/^Airbus A330/, 'Airbus A330'], [/^Airbus A350/, 'Airbus A350']
+            ];
+            for (const [re, name] of rules) if (re.test(id)) return name;
+            return null;
+        }
+        function closeVariantPicker() { const el = document.getElementById('variant-picker'); if (el) el.remove(); }
+        function openVariantPicker(family, ids, catalogType) {
+            closeVariantPicker();
+            const overlay = document.createElement('div');
+            overlay.id = 'variant-picker';
+            overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:20000;display:flex;align-items:center;justify-content:center;padding:12px;';
+            overlay.onclick = (e) => { if (e.target === overlay) closeVariantPicker(); };
+            const rows = ids.map(id => {
+                const p = aircraftCatalog[id];
+                const locked = gameState.rank < p.minRank;
+                return `<div onclick="closeVariantPicker(); openMarketModal('${id.replace(/'/g, "\\'")}', false, '${catalogType}')" style="display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--card-border);border-radius:10px;margin-bottom:8px;cursor:pointer;${locked ? 'opacity:0.6;' : ''}">
+                    <div style="width:84px;height:52px;flex:none;border-radius:6px;background:#1e293b center/cover no-repeat url('${p.img}');"></div>
+                    <div style="flex:1;min-width:0;">
+                        <div style="font-weight:bold;font-size:13px;">${p.name}${getNewTagHtml(p)}</div>
+                        <div style="font-size:11px;color:#94a3b8;margin-top:2px;">${p.pax} seats \u00B7 ${convertDistance(p.rangeNM)} \u00B7 ${convertSpeed(p.topSpeedKnots)}</div>
+                        ${locked ? `<div style="font-size:10px;color:#ef4444;">Rank ${p.minRank} required</div>` : ''}
+                    </div>
+                    <div style="font-weight:bold;font-size:12px;white-space:nowrap;">${curMoney(getInflatedPrice(p.price))}</div>
+                </div>`;
+            }).join('');
+            overlay.innerHTML = `<div style="background:#111c33;border:2px solid var(--accent-color);border-radius:16px;padding:16px;width:100%;max-width:440px;max-height:85vh;overflow-y:auto;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><h3 style="margin:0;">${family} variants</h3><button onclick="closeVariantPicker()" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;">\u00D7</button></div>
+                <div style="font-size:11px;color:#94a3b8;margin-bottom:10px;">Each variant has its own seats, range and speed. Pick one to see details and buy.</div>
+                ${rows}</div>`;
+            document.body.appendChild(overlay);
+        }
         function renderMarketGrids() {
             ['passenger', 'cargo', 'helicopter', 'airship', 'military', 'legacy'].forEach(renderMarketCategory);
         }
@@ -11363,6 +11718,12 @@ if (groundAllBtn) {
                     case 'net24-low':
                         sortedRoutes.sort((a, b) => getRouteNet24h(a.route) - getRouteNet24h(b.route));
                         break;
+                    case 'dist-low':
+                        sortedRoutes.sort((a, b) => (a.route.distanceNM || 0) - (b.route.distanceNM || 0));
+                        break;
+                    case 'dist-high':
+                        sortedRoutes.sort((a, b) => (b.route.distanceNM || 0) - (a.route.distanceNM || 0));
+                        break;
                     case 'profit-high':
                         sortedRoutes.sort((a, b) => getRouteNet(b.route) - getRouteNet(a.route));
                         break;
@@ -11415,7 +11776,7 @@ if (groundAllBtn) {
                     let routeTotalRev = 0, routeTotalPaxFlights = 0;
                     if (route.fleet && route.fleet.length > 0) {
                         const allCraftsForFleet = { ...aircraftCatalog, ...cargoCatalog, ...legacyAircraftCatalog, ...secretCatalog, ...helicopterCatalog, ...airshipCatalog, ...militaryCatalog };
-                        fleetHtml = route.fleet.map(f => {
+                        fleetHtml = [...route.fleet].sort((a, b) => String(a.type).localeCompare(String(b.type)) || String(getAircraftRegistration(a.id)).localeCompare(String(getAircraftRegistration(b.id)))).map(f => {
                             const inCooldown = isInCooldown(f.id);
                             const fuelPct = Math.floor(getAircraftStat(f.id, 'fuel'));
                             const condPct = Math.floor(getAircraftStat(f.id, 'condition'));
@@ -11461,17 +11822,33 @@ if (groundAllBtn) {
                                     <div><div style="font-size:9px;color:#64748b;margin-bottom:2px;">🔧 ${condPct}%</div><div style="height:4px;background:rgba(0,0,0,0.4);border-radius:2px;"><div style="height:100%;width:${condPct}%;background:${condPct<25?'#ef4444':condPct<50?'#eab308':'#06b6d4'};border-radius:2px;"></div></div></div>
                                 </div>
                                 <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                                    <button class="btn" style="margin:0;padding:3px 7px;font-size:10px;background:${canRefuel?'#f97316':'#334155'};flex:1;" ${canRefuel?'':'disabled'} onclick="refuelAircraft('${route.id}','${f.id}')">⛽ Refuel</button>
-                                    <button class="btn" style="margin:0;padding:3px 7px;font-size:10px;background:${canRepair?'#06b6d4':'#334155'};flex:1;" ${canRepair?'':'disabled'} onclick="repairAircraft('${route.id}','${f.id}')">🔧 Repair</button>
-                                    <button class="btn" style="margin:0;padding:3px 7px;font-size:10px;background:${resumeBg};flex:1;" onclick="toggleVoluntaryGround('${route.id}','${f.id}')">${(manualGrounded || maintenance) ? '▶ Resume' : pendingGrd ? '✕ Cancel' : '✋ Ground'}</button>
-                                    <button class="btn" style="margin:0;padding:3px 7px;font-size:10px;background:#6366f1;flex:1;" onclick="viewAircraftOnMap('${f.id}')">👁 View</button>
-                                    <button style="margin:0;padding:3px 7px;font-size:10px;background:none;border:1px solid #334155;color:#ef4444;border-radius:4px;cursor:pointer;" onclick="removeAircraftFromRoute('${route.id}','${f.id}')">✕</button>
+                                    <button class="btn" style="margin:0;padding:7px 8px;font-size:11px;background:${canRefuel?'#f97316':'#334155'};flex:1;" ${canRefuel?'':'disabled title="Only possible while the aircraft is on the ground"'} onclick="refuelAircraft('${route.id}','${f.id}')">⛽ Refuel</button>
+                                    <button class="btn" style="margin:0;padding:7px 8px;font-size:11px;background:${canRepair?'#06b6d4':'#334155'};flex:1;" ${canRepair?'':'disabled title="Only possible while the aircraft is on the ground"'} onclick="repairAircraft('${route.id}','${f.id}')">🔧 Repair</button>
+                                    <button class="btn" style="margin:0;padding:7px 8px;font-size:11px;background:${resumeBg};flex:1;" onclick="toggleVoluntaryGround('${route.id}','${f.id}')">${(manualGrounded || maintenance) ? '▶ Resume' : pendingGrd ? '✕ Cancel' : '✋ Ground'}</button>
+                                    <button class="btn" style="margin:0;padding:7px 8px;font-size:11px;background:#6366f1;flex:1;" onclick="viewAircraftOnMap('${f.id}')">👁 View</button>
+                                    <button style="margin:0;padding:7px 8px;font-size:11px;background:none;border:1px solid #334155;color:#ef4444;border-radius:4px;cursor:pointer;" onclick="removeAircraftFromRoute('${route.id}','${f.id}')">Remove</button>
                                 </div>
                                 ${pricingBtn ? `<div style="display:flex;gap:4px;margin-top:4px;">${pricingBtn}</div>` : ''}
                                 ${pricingPanel}
                             </div>`;
                         }).join('');
                     }
+                    // Route-level quick actions (shown at the top of the expanded card so nothing needs scrolling)
+                    const _fleetArr = route.fleet || [];
+                    const _needFuel = _fleetArr.filter(f => _routeAircraftOnGround(f) && Math.floor(getAircraftStat(f.id, 'fuel')) < 100).length;
+                    const _needRepair = _fleetArr.filter(f => _routeAircraftOnGround(f) && Math.floor(getAircraftStat(f.id, 'condition')) < 100).length;
+                    const _anyActive = _fleetArr.some(f => !(gameState.voluntarilyGrounded[f.id] === true || gameState.voluntarilyGrounded[f.id] === 'maintenance' || gameState.pendingGround?.[f.id] === true));
+                    const _availCount = Object.entries(gameState.hangar).reduce((n, [t, c]) => { const sp = allCraftsR[t]; return n + ((sp && c > 0 && sp.rangeNM >= route.distanceNM) ? c : 0); }, 0);
+                    const _qBtn = (bg, enabled, onclick, label, title) => `<button class="btn" style="margin:0;padding:7px 4px;font-size:11px;flex:1;min-width:0;background:${enabled ? bg : '#334155'};" ${enabled ? '' : 'disabled'} title="${title}" onclick="${onclick}">${label}</button>`;
+                    const actionBarHtml = `<div style="margin-bottom:8px;">
+                        ${!isContract ? `<button class="btn" style="margin:0 0 6px;padding:10px;font-size:13px;width:100%;background:var(--accent-color);color:#001018;font-weight:900;" onclick="openRouteAircraftPicker(${JSON.stringify(route.id)})">\uFF0B Add aircraft${_availCount ? ' (' + _availCount + ' available)' : ''}</button>` : ''}
+                        ${_fleetArr.length > 0 ? `<div style="display:flex;gap:4px;">
+                            ${_qBtn('#f97316', _needFuel > 0, `serviceRouteAll(${JSON.stringify(route.id)}, 'fuel')`, `\u26FD Refuel${_needFuel ? ' (' + _needFuel + ')' : ''}`, 'Refuel every aircraft on this route that is on the ground')}
+                            ${_qBtn('#06b6d4', _needRepair > 0, `serviceRouteAll(${JSON.stringify(route.id)}, 'repair')`, `\uD83D\uDD27 Repair${_needRepair ? ' (' + _needRepair + ')' : ''}`, 'Repair every aircraft on this route that is on the ground')}
+                            ${_qBtn(_anyActive ? '#f59e0b' : '#10b981', true, `groundRouteAll(${JSON.stringify(route.id)})`, _anyActive ? '\u23F8 Ground' : '\u25B6 Resume', _anyActive ? 'Ground every aircraft on this route' : 'Resume every grounded aircraft on this route')}
+                        </div>
+                        <div style="text-align:right;margin-top:5px;"><span style="font-size:10px;color:#94a3b8;cursor:pointer;text-decoration:underline;" title="Takes every aircraft off this route and puts them back in your hangar" onclick="removeAllAircraftFromRoute(${JSON.stringify(route.id)})">Return all ${_fleetArr.length} aircraft to hangar</span></div>` : ''}
+                    </div>`;
                     const destAp = findAirportData(route.destination);
                     const showHubBtn = destAp && !destAp.isHub && !isContract;
                     const contractBadge = isContract
@@ -11509,11 +11886,9 @@ if (groundAllBtn) {
                         </div>
                         <div style="display:${isExpanded ? 'block' : 'none'};padding:0 10px 10px;">
                             ${contractBadge}
+                            ${actionBarHtml}
                             ${pnlBoxHtml}<div style="margin-bottom:${fleetHtml ? '6px' : '0'};">${fleetHtml}</div>
-                            ${!isContract ? `<div style="display:flex;gap:5px;">
-                                <select id="add-ac-${route.id}" style="flex:1;background:var(--input-bg);color:var(--text-color);border:1px solid var(--input-border);padding:4px 6px;font-size:11px;border-radius:4px;">${opts}</select>
-                                <button class="btn" style="width:auto;margin:0;padding:4px 10px;font-size:11px;" onclick="assignAircraftToRoute(${JSON.stringify(route.id)},document.getElementById('add-ac-${route.id}').value)">Add</button>
-                            </div>` : ''}
+
 ${showHubBtn ? `<button class="btn" style="margin:6px 0 0;padding:4px 8px;font-size:10px;background:rgba(234,179,8,0.12);border:1px solid #eab308;color:#eab308;width:auto;" onclick="openBuyHubModal('${route.destination.replace(/'/g,"\'")}')">🏢 Set ${destShort} as Hub</button>` : ''}
                             </div>`;
                     rContainer.appendChild(card);
@@ -11979,7 +12354,7 @@ ${showHubBtn ? `<button class="btn" style="margin:6px 0 0;padding:4px 8px;font-s
             }
             let html = '';
             for (const s of top) {
-                const distStr = `${s.distNM.toLocaleString()} NM`;
+                const distStr = convertDistance(s.distNM);
                 const demandColor = s.demand >= 70 ? '#10b981' : s.demand >= 40 ? '#f59e0b' : '#94a3b8';
                 html += `<div class="quick-route-result" style="display:flex;justify-content:space-between;align-items:center;" onmousedown="applySuggestedRoute('${s.orig.replace(/'/g,"\\'")}','${s.dest.replace(/'/g,"\\'")}')">
                     <span style="font-size:11px;">${getRouteAirportDisplayName(s.orig)} ➔ ${getRouteAirportDisplayName(s.dest)}</span>
@@ -12447,6 +12822,22 @@ ${showHubBtn ? `<button class="btn" style="margin:6px 0 0;padding:4px 8px;font-s
             { id:'space_tourism',    rarity:'legendary', emoji:'🚀',  title:'Space Tourism Hype',     desc:'Space fever grips the world — everyone wants to fly, all earnings ×2.', durationMin:10, durationMax:18, earningsMod:+1.0, demandMod:+0.40, scope:'global' },
             { id:'mega_storm',       rarity:'legendary', emoji:'🌪',  title:'Category 5 Superstorm',  desc:'A catastrophic storm shuts down an entire region for an extended time.',durationMin:10, durationMax:20, demandMod:-0.80, scope:'region' },
             { id:'world_expo',       rarity:'legendary', emoji:'🎡',  title:'World Expo',              desc:'The whole world descends on one host airport for months.',            durationMin:9,  durationMax:16, demandMod:+1.20, earningsMod:+0.30, scope:'airport' },
+            // --- Added events ---
+            { id:'tailwinds',        rarity:'common',    emoji:'🌬️', title:'Favorable Tailwinds',   desc:'Strong tailwinds shave fuel burn across the network.',                  durationMin:3,  durationMax:5,  fuelCostMod:0.8,  scope:'global' },
+            { id:'airshow',          rarity:'common',    emoji:'🛩️', title:'Local Airshow',          desc:'An airshow draws aviation fans to one airport.',                        durationMin:2,  durationMax:4,  demandMod:+0.20, scope:'airport' },
+            { id:'foggy_morning',    rarity:'common',    emoji:'🌫️', title:'Dense Fog',               desc:'Fog slows operations at one airport.',                                  durationMin:2,  durationMax:4,  demandMod:-0.12, scope:'airport' },
+            { id:'trade_fair',       rarity:'uncommon',  emoji:'🎪', title:'International Trade Fair', desc:'Business travelers pour into one host airport.',                      durationMin:4,  durationMax:8,  demandMod:+0.28, earningsMod:+0.06, scope:'airport' },
+            { id:'ash_cloud',        rarity:'uncommon',  emoji:'🌋', title:'Ash Cloud Advisory',      desc:'Drifting ash cuts demand for flights in a region.',                     durationMin:4,  durationMax:8,  demandMod:-0.35, scope:'region' },
+            { id:'fuel_hedge',       rarity:'uncommon',  emoji:'⛽',     title:'Fuel Hedge Pays Off',     desc:'Your fuel contracts lock in cheap prices for a while.',                 durationMin:4,  durationMax:8,  fuelCostMod:0.7,  scope:'global' },
+            { id:'atc_slowdown',     rarity:'uncommon',  emoji:'🗼', title:'ATC Slowdown',            desc:'Air traffic control delays dampen demand across a region.',             durationMin:3,  durationMax:6,  demandMod:-0.20, scope:'region' },
+            { id:'royal_wedding',    rarity:'rare',      emoji:'👑', title:'Royal Wedding',           desc:'Guests and tourists flood into one airport.',                           durationMin:5,  durationMax:9,  demandMod:+0.50, scope:'airport' },
+            { id:'cup_final',        rarity:'rare',      emoji:'🏆', title:'Cup Final',               desc:'A big final fills seats to one host airport.',                          durationMin:4,  durationMax:8,  demandMod:+0.60, earningsMod:+0.10, scope:'airport' },
+            { id:'oil_glut',         rarity:'rare',      emoji:'🛢️', title:'Oil Glut',                desc:'Oversupply drives fuel costs way down.',                                durationMin:5,  durationMax:9,  fuelCostMod:0.4,  scope:'global' },
+            { id:'heat_wave',        rarity:'rare',      emoji:'🌡️', title:'Heat Wave',               desc:'Extreme heat limits operations and demand in a region.',                durationMin:5,  durationMax:9,  demandMod:-0.30, scope:'region' },
+            { id:'peace_summit',     rarity:'epic',      emoji:'🕊️', title:'Peace Summit',            desc:'World leaders gather at one airport - VIP traffic surges.',             durationMin:6,  durationMax:11, demandMod:+0.80, earningsMod:+0.15, scope:'airport' },
+            { id:'travel_boom',      rarity:'epic',      emoji:'🌍', title:'Global Travel Boom',      desc:'Everyone wants to fly - earnings jump worldwide.',                      durationMin:6,  durationMax:11, earningsMod:+0.60, scope:'global' },
+            { id:'solar_eclipse',    rarity:'legendary', emoji:'🌑', title:'Total Solar Eclipse',     desc:'Millions travel to the path of totality at one airport.',               durationMin:8,  durationMax:14, demandMod:+1.00, earningsMod:+0.25, scope:'airport' },
+            { id:'world_cup',        rarity:'legendary', emoji:'⚽',     title:'World Cup',               desc:'The biggest sporting event on earth lands at one airport.',             durationMin:10, durationMax:18, demandMod:+1.50, earningsMod:+0.35, scope:'airport' },
             // Mythic
             { id:'golden_era',       rarity:'mythic',    emoji:'👑',  title:'Golden Era',             desc:'The perfect storm of conditions — all earnings tripled!',             durationMin:12, durationMax:20, earningsMod:+2.0, demandMod:+0.50, fuelCostMod:0.5, scope:'global' },
             { id:'global_grounding', rarity:'mythic',    emoji:'🚫',  title:'Global Groundstop',      desc:'A global crisis temporarily halts all flights — no earnings.',        durationMin:3,  durationMax:6,  earningsMod:-1.0, demandMod:-0.90, scope:'global' },
