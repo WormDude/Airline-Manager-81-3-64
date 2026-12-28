@@ -1121,6 +1121,13 @@ z-index:99999;
                 <button style="background:none; border:none; color:var(--text-color); font-size:20px; cursor:pointer;" onclick="closeSettingsSection(true)">&#10005;</button>
             </div>
             <div class="settings-row" style="flex-wrap:wrap; gap:8px;">
+                <span>Volume</span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <input type="range" class="snowfall-range" id="sound-volume-slider" min="0" max="100" step="5" value="100" oninput="previewSoundVolume(this.value)" onchange="setSoundVolume(this.value)" aria-label="Sound volume" style="width:125px;--snowfall-progress:100%;">
+                    <span id="sound-volume-value" class="unit-btn active snowfall-value">100%</span>
+                </div>
+            </div>
+            <div class="settings-row" style="flex-wrap:wrap; gap:8px;">
                 <span>Crate Spawn Sound</span>
                 <div class="unit-toggle-bar" style="flex-wrap:wrap; gap:4px; border-radius:12px;">
                     <button id="crate-sound-silent" class="unit-btn" onclick="setCrateSpawnSound('silent')">Silent</button>
@@ -5764,11 +5771,34 @@ container.innerHTML += `
                 _recordedBuffers[name].then(buffer => {
                     const source = ctx.createBufferSource();
                     source.buffer = buffer;
-                    source.connect(ctx.destination);
+                    const gain = ctx.createGain();
+                    gain.gain.value = getSoundVolume() / 100;
+                    source.connect(gain).connect(ctx.destination);
                     source.start();
                 }).catch(e => console.warn('Could not play sound', name, e));
             };
         });
+        function getSoundVolume() {
+            const v = Number(gameState.soundVolume ?? 100);
+            return Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : 100;
+        }
+        function showSoundVolume() {
+            const v = getSoundVolume();
+            const slider = document.getElementById('sound-volume-slider');
+            if (slider) { slider.value = String(v); slider.style.setProperty('--snowfall-progress', v + '%'); }
+            const label = document.getElementById('sound-volume-value'); if (label) label.textContent = v + '%';
+        }
+        function previewSoundVolume(value) {
+            gameState.soundVolume = Number(value);
+            showSoundVolume();
+        }
+        function setSoundVolume(value) {
+            previewSoundVolume(value);
+            saveProgress();
+            // Play a sample at the new level
+            const sample = [gameState.crateSpawnSound, gameState.contractSound, gameState.eventSound].find(x => x && x !== 'silent');
+            playNotificationSound(sample || 'dingdong');
+        }
         function playNotificationSound(choice) {
             if (!choice || choice === 'silent') return;
             const player = NOTIFICATION_SOUNDS[choice];
@@ -7940,6 +7970,7 @@ if (prize.rarity === 'exotic' && !achievements['hidden_exotic'].unlocked) {
             const routeAirportCitiesCb = document.getElementById('route-airport-cities-checkbox');
             if (routeAirportCitiesCb) routeAirportCitiesCb.checked = !!gameState.showRouteAirportCities;
             const snowCb=document.getElementById('snowfall-checkbox');if(snowCb)snowCb.checked=gameState.snowfallEnabled!==false;
+            showSoundVolume();
             const snowAmount=getSnowfallPercent(),snowSlider=document.getElementById('snowfall-amount-slider'),snowAmountLabel=document.getElementById('snowfall-amount-value');
             if(snowSlider){snowSlider.value=String(snowAmount);snowSlider.style.setProperty('--snowfall-progress',`${((snowAmount-25)/175)*100}%`);}if(snowAmountLabel)snowAmountLabel.textContent=`${snowAmount}%`;
             document.getElementById('hospital-marker-checkbox').checked = gameState.showHospitals !== false;
